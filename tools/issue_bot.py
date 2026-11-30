@@ -12,17 +12,21 @@
   * issue_comment.created с адресом archive.today (archive.is/.ph/.today…) → добавляет ссылку ARCHIVE.IS к записи
     из этой задачи и закрывает задачу;
   * issue_comment.created с адресом https://odysee.com/… → добавляет ссылку ODYSEE (резервная копия видео) к записи
-    из этой задачи; задача остаётся открытой. Тот же адрес можно указать сразу в поле формы «Резервная копия на Odysee».
+    из этой задачи; задача остаётся открытой (если в том же комментарии есть archive.today — добавляет обе и закрывает);
+  * issue_comment.created с командой `/retry` (после правки описания задачи) → повторяет добавление записи.
 Принимаются только события от владельца репозитория (REPO_OWNER). Текст задачи считается недоверенными данными:
 он разбирается этим скриптом и проверяется, в командную строку не подставляется.
 """
 import argparse
+import html
 import io
 import json
 import os
 import re
 import sys
 import types
+import urllib.parse
+import urllib.request
 from contextlib import redirect_stdout
 
 import yaml
@@ -35,16 +39,16 @@ F_SECTION = "Раздел"
 F_NEWSEC = "Название нового раздела"
 F_LEVEL = "Уровень нового раздела"
 F_AFTER = "Вставить новый раздел после"
+AUTO_SECTION = "🤖 Авто по URL (или новый раздел в поле ниже)"
 NEW_SECTION = "➕ Новый раздел (название — в поле ниже)"
 LEVELS = {"основной (заголовок 1-го уровня)": 1, "подраздел (2-го уровня)": 2}
-# для какой страницы сколько разделов с конца пропустить в «после какого раздела вставить» по умолчанию:
-# новые разделы по умолчанию встают в самый конец (раньше у публикаций последним был раздел с поддержкой, он вынесен на /support/)
 AFTER_FROM_END = {"media": 0, "publications": 0}
 F_TITLE = "Название материала"
 F_URL = "Адрес материала (URL)"
 F_MARK = "Метка (как в текущем списке)"
 F_LINKS = "Дополнительные ссылки"
 F_ARCHIVE = "Сохранить в Wayback Machine"
+F_ARCHIVE_IS = "Ссылка на archive.today (необязательно)"
 F_ODYSEE = "Резервная копия на Odysee (URL)"
 YES, NO = "Да", "Нет"
 NO_MARK = "без метки"
@@ -54,12 +58,29 @@ FORMS = {
     "media": ("new-interview.yml", "Новое интервью или комментарий в СМИ", "[Интервью] ", "new-interview"),
     "publications": ("new-publication.yml", "Новая публикация", "[Публикация] ", "new-publication"),
 }
-ODYSEE_URL = re.compile(r"https://odysee\.com/[^\s<>\"'\[\]{}|\\^`)]+")
+ODYSEE_URL = re.compile(r"https://odysee\.com/[^\s<>\"'\[\]{}|\\^`]+")
 ODYSEE_FIELD_OK = re.compile(r"^https://odysee\.com/[^\s<>\"'\[\]{}|\\^`]+$")
-ARCHIVE_URL = re.compile(r"https?://(?:www\.)?archive\.(?:is|ph|today|md|fo|li|vn)/[A-Za-z0-9]{3,12}\b")
+ARCHIVE_URL = re.compile(
+    r"https?://(?:www\.)?archive\.(?:is|ph|today|md|fo|li|vn)/"
+    r"(?:[A-Za-z0-9]{3,12}(?![.\w/-])|\d{4}\.\d{2}\.\d{2}-\d{6}/[^\s<>\"'\[\]{}|\\^`]+)"
+)
 URL_OK = re.compile(r"^https?://[^\s<>\"'\[\]{}|\\^`]+$")
 LINK_URL_OK = re.compile(r"^(https?://[^\s<>\"'\[\]{}|\\^`]+|/_posts/files/[^\s<>\"'\[\]{}|\\^`]+)$")
 LABEL_OK = re.compile(r"^[A-Za-z0-9А-Яа-яЁёІіЎў .\-_()]{1,30}$")
+RETRY_CMD = re.compile(r"^\s*/?(?:retry|rerun|повтор)\b", re.I)
+
+SHARED_HOSTS = {
+    "youtube.com", "m.youtube.com", "youtu.be",
+    "t.me", "telegram.me",
+    "medium.com", "substack.com", "patreon.com", "reddit.com", "pikabu.ru", "habr.com",
+    "odysee.com", "vimeo.com", "dailymotion.com", "twitch.tv",
+    "archive.org", "web.archive.org", "archive.is", "archive.ph", "archive.today",
+    "facebook.com", "m.facebook.com", "fb.watch", "instagram.com", "twitter.com", "x.com", "tiktok.com",
+    "vk.com", "ok.ru",
+    "soundcloud.com", "podcasts.apple.com", "open.spotify.com", "spotify.com",
+    "podcasts.google.com", "music.yandex.ru", "castbox.fm", "anchor.fm", "podcasters.spotify.com",
+    "github.com",
+}
 
 
 # ------------------------------------------------------------------ формы
@@ -87,12 +108,19 @@ def mark_options(marks):
 def build_form(key, titles, marks):
     fname, name, prefix, label = FORMS[key]
     body = [
-        {"type": "markdown", "attributes": {"value": "Запись будет добавлена на страницу автоматически. "
-         "Название — на языке оригинала, как в источнике."}},
-        {"type": "dropdown", "id": "section", "attributes": {"label": F_SECTION, "options": [NEW_SECTION] + titles},
-         "validations": {"required": True}},
-        {"type": "input", "id": "title", "attributes": {"label": F_TITLE},
-         "validations": {"required": True}},
+        {"type": "markdown", "attributes": {
+            "value": "Поле **Add a title** выше менять не нужно — оставьте `%s` как есть, бот сам переименует задачу." % prefix.strip()}},
+        {"type": "dropdown", "id": "section", "attributes": {
+            "label": F_SECTION,
+            "description": "Оставьте «Авто по URL» для известных площадок, выберите раздел из списка или заполните поле ниже.",
+            "options": [AUTO_SECTION, NEW_SECTION] + titles,
+            "default": 0}},
+        {"type": "input", "id": "new_section", "attributes": {
+            "label": F_NEWSEC,
+            "description": "Заполните, только если площадки ещё нет в списке (можно не переключать выпадающий список выше)."}},
+        {"type": "input", "id": "material_title", "attributes": {
+            "label": F_TITLE,
+            "description": "На языке оригинала, как в источнике. Если оставить пустым — бот попробует прочитать заголовок со страницы."}},
         {"type": "input", "id": "url", "attributes": {"label": F_URL, "placeholder": "https://"},
          "validations": {"required": True}},
     ]
@@ -102,26 +130,28 @@ def build_form(key, titles, marks):
             "options": mark_options(marks), "default": 0}})
     if key == "media":
         body.append({"type": "input", "id": "odysee", "attributes": {
-            "label": F_ODYSEE, "description": "Свой ролик на Odysee как резервная ссылка, если видео пропадёт с YouTube (необязательно).",
+            "label": F_ODYSEE,
+            "description": "Свой ролик на Odysee как резервная ссылка, если видео пропадёт с YouTube (необязательно).",
             "placeholder": "https://odysee.com/…"}})
     body += [
+        {"type": "input", "id": "archive_is", "attributes": {
+            "label": F_ARCHIVE_IS,
+            "description": "Если уже сохранили страницу в archive.today — вставьте короткую ссылку, задача закроется сразу.",
+            "placeholder": "https://archive.is/…"}},
         {"type": "textarea", "id": "links", "attributes": {
             "label": F_LINKS, "description": "По одной на строку: ПОДПИСЬ=АДРЕС, например RU=https://… (необязательно)"}},
         {"type": "dropdown", "id": "wayback", "attributes": {
             "label": F_ARCHIVE, "options": [YES, NO], "default": 0}},
     ]
-    # создание нового раздела: заполняется, только если сверху выбран пункт «Новый раздел»
-    new = [{"type": "input", "id": "new_section", "attributes": {
-        "label": F_NEWSEC, "description": "Только если выбран пункт «Новый раздел» (в этом поле — название заголовка)."}}]
-    if key == "publications":
-        new.append({"type": "dropdown", "id": "level", "attributes": {
-            "label": F_LEVEL, "options": list(LEVELS), "default": 1}})
     default_after = max(0, len(titles) - 1 - AFTER_FROM_END[key])
-    new.append({"type": "dropdown", "id": "after", "attributes": {
-        "label": F_AFTER, "description": "Только для нового раздела: он встанет сразу после выбранного.",
+    body.append({"type": "markdown", "attributes": {
+        "value": "**Параметры нового раздела** (заполняются при необходимости, по умолчанию встанет в конец)."}})
+    if key == "publications":
+        body.append({"type": "dropdown", "id": "level", "attributes": {
+            "label": F_LEVEL, "options": list(LEVELS), "default": 1}})
+    body.append({"type": "dropdown", "id": "after", "attributes": {
+        "label": F_AFTER, "description": "Новый раздел встанет сразу после выбранного.",
         "options": titles, "default": default_after}})
-    body.append({"type": "markdown", "attributes": {"value": "**Новый раздел** — только если сверху выбран пункт «Новый раздел»."}})
-    body += new
     return {"name": name, "description": "Добавить запись на страницу", "title": prefix, "labels": [label], "body": body}
 
 
@@ -176,8 +206,85 @@ def balanced(s, a, b):
     return n == 0
 
 
+def clean_matched_url(u):
+    u = u.rstrip(".,;:!?")
+    while u.endswith(")") and u.count(")") > u.count("("):
+        u = u[:-1].rstrip(".,;:!?")
+    return u
+
+
+def extract_archive_url(text):
+    for m in ARCHIVE_URL.finditer(text or ""):
+        u = clean_matched_url(m.group(0))
+        if "run=1" not in u and balanced(u, "(", ")"):
+            return u
+    return None
+
+
+def extract_odysee_url(text):
+    m = ODYSEE_URL.search(text or "")
+    if not m:
+        return None
+    u = clean_matched_url(m.group(0))
+    return u if balanced(u, "(", ")") else None
+
+
+def norm_host(url):
+    h = urllib.parse.urlsplit(url).netloc.lower().split(":")[0]
+    return h[4:] if h.startswith("www.") else h
+
+
+def infer_section_by_url(root, key, url):
+    host = norm_host(url)
+    if not host or host in SHARED_HOSTS:
+        return None
+    with open(os.path.join(root, T.DATA[key]), encoding="utf-8") as f:
+        d = yaml.safe_load(f)
+    hits = set()
+    for s in d["sections"]:
+        for e in s["entries"]:
+            u = e.get("url")
+            if u and norm_host(u) == host:
+                hits.add(s["title"])
+    return next(iter(hits)) if len(hits) == 1 else None
+
+
+def fetch_page_title(url, opener=None, timeout=10):
+    op = opener or urllib.request.build_opener()
+    host = norm_host(url)
+    if host in ("youtube.com", "m.youtube.com", "youtu.be"):
+        req = urllib.request.Request(
+            "https://www.youtube.com/oembed?url=%s&format=json" % urllib.parse.quote(url, safe=""),
+            headers={"User-Agent": "Mozilla/5.0 (steanlab-site-src)"})
+        data = json.load(op.open(req, timeout=timeout))
+        t = re.sub(r"\s+", " ", (data.get("title") or "")).strip()
+        return t[:400] or None
+    req = urllib.request.Request(url, headers={
+        "User-Agent": "Mozilla/5.0 (compatible; steanlab-archive-bot/1.0)",
+        "Accept": "text/html,application/xhtml+xml;q=0.9,*/*;q=0.8",
+    })
+    resp = op.open(req, timeout=timeout)
+    raw = resp.read(262144)
+    ctype = resp.headers.get("Content-Type", "")
+    m = re.search(r"charset=([\w\-]+)", ctype, re.I)
+    enc = m.group(1) if m else "utf-8"
+    text = raw.decode(enc, errors="replace")
+    for pat in (
+        r'<meta[^>]+(?:property|name)\s*=\s*["\'](?:og:title|twitter:title)["\'][^>]+content\s*=\s*["\'](.*?)["\']',
+        r'<meta[^>]+content\s*=\s*["\'](.*?)["\'][^>]+(?:property|name)\s*=\s*["\'](?:og:title|twitter:title)["\']',
+        r"<title[^>]*>(.*?)</title>",
+    ):
+        mm = re.search(pat, text, re.I | re.S)
+        if mm:
+            t = re.sub(r"\s+", " ", html.unescape(mm.group(1))).strip()
+            if t:
+                return t[:400]
+    return None
+
+
 def validate_section_title(t):
-    if not t or "\n" in t or len(t) > 200:
+    t = " ".join((t or "").split())
+    if not t or len(t) > 200:
         raise ValueError("название нового раздела должно быть одной строкой до 200 символов")
     if t.startswith("#") or not balanced(t, "[", "]"):
         raise ValueError("название раздела не должно начинаться с «#» и содержать незакрытые скобки")
@@ -185,7 +292,7 @@ def validate_section_title(t):
 
 
 def validate(f):
-    title, url = f.get(F_TITLE, ""), f.get(F_URL, "")
+    title, url = (f.get(F_TITLE) or "").strip(), (f.get(F_URL) or "").strip()
     if not title or "\n" in title or len(title) > 400:
         raise ValueError("название должно быть одной строкой до 400 символов")
     if not balanced(title, "[", "]"):
@@ -207,6 +314,12 @@ def validate(f):
         if not ODYSEE_FIELD_OK.match(odysee) or len(odysee) > 2000 or not balanced(odysee, "(", ")"):
             raise ValueError("ссылка на Odysee должна начинаться с https://odysee.com/ и не содержать пробелов")
         links.append("ODYSEE=" + odysee)
+    arch_is = f.get(F_ARCHIVE_IS, "").strip()
+    if arch_is:
+        parsed_arch = extract_archive_url(arch_is)
+        if not parsed_arch or parsed_arch != arch_is:
+            raise ValueError("ссылка на archive.today должна вести на готовый снимок (например https://archive.is/AbCdE)")
+        links.append("ARCHIVE.IS=" + parsed_arch)
     return title, url, links
 
 
@@ -221,16 +334,45 @@ def find_kind(root, f, labels, issue_title=""):
     return hits[0]
 
 
+def resolve_section(root, key, f, url):
+    raw_sec = f.get(F_SECTION, "").strip()
+    raw_new = " ".join(f.get(F_NEWSEC, "").split())
+    titles = section_titles(root, key)
+    ci = {s.casefold(): s for s in titles}
+    if raw_new:
+        if raw_new.casefold() in ci:
+            raise ValueError("раздел «%s» уже существует (очистите поле «Новый раздел» и выберите его из списка)" % ci[raw_new.casefold()])
+        section = validate_section_title(raw_new)
+        level = LEVELS.get(f.get(F_LEVEL, ""), 1) if key == "publications" else 1
+        after = f.get(F_AFTER) or None
+        return True, section, level, after
+    if raw_sec == NEW_SECTION:
+        raise ValueError("выбран пункт «Новый раздел», но не заполнено поле «%s»" % F_NEWSEC)
+    if raw_sec in ("", AUTO_SECTION):
+        guessed = infer_section_by_url(root, key, url)
+        if not guessed:
+            raise ValueError("не удалось автоматически определить раздел по адресу «%s» — выберите раздел или укажите новый" % url)
+        return False, guessed, 1, None
+    return False, raw_sec, 1, None
+
+
 # ------------------------------------------------------------------ события
 class Result:
     def __init__(self):
         self.changed = False
         self.close = False
+        self.forms_changed = False
         self.comment = ""
         self.commit = ""
+        self.issue_title = ""
 
 
-def handle_issue(ev, root, wayback):
+def format_issue_title(prefix, section, title):
+    raw = "%s%s — %s" % (prefix, section, title)
+    return raw if len(raw) <= 250 else raw[:249] + "…"
+
+
+def handle_issue(ev, root, wayback, fetch_title=fetch_page_title):
     r = Result()
     issue = ev["issue"]
     f = parse_body(issue.get("body"))
@@ -239,15 +381,21 @@ def handle_issue(ev, root, wayback):
     labels = [l["name"] for l in issue.get("labels", [])]
     try:
         key = find_kind(root, f, labels, issue.get("title", ""))
+        url = (f.get(F_URL) or "").strip()
+        if not f.get(F_TITLE, "").strip() and URL_OK.match(url):
+            try:
+                auto_title = fetch_title(url)
+            except Exception:
+                auto_title = None
+            if not auto_title:
+                raise ValueError("не удалось автоматически получить заголовок страницы — укажите «%s» в описании и ответьте `/retry`" % F_TITLE)
+            f = dict(f)
+            f[F_TITLE] = auto_title
         title, url, links = validate(f)
         mark = f.get(F_MARK, "")
         mark = "" if mark in ("", NO_MARK) else mark.split(MARK_SEP)[0].strip()
-        is_new = f[F_SECTION] == NEW_SECTION
-        section, level, after = f[F_SECTION], 1, None
-        if is_new:
-            section = validate_section_title(f.get(F_NEWSEC, ""))
-            level = LEVELS.get(f.get(F_LEVEL, ""), 1) if key == "publications" else 1
-            after = f.get(F_AFTER) or None
+        is_new, section, level, after = resolve_section(root, key, f, url)
+        has_arch_is = any(x.startswith("ARCHIVE.IS=") for x in links)
         extra = list(links)
         note = ""
         if f.get(F_ARCHIVE, YES) == YES:
@@ -264,57 +412,70 @@ def handle_issue(ev, root, wayback):
         with redirect_stdout(buf):
             T.cmd_add(a, wayback=wayback)
     except (ValueError, SystemExit) as e:
-        r.comment = "Запись не добавлена: %s\n\nИсправьте задачу или создайте новую." % (str(e).split("\n")[0])
+        r.comment = "Запись не добавлена: %s\n\nИсправьте описание задачи и ответьте `/retry` (или создайте новую)." % (str(e).split("\n")[0])
         return r
-    r.changed, r.close = True, False
+    r.changed = True
+    r.close = has_arch_is
+    r.forms_changed = is_new
+    r.issue_title = format_issue_title(FORMS[key][2], section, title)
     r.commit = "Добавлено: %s (%s)" % (title[:80], T.DATA[key])
-    r.comment = "\n".join([
-        "Запись добавлена в `%s`, %s «%s»." % (T.DATA[key], "новый раздел" if is_new else "раздел", section),
+    lines = [
+        "Запись добавлена в `%s`, %s «%s» (`%s`)." % (T.DATA[key], "новый раздел" if is_new else "раздел", section, title),
         note,
-        "",
-        "archive.today (официального API нет, нужен один клик): [сохранить страницу](%s)." % T.archive_today_link(url),
-        "Когда снимок будет готов, ответьте в этой задаче комментарием с коротким адресом (например `https://archive.is/AbCdE`) — "
-        "ссылка ARCHIVE.IS добавится к записи.",
-        "Резервную копию на Odysee можно добавить позже: ответьте комментарием с адресом `https://odysee.com/…` — "
-        "добавится ссылка ODYSEE.",
-    ]).strip()
+    ]
+    if has_arch_is:
+        lines += ["", "Ссылка ARCHIVE.IS уже указана, задача закрыта."]
+    else:
+        lines += [
+            "",
+            "archive.today (официального API нет, нужен один клик): [сохранить страницу](%s)." % T.archive_today_link(url),
+            "Когда снимок будет готов, ответьте в этой задаче комментарием с адресом (например `https://archive.is/AbCdE`) — "
+            "ссылка ARCHIVE.IS добавится к записи, а задача закроется.",
+            "Резервную копию на Odysee можно добавить позже: ответьте комментарием с адресом `https://odysee.com/…`.",
+        ]
+    r.comment = "\n".join(lines).strip()
     return r
 
 
-def handle_comment(ev, root):
+def handle_comment(ev, root, wayback=T.save_wayback, fetch_title=fetch_page_title):
     r = Result()
     issue, comment = ev["issue"], ev["comment"]
     f = parse_body(issue.get("body"))
     if F_SECTION not in f or F_URL not in f:
         return r
     text = comment.get("body", "")
-    m = ARCHIVE_URL.search(text)
-    od = None if m else ODYSEE_URL.search(text)
-    if not m and not od:
+    if RETRY_CMD.match(text):
+        return handle_issue(ev, root, wayback, fetch_title=fetch_title)
+    arch = extract_archive_url(text)
+    od = extract_odysee_url(text)
+    if not arch and not od:
         return r
     labels = [l["name"] for l in issue.get("labels", [])]
     try:
         key = find_kind(root, f, labels, issue.get("title", ""))
-        _, url, _ = validate(f)
-        new_link = "ARCHIVE.IS=" + m.group(0) if m else "ODYSEE=" + od.group(0)
-        a = types.SimpleNamespace(data=key, root=root, url=url, link=[new_link], dry_run=False)
+        url = (f.get(F_URL) or "").strip()
+        if not URL_OK.match(url) or len(url) > 2000 or not balanced(url, "(", ")"):
+            raise ValueError("адрес материала в задаче некорректен")
+        new_links = []
+        if arch:
+            new_links.append("ARCHIVE.IS=" + arch)
+        if od:
+            new_links.append("ODYSEE=" + od)
+        a = types.SimpleNamespace(data=key, root=root, url=url, link=new_links, dry_run=False)
         with redirect_stdout(io.StringIO()):
             T.cmd_attach(a)
     except (ValueError, SystemExit) as e:
         r.comment = "Ссылка не добавлена: %s" % str(e).split("\n")[0]
         return r
-    if m:
-        r.changed, r.close = True, True
-        r.commit = "Добавлена ссылка ARCHIVE.IS (%s)" % T.DATA[key]
-        r.comment = "Ссылка ARCHIVE.IS добавлена к записи. Задача закрыта."
-    else:
-        r.changed, r.close = True, False       # задачу не закрываем: ещё может понадобиться ARCHIVE.IS
-        r.commit = "Добавлена ссылка ODYSEE (%s)" % T.DATA[key]
-        r.comment = "Ссылка ODYSEE добавлена к записи."
+    r.changed = True
+    r.close = bool(arch)
+    added_names = [x.split("=", 1)[0] for x in new_links]
+    r.commit = "Добавлена ссылка %s (%s)" % ("+".join(added_names), T.DATA[key])
+    r.comment = "Ссылка %s добавлена к записи.%s" % (" и ".join(added_names), " Задача закрыта." if r.close else "")
     return r
 
 
-def cmd_run(a, wayback=T.save_wayback):
+def cmd_run(a, wayback=T.save_wayback, fetch_title=fetch_page_title):
     ev = json.load(open(a.event, encoding="utf-8"))
     owner = os.environ.get("REPO_OWNER", "")
     sender = (ev.get("sender") or {}).get("login", "")
@@ -323,16 +484,18 @@ def cmd_run(a, wayback=T.save_wayback):
         print("событие не от владельца репозитория, пропуск")
         r = Result()
     elif "comment" in ev:
-        r = handle_comment(ev, a.root)
+        r = handle_comment(ev, a.root, wayback=wayback, fetch_title=fetch_title)
     elif ev.get("action") == "opened" and "issue" in ev:
-        r = handle_issue(ev, a.root, wayback)
+        r = handle_issue(ev, a.root, wayback, fetch_title=fetch_title)
     else:
         r = Result()
     os.makedirs(a.out, exist_ok=True)
     A.write(os.path.join(a.out, "comment.md"), r.comment + ("\n" if r.comment else ""))
     A.write(os.path.join(a.out, "commit.txt"), r.commit + "\n")
-    lines = "changed=%s\nclose=%s\nhas_comment=%s\n" % (
-        str(r.changed).lower(), str(r.close).lower(), str(bool(r.comment)).lower())
+    A.write(os.path.join(a.out, "issue_title.txt"), r.issue_title + ("\n" if r.issue_title else ""))
+    lines = "changed=%s\nclose=%s\nforms_changed=%s\nhas_comment=%s\nhas_issue_title=%s\n" % (
+        str(r.changed).lower(), str(r.close).lower(), str(r.forms_changed).lower(),
+        str(bool(r.comment)).lower(), str(bool(r.issue_title)).lower())
     gh = os.environ.get("GITHUB_OUTPUT")
     if gh:
         with open(gh, "a", encoding="utf-8") as fh:

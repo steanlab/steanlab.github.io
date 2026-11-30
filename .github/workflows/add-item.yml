@@ -98,13 +98,14 @@ jobs:
         run: gh issue close "$NUMBER"
 
       - name: Comment on failure
-        if: failure() && github.event.issue.number != ''
+        if: failure() && github.event.issue.number
         continue-on-error: true
         env:
           GH_TOKEN: ${{ github.token }}
           NUMBER: ${{ github.event.issue.number }}
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
-        run: gh issue comment "$NUMBER" --body "Не удалось обработать задачу (ошибка в workflow). Подробности: $RUN_URL"
+        run: |
+          gh issue comment "$NUMBER" --body "Не удалось обработать задачу (ошибка в workflow). Подробности: $RUN_URL"
 
   snapshot:
     needs: add

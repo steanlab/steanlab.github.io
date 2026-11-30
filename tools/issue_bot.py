@@ -69,6 +69,9 @@ LINK_URL_OK = re.compile(r"^(https?://[^\s<>\"'\[\]{}|\\^`]+|/_posts/files/[^\s<
 LABEL_OK = re.compile(r"^[A-Za-z0-9А-Яа-яЁёІіЎў .\-_()]{1,30}$")
 RETRY_CMD = re.compile(r"^\s*/?(?:retry|rerun|повтор)\b", re.I)
 
+CHANNELS_FILE = "_data/channels.yml"
+CHANNELS_HEADER = "# Соответствие YouTube-каналов разделам (заполняется автоматически tools/issue_bot.py).\n"
+
 SHARED_HOSTS = {
     "youtube.com", "m.youtube.com", "youtu.be",
     "t.me", "telegram.me",
@@ -234,7 +237,60 @@ def norm_host(url):
     return h[4:] if h.startswith("www.") else h
 
 
-def infer_section_by_url(root, key, url):
+def is_youtube(url):
+    return norm_host(url) in ("youtube.com", "m.youtube.com", "youtu.be")
+
+
+def norm_channel(url):
+    return (url or "").strip().rstrip("/").lower()
+
+
+def load_channels(root):
+    path = os.path.join(root, CHANNELS_FILE)
+    if not os.path.exists(path):
+        return {}
+    with open(path, encoding="utf-8") as f:
+        return yaml.safe_load(f) or {}
+
+
+def record_youtube_channel(root, key, yt_meta, section):
+    ch = norm_channel((yt_meta or {}).get("author_url"))
+    if not ch:
+        return
+    data = load_channels(root)
+    by_key = dict(data.get(key) or {})
+    cur = by_key.get(ch)
+    secs = list(cur) if isinstance(cur, list) else ([cur] if cur else [])
+    if section not in secs:
+        secs.append(section)
+    by_key[ch] = secs[0] if len(secs) == 1 else secs
+    data[key] = by_key
+    text = CHANNELS_HEADER + yaml.dump(data, Dumper=yaml.SafeDumper, allow_unicode=True,
+                                       sort_keys=True, width=10 ** 9, default_flow_style=False)
+    A.write(os.path.join(root, CHANNELS_FILE), text)
+
+
+def fetch_youtube_oembed(url, opener=None, timeout=10):
+    op = opener or urllib.request.build_opener()
+    req = urllib.request.Request(
+        "https://www.youtube.com/oembed?url=%s&format=json" % urllib.parse.quote(url, safe=""),
+        headers={"User-Agent": "Mozilla/5.0 (steanlab-site-src)"})
+    data = json.load(op.open(req, timeout=timeout))
+    t = re.sub(r"\s+", " ", (data.get("title") or "")).strip()[:400]
+    return {"title": t or None, "author_url": data.get("author_url") or "", "author_name": data.get("author_name") or ""}
+
+
+def infer_section_by_url(root, key, url, yt_meta=None):
+    if is_youtube(url):
+        ch = norm_channel((yt_meta or {}).get("author_url"))
+        if not ch:
+            return None
+        val = (load_channels(root).get(key) or {}).get(ch)
+        if isinstance(val, str):
+            return val
+        if isinstance(val, list) and len(val) == 1:
+            return val[0]
+        return None
     host = norm_host(url)
     if not host or host in SHARED_HOSTS:
         return None
@@ -250,15 +306,9 @@ def infer_section_by_url(root, key, url):
 
 
 def fetch_page_title(url, opener=None, timeout=10):
+    if is_youtube(url):
+        return (fetch_youtube_oembed(url, opener=opener, timeout=timeout) or {}).get("title")
     op = opener or urllib.request.build_opener()
-    host = norm_host(url)
-    if host in ("youtube.com", "m.youtube.com", "youtu.be"):
-        req = urllib.request.Request(
-            "https://www.youtube.com/oembed?url=%s&format=json" % urllib.parse.quote(url, safe=""),
-            headers={"User-Agent": "Mozilla/5.0 (steanlab-site-src)"})
-        data = json.load(op.open(req, timeout=timeout))
-        t = re.sub(r"\s+", " ", (data.get("title") or "")).strip()
-        return t[:400] or None
     req = urllib.request.Request(url, headers={
         "User-Agent": "Mozilla/5.0 (compatible; steanlab-archive-bot/1.0)",
         "Accept": "text/html,application/xhtml+xml;q=0.9,*/*;q=0.8",
@@ -266,9 +316,12 @@ def fetch_page_title(url, opener=None, timeout=10):
     resp = op.open(req, timeout=timeout)
     raw = resp.read(262144)
     ctype = resp.headers.get("Content-Type", "")
-    m = re.search(r"charset=([\w\-]+)", ctype, re.I)
+    m = re.search(r'charset=["\']?([\w\-]+)', ctype, re.I)
     enc = m.group(1) if m else "utf-8"
-    text = raw.decode(enc, errors="replace")
+    try:
+        text = raw.decode(enc, errors="replace")
+    except LookupError:
+        text = raw.decode("utf-8", errors="replace")
     for pat in (
         r'<meta[^>]+(?:property|name)\s*=\s*["\'](?:og:title|twitter:title)["\'][^>]+content\s*=\s*["\'](.*?)["\']',
         r'<meta[^>]+content\s*=\s*["\'](.*?)["\'][^>]+(?:property|name)\s*=\s*["\'](?:og:title|twitter:title)["\']',
@@ -334,7 +387,7 @@ def find_kind(root, f, labels, issue_title=""):
     return hits[0]
 
 
-def resolve_section(root, key, f, url):
+def resolve_section(root, key, f, url, yt_meta=None):
     raw_sec = f.get(F_SECTION, "").strip()
     raw_new = " ".join(f.get(F_NEWSEC, "").split())
     titles = section_titles(root, key)
@@ -349,7 +402,7 @@ def resolve_section(root, key, f, url):
     if raw_sec == NEW_SECTION:
         raise ValueError("выбран пункт «Новый раздел», но не заполнено поле «%s»" % F_NEWSEC)
     if raw_sec in ("", AUTO_SECTION):
-        guessed = infer_section_by_url(root, key, url)
+        guessed = infer_section_by_url(root, key, url, yt_meta=yt_meta)
         if not guessed:
             raise ValueError("не удалось автоматически определить раздел по адресу «%s» — выберите раздел или укажите новый" % url)
         return False, guessed, 1, None
@@ -382,11 +435,20 @@ def handle_issue(ev, root, wayback, fetch_title=fetch_page_title):
     try:
         key = find_kind(root, f, labels, issue.get("title", ""))
         url = (f.get(F_URL) or "").strip()
-        if not f.get(F_TITLE, "").strip() and URL_OK.match(url):
+        yt_meta = None
+        if URL_OK.match(url) and is_youtube(url) and fetch_title is fetch_page_title:
             try:
-                auto_title = fetch_title(url)
+                yt_meta = fetch_youtube_oembed(url)
             except Exception:
-                auto_title = None
+                yt_meta = None
+        if not f.get(F_TITLE, "").strip() and URL_OK.match(url):
+            if yt_meta and yt_meta.get("title"):
+                auto_title = yt_meta["title"]
+            else:
+                try:
+                    auto_title = fetch_title(url)
+                except Exception:
+                    auto_title = None
             if not auto_title:
                 raise ValueError("не удалось автоматически получить заголовок страницы — укажите «%s» в описании и ответьте `/retry`" % F_TITLE)
             f = dict(f)
@@ -394,7 +456,7 @@ def handle_issue(ev, root, wayback, fetch_title=fetch_page_title):
         title, url, links = validate(f)
         mark = f.get(F_MARK, "")
         mark = "" if mark in ("", NO_MARK) else mark.split(MARK_SEP)[0].strip()
-        is_new, section, level, after = resolve_section(root, key, f, url)
+        is_new, section, level, after = resolve_section(root, key, f, url, yt_meta=yt_meta)
         has_arch_is = any(x.startswith("ARCHIVE.IS=") for x in links)
         extra = list(links)
         note = ""
@@ -411,6 +473,8 @@ def handle_issue(ev, root, wayback, fetch_title=fetch_page_title):
         buf = io.StringIO()
         with redirect_stdout(buf):
             T.cmd_add(a, wayback=wayback)
+        if yt_meta:
+            record_youtube_channel(root, key, yt_meta, section)
     except (ValueError, SystemExit) as e:
         r.comment = "Запись не добавлена: %s\n\nИсправьте описание задачи и ответьте `/retry` (или создайте новую)." % (str(e).split("\n")[0])
         return r

@@ -1,0 +1,169 @@
+name: Новое интервью или комментарий в СМИ (текстовое)
+description: Добавить запись на страницу
+title: '[Интервью · текст] '
+labels:
+- new-interview
+body:
+- type: markdown
+  attributes:
+    value: Поле **Add a title** выше менять не нужно — оставьте `[Интервью · текст]` как есть, бот сам переименует задачу.
+- type: dropdown
+  id: section
+  attributes:
+    label: Раздел
+    description: Оставьте «Авто по URL» для известных СМИ, выберите раздел из списка или заполните поле ниже.
+    options:
+    - 🤖 Авто по URL (или новый раздел в поле ниже)
+    - ➕ Новый раздел (название — в поле ниже)
+    - Voice of America
+    - RFE/RL
+    - Radio France internationale (UA)
+    - Deutsche Welle
+    - 2digital.news
+    - Argument UA
+    - Inertia.pl
+    - Hackaday.io
+    - Наша Ніва
+    - Беларускае радыё Рацыя
+    - Белсат
+    - Рубрыка Бесараба «Топология сингулярности» (Раніца з Белсатам)
+    - Зеленый портал
+    - Обычное утро (ОУ)
+    - Zerkalo.io (ex TUT.BY)
+    - DEV.BY
+    - Новы Час Online
+    - Позірк
+    - Новая Газета Европа
+    - ВОТ-ТАК ТВ
+    - Радыё Свабода
+    - CityDog
+    - Штодзень
+    - Флагшток
+    - ЕвроРадио
+    - Авторский проект Никиты Мелкозерова «Жизнь-малина»
+    - Белые Халаты (belhalat.news)
+    - Благотворительный фонд "Страна для жизни"
+    - Инициатива "Честные люди"
+    - Газета Салідарнасць
+    - REFORM.BY
+    - Медиазона Беларусь
+    - Onliner
+    - Petitions.by
+    - VoiceOfBelarus
+    - Our House
+    - Hrodna Life
+    - ЭХО Новости
+    - Беларусский расследовательский центр
+    - Thinktanks
+    - Наша візія
+    - БАЖ
+    - Газета СБ. Беларусь сегодня
+    - Беларусское телевидение (СТВ/БТ)
+    - charter97
+    - Настоящее Время
+    - EcoHome
+    - Malanka Media
+    - Телеканал Дождь
+    - Ходорковский LIVE
+    - Авторский проект Николая Халезина «Перетрем с Халезиным»
+    - Авторский проект Александра Ивулина «ЧестнОК-LIVE»
+    default: 0
+- type: input
+  id: new_section
+  attributes:
+    label: Название нового раздела
+    description: Заполните, только если площадки/рубрики ещё нет в списке (выпадающий список выше можно не переключать).
+- type: input
+  id: material_title
+  attributes:
+    label: Название материала
+    description: На языке оригинала, как в источнике. Если оставить пустым — бот попробует прочитать заголовок со страницы.
+- type: input
+  id: url
+  attributes:
+    label: Адрес материала (URL)
+    description: Ссылка на статью или текстовое интервью.
+    placeholder: https://
+  validations:
+    required: true
+- type: input
+  id: archive_is
+  attributes:
+    label: Ссылка на archive.today (необязательно)
+    description: Если уже сохранили страницу в archive.today — вставьте короткую ссылку, задача закроется сразу.
+    placeholder: https://archive.is/…
+- type: textarea
+  id: links
+  attributes:
+    label: Дополнительные ссылки
+    description: 'По одной на строку: ПОДПИСЬ=АДРЕС, например RU=https://… или AUDIO=/_posts/files/файл.mp3 (необязательно)'
+- type: dropdown
+  id: wayback
+  attributes:
+    label: Сохранить в Wayback Machine
+    options:
+    - Да
+    - Нет
+    default: 0
+- type: markdown
+  attributes:
+    value: '**Параметры нового раздела** (заполняются при необходимости, по умолчанию встанет в конец).'
+- type: dropdown
+  id: after
+  attributes:
+    label: Вставить новый раздел после
+    description: Новый раздел встанет сразу после выбранного.
+    options:
+    - Voice of America
+    - RFE/RL
+    - Radio France internationale (UA)
+    - Deutsche Welle
+    - 2digital.news
+    - Argument UA
+    - Inertia.pl
+    - Hackaday.io
+    - Наша Ніва
+    - Беларускае радыё Рацыя
+    - Белсат
+    - Рубрыка Бесараба «Топология сингулярности» (Раніца з Белсатам)
+    - Зеленый портал
+    - Обычное утро (ОУ)
+    - Zerkalo.io (ex TUT.BY)
+    - DEV.BY
+    - Новы Час Online
+    - Позірк
+    - Новая Газета Европа
+    - ВОТ-ТАК ТВ
+    - Радыё Свабода
+    - CityDog
+    - Штодзень
+    - Флагшток
+    - ЕвроРадио
+    - Авторский проект Никиты Мелкозерова «Жизнь-малина»
+    - Белые Халаты (belhalat.news)
+    - Благотворительный фонд "Страна для жизни"
+    - Инициатива "Честные люди"
+    - Газета Салідарнасць
+    - REFORM.BY
+    - Медиазона Беларусь
+    - Onliner
+    - Petitions.by
+    - VoiceOfBelarus
+    - Our House
+    - Hrodna Life
+    - ЭХО Новости
+    - Беларусский расследовательский центр
+    - Thinktanks
+    - Наша візія
+    - БАЖ
+    - Газета СБ. Беларусь сегодня
+    - Беларусское телевидение (СТВ/БТ)
+    - charter97
+    - Настоящее Время
+    - EcoHome
+    - Malanka Media
+    - Телеканал Дождь
+    - Ходорковский LIVE
+    - Авторский проект Николая Халезина «Перетрем с Халезиным»
+    - Авторский проект Александра Ивулина «ЧестнОК-LIVE»
+    default: 51

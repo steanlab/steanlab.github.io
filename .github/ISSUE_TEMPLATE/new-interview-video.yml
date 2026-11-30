@@ -1,17 +1,17 @@
-name: Новое интервью или комментарий в СМИ
+name: Новое интервью или комментарий в СМИ (видео)
 description: Добавить запись на страницу
-title: '[Интервью] '
+title: '[Интервью · видео] '
 labels:
 - new-interview
 body:
 - type: markdown
   attributes:
-    value: Поле **Add a title** выше менять не нужно — оставьте `[Интервью]` как есть, бот сам переименует задачу.
+    value: Поле **Add a title** выше менять не нужно — оставьте `[Интервью · видео]` как есть, бот сам переименует задачу.
 - type: dropdown
   id: section
   attributes:
     label: Раздел
-    description: Оставьте «Авто по URL» для известных площадок, выберите раздел из списка или заполните поле ниже.
+    description: Оставьте «Авто по URL» для запомненных YouTube-каналов, выберите раздел из списка или заполните поле ниже.
     options:
     - 🤖 Авто по URL (или новый раздел в поле ниже)
     - ➕ Новый раздел (название — в поле ниже)
@@ -72,7 +72,7 @@ body:
   id: new_section
   attributes:
     label: Название нового раздела
-    description: Заполните, только если площадки ещё нет в списке (можно не переключать выпадающий список выше).
+    description: Заполните, только если площадки/рубрики ещё нет в списке (выпадающий список выше можно не переключать).
 - type: input
   id: material_title
   attributes:
@@ -82,7 +82,8 @@ body:
   id: url
   attributes:
     label: Адрес материала (URL)
-    placeholder: https://
+    description: Ссылка на видео (YouTube, Vimeo, Odysee и др.).
+    placeholder: https://www.youtube.com/watch?v=...
   validations:
     required: true
 - type: input
@@ -101,7 +102,7 @@ body:
   id: links
   attributes:
     label: Дополнительные ссылки
-    description: 'По одной на строку: ПОДПИСЬ=АДРЕС, например RU=https://… (необязательно)'
+    description: 'По одной на строку: ПОДПИСЬ=АДРЕС, например AUDIO=/_posts/files/файл.mp3 или RU=https://… (необязательно)'
 - type: dropdown
   id: wayback
   attributes:

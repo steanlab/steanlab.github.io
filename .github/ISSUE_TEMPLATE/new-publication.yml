@@ -40,7 +40,7 @@ body:
   id: new_section
   attributes:
     label: Название нового раздела
-    description: Заполните, только если площадки ещё нет в списке (можно не переключать выпадающий список выше).
+    description: Заполните, только если площадки/рубрики ещё нет в списке (выпадающий список выше можно не переключать).
 - type: input
   id: material_title
   attributes:
@@ -50,6 +50,7 @@ body:
   id: url
   attributes:
     label: Адрес материала (URL)
+    description: Ссылка на публикацию.
     placeholder: https://
   validations:
     required: true
@@ -77,7 +78,7 @@ body:
   id: links
   attributes:
     label: Дополнительные ссылки
-    description: 'По одной на строку: ПОДПИСЬ=АДРЕС, например RU=https://… (необязательно)'
+    description: 'По одной на строку: ПОДПИСЬ=АДРЕС, например RU=https://… или AUDIO=/_posts/files/файл.mp3 (необязательно)'
 - type: dropdown
   id: wayback
   attributes:

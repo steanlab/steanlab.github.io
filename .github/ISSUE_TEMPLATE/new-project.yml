@@ -1,0 +1,82 @@
+name: Новый проект
+description: Добавить проект на страницу /projects/
+title: '[Проект] '
+labels:
+- new-project
+body:
+- type: markdown
+  attributes:
+    value: |-
+      Поле **Add a title** выше менять не нужно — оставьте `[Проект]` как есть, бот сам переименует задачу.
+
+      Текстовые поля поддерживают два режима: **просто текст** (подставится на все 4 языка) или **по строкам** `en=...`, `ru=...`, `be=...`, `pl=...`.
+- type: dropdown
+  id: group
+  attributes:
+    label: Раздел страницы проектов
+    options:
+    - Основной список
+    - Электроника и открытый код
+    default: 0
+- type: dropdown
+  id: position
+  attributes:
+    label: Позиция в разделе
+    options:
+    - В конец списка
+    - В начало списка
+    default: 0
+- type: textarea
+  id: project_title
+  attributes:
+    label: Название проекта
+    description: Одна строка или строками en=..., ru=..., be=..., pl=...
+    placeholder: ThinkPad X220 — restoration and mods
+  validations:
+    required: true
+- type: textarea
+  id: project_desc
+  attributes:
+    label: Описание проекта
+    description: Краткое описание (один абзац или строками en=..., ru=..., be=..., pl=...)
+  validations:
+    required: true
+- type: input
+  id: project_url
+  attributes:
+    label: Ссылка или путь на сайте (необязательно)
+    description: Внешний адрес (https://...), путь от корня (/stat/...) или local:путь (с префиксом языка). Можно оставить пустым.
+    placeholder: https://... или /stat/...
+- type: input
+  id: project_img
+  attributes:
+    label: Картинка или логотип (необязательно)
+    description: Сначала загрузите файл в images/projects/ и укажите путь /images/projects/файл.jpg (для логотипа слева можно https://...).
+    placeholder: /images/projects/...
+- type: dropdown
+  id: project_img_style
+  attributes:
+    label: Стиль картинки
+    options:
+    - Фото / сглаженный скриншот (как БелАЭС, badge154)
+    - Пиксель-арт (как Flipper Zero)
+    - Логотип слева (только для основного списка, как LAB-66 / REBIS)
+    default: 0
+- type: textarea
+  id: project_alt
+  attributes:
+    label: Подпись к картинке (для скринридеров, необязательно)
+    description: Только если указан скриншот/фото; если пусто — возьмёт название проекта.
+- type: input
+  id: project_id
+  attributes:
+    label: ID проекта (необязательно)
+    description: Латинский slug без пробелов для ключей i18n (например x220). Если пусто — сгенерируется сам.
+- type: dropdown
+  id: wayback
+  attributes:
+    label: Сохранить в Wayback Machine
+    options:
+    - Да
+    - Нет
+    default: 0

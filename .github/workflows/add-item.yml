@@ -13,13 +13,16 @@ permissions:
   issues: write
   pages: write
 
-concurrency:
-  group: archive-data
-  cancel-in-progress: false
-
 jobs:
   add:
     if: github.actor == github.repository_owner
+    concurrency:
+      group: archive-data
+      queue: max
+      cancel-in-progress: false
+    outputs:
+      changed: ${{ steps.bot.outputs.changed }}
+      sha: ${{ steps.commit.outputs.sha }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -28,7 +31,7 @@ jobs:
         with:
           python-version: "3.12"
 
-      - run: pip install pyyaml
+      - run: pip install "pyyaml>=6,<7"
 
       - name: Process issue event
         id: bot
@@ -38,18 +41,29 @@ jobs:
           IA_SECRET_KEY: ${{ secrets.IA_SECRET_KEY }}
         run: python3 tools/issue_bot.py run --event "$GITHUB_EVENT_PATH" --root . --out "$RUNNER_TEMP/bot"
 
-      - name: Self-check templates against data
+      - name: Sync issue forms
+        if: steps.bot.outputs.changed == 'true'
+        run: python3 tools/issue_bot.py forms --root .
+
+      - name: Self-check templates and forms against data
         if: steps.bot.outputs.changed == 'true'
         run: python3 tools/check_templates.py
 
       - name: Commit data
+        id: commit
         if: steps.bot.outputs.changed == 'true'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add _data/media.yml _data/publications.yml _data/added.yml _data/latest.yml _data/media_cards.yml
-          git commit -F "$RUNNER_TEMP/bot/commit.txt"
-          git push
+          git add _data/media.yml _data/publications.yml _data/added.yml _data/latest.yml _data/media_cards.yml .github/ISSUE_TEMPLATE/new-interview.yml .github/ISSUE_TEMPLATE/new-publication.yml .github/ISSUE_TEMPLATE/config.yml
+          if git diff --cached --quiet; then
+            echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+          else
+            git commit -F "$RUNNER_TEMP/bot/commit.txt"
+            git pull --rebase
+            git push
+            echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+          fi
 
       - name: Request Pages build
         if: steps.bot.outputs.changed == 'true'
@@ -57,6 +71,16 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: gh api -X POST "repos/${{ github.repository }}/pages/builds"
+
+      - name: Rename issue
+        if: steps.bot.outputs.has_issue_title == 'true'
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+          NUMBER: ${{ github.event.issue.number }}
+        run: |
+          IFS= read -r ISSUE_TITLE < "$RUNNER_TEMP/bot/issue_title.txt"
+          gh issue edit "$NUMBER" --title "$ISSUE_TITLE"
 
       - name: Comment on issue
         if: steps.bot.outputs.has_comment == 'true'
@@ -72,12 +96,39 @@ jobs:
           NUMBER: ${{ github.event.issue.number }}
         run: gh issue close "$NUMBER"
 
-      - name: Snapshot list pages in Wayback Machine
-        if: steps.bot.outputs.changed == 'true' && github.event_name == 'issues'
+      - name: Comment on failure
+        if: failure() && github.event.issue.number != ''
         continue-on-error: true
-        timeout-minutes: 25
+        env:
+          GH_TOKEN: ${{ github.token }}
+          NUMBER: ${{ github.event.issue.number }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: gh issue comment "$NUMBER" --body "Не удалось обработать задачу (ошибка в workflow). Подробности: $RUN_URL"
+
+  snapshot:
+    needs: add
+    if: needs.add.outputs.changed == 'true'
+    concurrency:
+      group: archive-snapshot
+      cancel-in-progress: true
+    permissions:
+      contents: read
+      pages: read
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - run: pip install "pyyaml>=6,<7"
+
+      - name: Snapshot list pages in Wayback Machine
+        continue-on-error: true
         env:
           GH_TOKEN: ${{ github.token }}
           IA_ACCESS_KEY: ${{ secrets.IA_ACCESS_KEY }}
           IA_SECRET_KEY: ${{ secrets.IA_SECRET_KEY }}
-        run: python3 tools/snapshot_pages.py --sha "$(git rev-parse HEAD)"
+        run: python3 tools/snapshot_pages.py --sha "${{ needs.add.outputs.sha }}"

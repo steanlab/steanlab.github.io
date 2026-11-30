@@ -19,7 +19,7 @@ import urllib.request
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import add_item as T  # noqa: E402
 
-PAGES = ["interview/", "bibliography/"]
+PAGES = ["interview/", "bibliography/", "projects/"]
 PREFIXES = ["", "ru/", "be/", "pl/"]
 
 
@@ -74,7 +74,7 @@ def main(argv=None, wayback=T.save_wayback, wait=wait_built, cdn_delay=15):
     access, secret = os.environ.get("IA_ACCESS_KEY"), os.environ.get("IA_SECRET_KEY")
     for url in page_urls(a.site):
         try:
-            lines.append("%s -> %s" % (url, wayback(url, access=access, secret=secret, wait=120)))
+            lines.append("%s -> %s" % (url, wayback(url, access=access, secret=secret, wait=75)))
         except Exception as e:
             lines.append("%s -> не удалось (%s)" % (url, str(e)[:150]))
         time.sleep(3)

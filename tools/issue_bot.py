@@ -2,13 +2,13 @@
 """Добавление записей через форму issue на GitHub.
 
   issue_bot.py forms [--check] [--root .]   сгенерировать (или проверить) формы .github/ISSUE_TEMPLATE/*.yml
-                                            из разделов _data/*.yml (список разделов в форме — выпадающий)
   issue_bot.py run --event FILE --out DIR   обработать событие GitHub Actions (issues.opened или issue_comment.created)
 
 Формы:
   * Новое интервью или комментарий в СМИ (текстовое) -> _data/media.yml
   * Новое интервью или комментарий в СМИ (видео)     -> _data/media.yml (YouTube + Odysee)
   * Новая публикация                                 -> _data/publications.yml
+  * Новый проект                                     -> _data/projects.yml + _data/i18n.yml
 """
 import argparse
 import html
@@ -48,6 +48,32 @@ NO_MARK = "без метки"
 MARK_SEP = " — "
 NO_RESPONSE = "_No response_"
 
+# Поля формы «Новый проект»
+F_PROJ_GROUP = "Раздел страницы проектов"
+F_PROJ_POS = "Позиция в разделе"
+F_PROJ_TITLE = "Название проекта"
+F_PROJ_DESC = "Описание проекта"
+F_PROJ_URL = "Ссылка или путь на сайте (необязательно)"
+F_PROJ_IMG = "Картинка или логотип (необязательно)"
+F_PROJ_IMG_STYLE = "Стиль картинки"
+F_PROJ_ALT = "Подпись к картинке (для скринридеров, необязательно)"
+F_PROJ_ID = "ID проекта (необязательно)"
+PROJ_GROUPS = {
+    "Основной список": "main",
+    "Электроника и открытый код": "hardware",
+}
+PROJ_POS = {"В конец списка": "end", "В начало списка": "start"}
+PROJ_IMG_STYLES = {
+    "Фото / сглаженный скриншот (как БелАЭС, badge154)": "photo",
+    "Пиксель-арт (как Flipper Zero)": "pixel",
+    "Логотип слева (только для основного списка, как LAB-66 / REBIS)": "logo",
+}
+PROJECTS_FILE = "_data/projects.yml"
+I18N_FILE = "_data/i18n.yml"
+LANG_ORDER = ("en", "ru", "be", "pl")
+ML_LINE = re.compile(r"^(en|ru|be|pl)\s*=\s*(.+)$", re.I)
+PROJ_ID_OK = re.compile(r"^[a-z0-9][a-z0-9_-]{0,48}$")
+
 FORMS = {
     "media_text": {
         "file": "new-interview-text.yml",
@@ -69,6 +95,13 @@ FORMS = {
         "name": "Новая публикация",
         "prefix": "[Публикация] ",
         "label": "new-publication",
+    },
+    "projects": {
+        "file": "new-project.yml",
+        "data": "projects",
+        "name": "Новый проект",
+        "prefix": "[Проект] ",
+        "label": "new-project",
     },
 }
 LEGACY_FORMS = (os.path.join(".github", "ISSUE_TEMPLATE", "new-interview.yml"),)
@@ -100,6 +133,14 @@ SHARED_HOSTS = {
     "github.com",
 }
 
+TRANSLIT = {
+    "а": "a", "б": "b", "в": "v", "г": "g", "д": "d", "е": "e", "ё": "yo", "ж": "zh", "з": "z",
+    "и": "i", "й": "y", "і": "i", "к": "k", "л": "l", "м": "m", "н": "n", "о": "o", "п": "p",
+    "р": "r", "с": "s", "т": "t", "у": "u", "ў": "u", "ф": "f", "х": "h", "ц": "ts", "ч": "ch",
+    "ш": "sh", "щ": "sch", "ъ": "", "ы": "y", "ь": "", "э": "e", "ю": "yu", "я": "ya",
+    "ą": "a", "ć": "c", "ę": "e", "ł": "l", "ń": "n", "ó": "o", "ś": "s", "ź": "z", "ż": "z",
+}
+
 
 # ------------------------------------------------------------------ формы
 def section_titles(root, key):
@@ -123,7 +164,54 @@ def mark_options(marks):
     return [NO_MARK] + ["%s%s%s" % (m["code"], MARK_SEP, m["name"]) for m in marks]
 
 
+def build_project_form():
+    cfg = FORMS["projects"]
+    body = [
+        {"type": "markdown", "attributes": {
+            "value": "Поле **Add a title** выше менять не нужно — оставьте `[Проект]` как есть, бот сам переименует задачу.\n\n"
+                     "Текстовые поля поддерживают два режима: **просто текст** (подставится на все 4 языка) "
+                     "или **по строкам** `en=...`, `ru=...`, `be=...`, `pl=...`."}},
+        {"type": "dropdown", "id": "group", "attributes": {
+            "label": F_PROJ_GROUP,
+            "options": list(PROJ_GROUPS), "default": 0}},
+        {"type": "dropdown", "id": "position", "attributes": {
+            "label": F_PROJ_POS, "options": list(PROJ_POS), "default": 0}},
+        {"type": "textarea", "id": "project_title", "attributes": {
+            "label": F_PROJ_TITLE,
+            "description": "Одна строка или строками en=..., ru=..., be=..., pl=...",
+            "placeholder": "ThinkPad X220 — restoration and mods"},
+         "validations": {"required": True}},
+        {"type": "textarea", "id": "project_desc", "attributes": {
+            "label": F_PROJ_DESC,
+            "description": "Краткое описание (один абзац или строками en=..., ru=..., be=..., pl=...)"},
+         "validations": {"required": True}},
+        {"type": "input", "id": "project_url", "attributes": {
+            "label": F_PROJ_URL,
+            "description": "Внешний адрес (https://...), путь от корня (/stat/...) или local:путь (с префиксом языка). Можно оставить пустым.",
+            "placeholder": "https://... или /stat/..."}},
+        {"type": "input", "id": "project_img", "attributes": {
+            "label": F_PROJ_IMG,
+            "description": "Сначала загрузите файл в images/projects/ и укажите путь /images/projects/файл.jpg (для логотипа слева можно https://...).",
+            "placeholder": "/images/projects/..."}},
+        {"type": "dropdown", "id": "project_img_style", "attributes": {
+            "label": F_PROJ_IMG_STYLE,
+            "options": list(PROJ_IMG_STYLES), "default": 0}},
+        {"type": "textarea", "id": "project_alt", "attributes": {
+            "label": F_PROJ_ALT,
+            "description": "Только если указан скриншот/фото; если пусто — возьмёт название проекта."}},
+        {"type": "input", "id": "project_id", "attributes": {
+            "label": F_PROJ_ID,
+            "description": "Латинский slug без пробелов для ключей i18n (например x220). Если пусто — сгенерируется сам."}},
+        {"type": "dropdown", "id": "wayback", "attributes": {
+            "label": F_ARCHIVE, "options": [YES, NO], "default": 0}},
+    ]
+    return {"name": cfg["name"], "description": "Добавить проект на страницу /projects/",
+            "title": cfg["prefix"], "labels": [cfg["label"]], "body": body}
+
+
 def build_form(form_key, titles, marks):
+    if form_key == "projects":
+        return build_project_form()
     cfg = FORMS[form_key]
     data_key = cfg["data"]
     if form_key == "media_video":
@@ -198,11 +286,17 @@ def dump_form(form):
 
 def all_forms(root):
     out = {}
+    marks = load_marks(root)
+    cache = {}
     for fk, cfg in FORMS.items():
         dk = cfg["data"]
-        out[os.path.join(".github", "ISSUE_TEMPLATE", cfg["file"])] = dump_form(
-            build_form(fk, section_titles(root, dk), load_marks(root))
-        )
+        if dk == "projects":
+            form = build_project_form()
+        else:
+            if dk not in cache:
+                cache[dk] = section_titles(root, dk)
+            form = build_form(fk, cache[dk], marks)
+        out[os.path.join(".github", "ISSUE_TEMPLATE", cfg["file"])] = dump_form(form)
     out[os.path.join(".github", "ISSUE_TEMPLATE", "config.yml")] = "blank_issues_enabled: false\n"
     return out
 
@@ -431,16 +525,18 @@ def find_form_key(root, f, labels, issue_title=""):
     for fk, cfg in FORMS.items():
         if (issue_title or "").startswith(cfg["prefix"]):
             return fk
+    if F_PROJ_DESC in f and F_PROJ_TITLE in f:
+        return "projects"
     if F_ODYSEE in f:
         return "media_video"
     for fk, cfg in FORMS.items():
         if cfg["label"] in labels:
             return fk
     sec = f.get(F_SECTION, "")
-    hits = [dk for dk in T.DATA if sec in section_titles(root, dk)]
+    hits = [dk for dk in ("media", "publications") if sec in section_titles(root, dk)]
     if len(hits) == 1:
         return "media_text" if hits[0] == "media" else "publications"
-    raise ValueError("не удалось определить, интервью это или публикация (раздел «%s»)" % sec)
+    raise ValueError("не удалось определить тип формы (раздел «%s»)" % sec)
 
 
 def find_kind(root, f, labels, issue_title=""):
@@ -469,6 +565,219 @@ def resolve_section(root, key, f, url, yt_meta=None):
     return False, raw_sec, 1, None
 
 
+# ------------------------------------------------------------------ проекты
+def leading_comments(path):
+    out = []
+    with open(path, encoding="utf-8") as f:
+        for line in f:
+            if line.startswith("#"):
+                out.append(line)
+            else:
+                break
+    return "".join(out)
+
+
+def parse_ml(raw, field_name, required=True, max_len=1500):
+    text = (raw or "").strip()
+    if not text:
+        if required:
+            raise ValueError("поле «%s» не заполнено" % field_name)
+        return None
+    lines = [l.strip() for l in text.replace("\r\n", "\n").split("\n") if l.strip()]
+    if lines and all(ML_LINE.match(l) for l in lines):
+        out = {}
+        for l in lines:
+            m = ML_LINE.match(l)
+            lang = m.group(1).lower()
+            val = " ".join(m.group(2).split())
+            if len(val) > max_len:
+                raise ValueError("значение в поле «%s» (%s) слишком длинное" % (field_name, lang))
+            out[lang] = val
+        base = out.get("en") or next(iter(out.values()))
+        return {k: out.get(k, base) for k in LANG_ORDER}
+    val = " ".join(text.split())
+    if len(val) > max_len:
+        raise ValueError("значение в поле «%s» слишком длинное" % field_name)
+    return {k: val for k in LANG_ORDER}
+
+
+def slugify_project(text, used_keys):
+    s = "".join(TRANSLIT.get(ch, ch) for ch in (text or "").lower())
+    s = re.sub(r"[^a-z0-9]+", "_", s).strip("_")[:28].strip("_") or "item"
+    cand, n = s, 2
+    while ("proj_%s_title" % cand) in used_keys or ("proj_%s_text" % cand) in used_keys or ("proj_%s_shot" % cand) in used_keys:
+        cand = "%s_%d" % (s[:24], n)
+        n += 1
+    return cand
+
+
+def check_local_path(root, p):
+    clean = p.split("#", 1)[0].split("?", 1)[0]
+    rel = clean.lstrip("/")
+    if not rel or ".." in rel.split("/") or re.search(r"\s", clean):
+        raise ValueError("некорректный внутренний путь сайта: «%s»" % p[:80])
+    base = rel.rstrip("/")
+    candidates = [
+        os.path.join(root, base),
+        os.path.join(root, base + ".md"),
+        os.path.join(root, base + ".html"),
+        os.path.join(root, base, "index.html"),
+        os.path.join(root, base, "index.md"),
+    ]
+    if not any(os.path.exists(c) for c in candidates):
+        raise ValueError("путь «%s» не найден в репозитории" % p)
+
+
+def validate_project_url(raw, root):
+    t = (raw or "").strip()
+    if not t:
+        return None
+    if t.startswith(("http://", "https://")):
+        if not URL_OK.match(t) or len(t) > 2000 or not balanced(t, "(", ")"):
+            raise ValueError("некорректная внешняя ссылка проекта: «%s»" % t[:80])
+        return {"url": t, "external": True}
+    if t.startswith("local:"):
+        sub = t[6:].strip().lstrip("/")
+        if not sub:
+            raise ValueError("после `local:` должен идти путь, например `local:about/#publications`")
+        check_local_path(root, "/" + sub)
+        return {"url": sub, "local": True}
+    if t.startswith("/"):
+        check_local_path(root, t)
+        return {"url": t}
+    raise ValueError("адрес проекта должен начинаться с `https://`, с `/` или с `local:`")
+
+
+def validate_project_img(raw_img, style_label, group, root):
+    img = (raw_img or "").strip()
+    if not img:
+        return None
+    style = PROJ_IMG_STYLES.get(style_label or "", "photo")
+    if img.startswith("/"):
+        if ".." in img.split("/") or re.search(r"\s", img):
+            raise ValueError("некорректный путь к картинке: «%s»" % img[:80])
+        if not os.path.isfile(os.path.join(root, img.lstrip("/"))):
+            raise ValueError("картинка «%s» не найдена в репозитории — сначала загрузите её (например, в images/projects/) и ответьте `/retry`" % img)
+    elif img.startswith(("http://", "https://")):
+        if not URL_OK.match(img) or len(img) > 2000 or not balanced(img, "(", ")"):
+            raise ValueError("некорректный URL картинки: «%s»" % img[:80])
+        if style != "logo":
+            raise ValueError("внешний URL картинки поддерживается только для стиля «Логотип слева»; скриншот нужно загрузить в images/projects/")
+    else:
+        raise ValueError("путь к картинке должен начинаться с `/` (например `/images/projects/pic.jpg`) или `https://`")
+
+    if style == "logo":
+        if group == "hardware":
+            raise ValueError("в разделе «Электроника и открытый код» поддерживается только скриншот/фото, а не логотип слева")
+        return {"kind": "image", "val": img}
+    return {"kind": "shot", "val": img, "photo": style == "photo"}
+
+
+def handle_project_issue(ev, root, wayback):
+    r = Result()
+    f = parse_body(ev["issue"].get("body"))
+    try:
+        group = PROJ_GROUPS.get(f.get(F_PROJ_GROUP, ""), "main")
+        pos = PROJ_POS.get(f.get(F_PROJ_POS, ""), "end")
+        title_ml = parse_ml(f.get(F_PROJ_TITLE), F_PROJ_TITLE, required=True, max_len=240)
+        desc_ml = parse_ml(f.get(F_PROJ_DESC), F_PROJ_DESC, required=True, max_len=1500)
+        url_info = validate_project_url(f.get(F_PROJ_URL), root)
+        img_info = validate_project_img(f.get(F_PROJ_IMG), f.get(F_PROJ_IMG_STYLE), group, root)
+        alt_ml = parse_ml(f.get(F_PROJ_ALT), F_PROJ_ALT, required=False, max_len=300) if (img_info and img_info["kind"] == "shot") else None
+
+        proj_path = os.path.join(root, PROJECTS_FILE)
+        i18n_path = os.path.join(root, I18N_FILE)
+        projects = yaml.safe_load(open(proj_path, encoding="utf-8")) or []
+        i18n = yaml.safe_load(open(i18n_path, encoding="utf-8")) or {}
+        used_keys = set().union(*(set(i18n.get(l) or {}) for l in LANG_ORDER))
+
+        raw_id = (f.get(F_PROJ_ID) or "").strip().lower()
+        if raw_id:
+            if not PROJ_ID_OK.match(raw_id):
+                raise ValueError("ID проекта должен состоять из латиницы, цифр, «-» или «_»")
+            if any(("proj_%s_%s" % (raw_id, sfx)) in used_keys for sfx in ("title", "text", "shot")):
+                raise ValueError("ключи `proj_%s_*` уже заняты в _data/i18n.yml" % raw_id)
+            slug = raw_id
+        else:
+            slug = slugify_project(title_ml["en"], used_keys)
+
+        if url_info:
+            new_u = url_info["url"]
+            for p in projects:
+                u = p.get("url")
+                if not u:
+                    continue
+                if u == new_u or (u.startswith("http") and new_u.startswith("http") and T.url_key(u) == T.url_key(new_u)):
+                    raise ValueError("проект с таким адресом уже существует: " + new_u)
+
+        t_key = "proj_%s_title" % slug
+        d_key = "proj_%s_text" % slug
+        entry = {"title_key": t_key, "text_key": d_key}
+        if group == "hardware":
+            entry["group"] = "hardware"
+        if url_info:
+            if url_info.get("external"):
+                entry["external"] = True
+            if url_info.get("local"):
+                entry["local"] = True
+            entry["url"] = url_info["url"]
+
+        for l in LANG_ORDER:
+            i18n.setdefault(l, {})[t_key] = title_ml[l]
+            i18n[l][d_key] = desc_ml[l]
+
+        if img_info:
+            if img_info["kind"] == "image":
+                entry["image"] = img_info["val"]
+            else:
+                s_key = "proj_%s_shot" % slug
+                alt = alt_ml or title_ml
+                for l in LANG_ORDER:
+                    i18n[l][s_key] = alt[l]
+                if img_info["photo"]:
+                    entry["shot_photo" if group == "hardware" else "shot_smooth"] = True
+                entry["shot"] = img_info["val"]
+                entry["shot_alt_key"] = s_key
+
+        hw_idx = next((i for i, x in enumerate(projects) if x.get("group") == "hardware"), len(projects))
+        if group == "main":
+            projects.insert(0 if pos == "start" else hw_idx, entry)
+        else:
+            if pos == "start":
+                projects.insert(hw_idx, entry)
+            else:
+                projects.append(entry)
+
+        note = ""
+        if url_info and url_info.get("external") and f.get(F_ARCHIVE, YES) == YES:
+            try:
+                snap = wayback(url_info["url"], access=os.environ.get("IA_ACCESS_KEY"), secret=os.environ.get("IA_SECRET_KEY"))
+                note = "Wayback Machine (ссылка проекта): %s" % snap
+            except Exception as e:
+                note = "Wayback Machine: сохранить внешнюю ссылку не удалось (%s)." % str(e)[:200]
+
+        proj_text = leading_comments(proj_path) + yaml.dump(projects, Dumper=yaml.SafeDumper, allow_unicode=True,
+                                                            sort_keys=False, width=10 ** 9, default_flow_style=False)
+        i18n_text = leading_comments(i18n_path) + yaml.dump(i18n, Dumper=yaml.SafeDumper, allow_unicode=True,
+                                                            sort_keys=False, width=10 ** 9, default_flow_style=False)
+        A.write(proj_path, proj_text)
+        A.write(i18n_path, i18n_text)
+    except (ValueError, SystemExit) as e:
+        r.comment = "Проект не добавлен: %s\n\nИсправьте описание задачи и ответьте `/retry` (или создайте новую)." % (str(e).split("\n")[0])
+        return r
+
+    r.changed = True
+    r.close = True
+    r.issue_title = format_issue_title(FORMS["projects"]["prefix"], "hardware" if group == "hardware" else "основной", title_ml["en"])
+    r.commit = "Добавлен проект: %s (_data/projects.yml)" % title_ml["en"][:80]
+    lines = ["Проект `%s` (`%s`) добавлен в `_data/projects.yml` и `_data/i18n.yml`." % (slug, title_ml["en"])]
+    if note:
+        lines.append(note)
+    lines.append("Задача закрыта.")
+    r.comment = "\n\n".join(lines)
+    return r
+
+
 # ------------------------------------------------------------------ события
 class Result:
     def __init__(self):
@@ -489,6 +798,8 @@ def handle_issue(ev, root, wayback, fetch_title=fetch_page_title):
     r = Result()
     issue = ev["issue"]
     f = parse_body(issue.get("body"))
+    if F_PROJ_DESC in f and F_PROJ_TITLE in f:
+        return handle_project_issue(ev, root, wayback)
     if F_SECTION not in f or F_URL not in f:
         return r                                   # не наша форма
     labels = [l["name"] for l in issue.get("labels", [])]
@@ -568,11 +879,11 @@ def handle_comment(ev, root, wayback=T.save_wayback, fetch_title=fetch_page_titl
     r = Result()
     issue, comment = ev["issue"], ev["comment"]
     f = parse_body(issue.get("body"))
-    if F_SECTION not in f or F_URL not in f:
-        return r
     text = comment.get("body", "")
     if RETRY_CMD.match(text):
         return handle_issue(ev, root, wayback, fetch_title=fetch_title)
+    if F_SECTION not in f or F_URL not in f:
+        return r
     arch = extract_archive_url(text)
     od = extract_odysee_url(text)
     if not arch and not od:

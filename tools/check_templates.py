@@ -125,10 +125,16 @@ def cond_eval(ctx, c):
     if " and " in c:
         left, right = c.split(" and ", 1)
         return cond_eval(ctx, left) and cond_eval(ctx, right)
-    m = re.fullmatch(r"(.+?)\s*(==|!=)\s*(.+)", c)
+    m = re.fullmatch(r"(.+?)\s*(==|!=|>=|<=|>|<)\s*(.+)", c)
     if m:
-        a, b = lookup(ctx, m.group(1)), lookup(ctx, m.group(3))
-        return (a == b) if m.group(2) == "==" else (a != b)
+        a, op, b = lookup(ctx, m.group(1)), m.group(2), lookup(ctx, m.group(3))
+        if op == "==":
+            return a == b
+        if op == "!=":
+            return a != b
+        if a is None or b is None:
+            return False
+        return {">": a > b, "<": a < b, ">=": a >= b, "<=": a <= b}[op]
     return truthy(lookup(ctx, c))
 
 
@@ -142,6 +148,13 @@ def evaluate(ctx, expr):
             v = (v or 0) + lookup(ctx, arg)
         elif name == "default":
             v = v if truthy(v) and v != "" else lookup(ctx, arg)
+        elif name == "where":
+            k_attr, _, v_expr = arg.partition(",")
+            key_name = lookup(ctx, k_attr.strip())
+            want_val = lookup(ctx, v_expr.strip())
+            v = [x for x in (v or []) if isinstance(x, dict) and x.get(key_name) == want_val]
+        elif name == "first":
+            v = v[0] if isinstance(v, list) and v else None
     return v
 
 
@@ -192,7 +205,7 @@ def render_layout(path, ctx):
 
 
 def render_body(path, ctx):
-    """Исполняет весь файл шаблона (без front matter) и возвращает текст; для проверки главной."""
+    """Исполняет весь файл шаблона (без front matter) и возвращает текст."""
     src = open(path, encoding="utf-8").read()
     src = re.sub(r"\A---\n.*?\n---\n", "", src, flags=re.S)
     inc_dir = os.path.join(os.path.dirname(os.path.dirname(path)), "_includes")
@@ -285,6 +298,36 @@ def check_publications(root, i18n):
     return ok
 
 
+def check_projects(root, i18n):
+    """Страница проектов: ключи i18n, локальные картинки и шаблон projects.html."""
+    projects = yaml.safe_load(open(os.path.join(root, "_data", "projects.yml"), encoding="utf-8")) or []
+    cfg = yaml.safe_load(open(os.path.join(root, "_config.yml"), encoding="utf-8")) or {}
+    langs_cfg = cfg.get("languages", [])
+    ok = isinstance(projects, list) and len(projects) > 0
+    for p in projects:
+        for kfield in ("title_key", "text_key", "shot_alt_key"):
+            k = p.get(kfield)
+            if k:
+                for lang in ("en", "ru", "be", "pl"):
+                    if not i18n[lang].get(k):
+                        print("projects      нет ключа i18n.%s.%s" % (lang, k))
+                        ok = False
+        for imgfield in ("shot", "image"):
+            iv = p.get(imgfield, "")
+            if iv.startswith("/") and not os.path.isfile(os.path.join(root, iv.lstrip("/"))):
+                print("projects      нет файла %s" % iv)
+                ok = False
+    for lang in ("en", "ru", "be", "pl"):
+        ctx = {"site": {"data": {"projects": projects, "i18n": i18n}, "languages": langs_cfg, "baseurl": ""},
+               "page": {"lang": lang, "title": "P"}, "content": ""}
+        out = render_body(os.path.join(root, "_layouts", "projects.html"), ctx)
+        items = len(re.findall(r'<li class="project', out))
+        same = items == len(projects) and i18n[lang]["proj_hw_heading"] in out and "{{" not in out and "{%" not in out
+        print("projects      %-3s %s  (%d проектов)" % (lang, "совпало" if same else "РАСХОЖДЕНИЕ", items))
+        ok &= same
+    return ok
+
+
 def check_static(root, i18n):
     """Статические проверки шаблонов: опечатки `%%`, переменные во внутренних слоях, ключи i18n, latest.yml."""
     ok = True
@@ -364,6 +407,7 @@ def main():
     ok &= check_home(root, i18n)
     ok &= check_media(root, i18n)
     ok &= check_publications(root, i18n)
+    ok &= check_projects(root, i18n)
     ok &= check_forms(root)
     sys.exit(0 if ok else 1)
 

@@ -23,10 +23,15 @@
     <a class="bm" id="bm-pub" href="#">+ Публикация</a>
     <button type="button" onclick="copyBm('bm-pub',this)">Копировать</button>
   </div>
+  <div class="row">
+    <a class="bm" id="bm-prj" href="#">+ Проект</a>
+    <button type="button" onclick="copyBm('bm-prj',this)">Копировать</button>
+  </div>
   <script>
-    const mk = (tpl) => "javascript:(()=>{const u=new URL(location.href);for(const k of[...u.searchParams.keys()])if(k.startsWith('utm_')||['fbclid','gclid','yclid','mc_cid','mc_eid'].includes(k))u.searchParams.delete(k);const t=(document.querySelector('meta[property=\"og:title\"]')?.content||document.querySelector('meta[name=\"twitter:title\"]')?.content||document.title||'').trim();const q=new URLSearchParams({template:'"+tpl+"',material_title:t,url:u.toString()});window.open('https://github.com/steanlab/steanlab.github.io/issues/new?'+q.toString(),'_blank');})();";
-    document.getElementById("bm-int").href = mk("new-interview.yml");
-    document.getElementById("bm-pub").href = mk("new-publication.yml");
+    const cleanUrl = "const u=new URL(location.href);for(const k of[...u.searchParams.keys()])if(k.startsWith('utm_')||['fbclid','gclid','yclid','mc_cid','mc_eid'].includes(k))u.searchParams.delete(k);const t=(document.querySelector('meta[property=\"og:title\"]')?.content||document.querySelector('meta[name=\"twitter:title\"]')?.content||document.title||'').trim();";
+    document.getElementById("bm-int").href = "javascript:(()=>{" + cleanUrl + "const h=u.hostname.replace(/^www\\./,'').toLowerCase();const tpl=['youtube.com','m.youtube.com','youtu.be','odysee.com','vimeo.com'].includes(h)?'new-interview-video.yml':'new-interview-text.yml';const q=new URLSearchParams({template:tpl,material_title:t,url:u.toString()});window.open('https://github.com/steanlab/steanlab.github.io/issues/new?'+q.toString(),'_blank');})();";
+    document.getElementById("bm-pub").href = "javascript:(()=>{" + cleanUrl + "const q=new URLSearchParams({template:'new-publication.yml',material_title:t,url:u.toString()});window.open('https://github.com/steanlab/steanlab.github.io/issues/new?'+q.toString(),'_blank');})();";
+    document.getElementById("bm-prj").href = "javascript:(()=>{" + cleanUrl + "const q=new URLSearchParams({template:'new-project.yml',project_title:t,project_url:u.toString()});window.open('https://github.com/steanlab/steanlab.github.io/issues/new?'+q.toString(),'_blank');})();";
     async function copyBm(id, btn) {
       await navigator.clipboard.writeText(document.getElementById(id).href);
       const old = btn.textContent; btn.textContent = "Скопировано";

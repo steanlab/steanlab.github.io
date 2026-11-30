@@ -460,7 +460,7 @@ def stats_and_defects(data):
     d["необычные подписи ссылок (возможные опечатки)"] = sorted({
         p["label"] for _, e in it for p in e.get("links", []) if "label" in p and
         not re.fullmatch(r"WEBARCHIVE(BE|BY|EN|RU|UA)?|ARCHIVE\.IS|AUDIO|RU|BE|BY|EN|CONIFER|GHOSTARCHIVE|MEDIUM|"
-                         r"TELEGRA\.PH|TXT|SCREENSHOT|ПАДКАСТ|\d+",
+                         r"ODYSEE|RD|ST|TELEGRA\.PH|TXT|SCREENSHOT|ПАДКАСТ|\d+",
                          re.sub(r"[\s_()]+", "", p["label"]).upper())})
     d["текст перед ссылкой, не похожий на маркер платформы"] = [
         "%s → %s" % (e["lead"], e["title"][:60]) for _, e in it if "lead" in e]

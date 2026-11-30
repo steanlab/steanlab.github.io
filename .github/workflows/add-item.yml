@@ -7,6 +7,7 @@ on:
     types: [opened]
   issue_comment:
     types: [created]
+  workflow_dispatch:
 
 permissions:
   contents: write
@@ -15,7 +16,7 @@ permissions:
 
 jobs:
   add:
-    if: github.actor == github.repository_owner
+    if: github.actor == github.repository_owner && github.event_name != 'workflow_dispatch'
     concurrency:
       group: archive-data
       queue: max
@@ -132,3 +133,47 @@ jobs:
           IA_ACCESS_KEY: ${{ secrets.IA_ACCESS_KEY }}
           IA_SECRET_KEY: ${{ secrets.IA_SECRET_KEY }}
         run: python3 tools/snapshot_pages.py --sha "${{ needs.add.outputs.sha }}"
+
+  sync:
+    if: github.actor == github.repository_owner && github.event_name == 'workflow_dispatch'
+    concurrency:
+      group: archive-data
+      queue: max
+      cancel-in-progress: false
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - run: pip install "pyyaml>=6,<7"
+
+      - name: Refresh derived data and issue forms
+        run: |
+          python3 -c "import sys; sys.path.insert(0, 'tools'); import make_latest as ML; ML.regenerate('.')"
+          python3 tools/issue_bot.py forms --root .
+
+      - name: Self-check templates and forms against data
+        run: python3 tools/check_templates.py
+
+      - name: Commit updated forms and data
+        id: commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add _data/latest.yml _data/media_cards.yml .github/ISSUE_TEMPLATE/new-interview.yml .github/ISSUE_TEMPLATE/new-publication.yml .github/ISSUE_TEMPLATE/config.yml
+          if ! git diff --cached --quiet; then
+            git commit -m "Обновлены формы issue и кэш данных"
+            git pull --rebase
+            git push
+            echo "pushed=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Request Pages build
+        if: steps.commit.outputs.pushed == 'true'
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X POST "repos/${{ github.repository }}/pages/builds"

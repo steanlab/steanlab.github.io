@@ -1,13 +1,5 @@
 #!/usr/bin/env python3
-"""Проверка шаблона _layouts/archive.html без Jekyll.
-
-Здесь нет Jekyll и Liquid, поэтому тело шаблона (до тега <article>) исполняется мини-интерпретатором
-подмножества Liquid (assign, capture, for, if/elsif/else, unless, comment, вывод значений, обрезка
-пробелов `{%-` и `-%}`). Результат — Markdown, который Jekyll передал бы в markdownify.
-Он сравнивается СТРОГО (байт в байт) с тем, что собирает tools/archive_data.py (render) из тех же
-данных, после замены вводного абзаца и слова «СОДЕРЖАНИЕ» на тексты выбранного языка.
-Это проверка логики шаблона, а не замена сборки Jekyll: настоящая сборка проверяется на GitHub Pages.
-"""
+"""Проверка шаблонов Jekyll и форм Issue против данных."""
 import os
 import re
 import sys
@@ -33,7 +25,6 @@ def tokenize(src):
             out.append([kind, body, left, right])
         else:
             out.append(["text", part, False, False])
-    # обрезка пробелов только в соседних текстовых узлах
     for i, t in enumerate(out):
         if t[0] == "text":
             continue
@@ -45,8 +36,6 @@ def tokenize(src):
 
 
 def parse(tokens):
-    """-> дерево: ('text',s) ('out',expr) ('assign',name,expr) ('capture',name,body) ('for',v,expr,body)
-    ('if',[(cond,body),...,(None,body)]) ('unless',cond,body)"""
     pos = 0
 
     def block(stop):
@@ -94,8 +83,7 @@ def parse(tokens):
                 raise SystemExit("неподдерживаемый тег: " + body)
         return nodes
 
-    tree = block(set())
-    return tree
+    return block(set())
 
 
 def lookup(ctx, expr):
@@ -108,7 +96,6 @@ def lookup(ctx, expr):
         return expr[1:-1]
     if re.fullmatch(r"-?\d+", expr):
         return int(expr)
-    # путь вида a.b[c].d
     parts = re.findall(r"[\w\-]+|\[[^\]]+\]", expr)
     if not parts or not re.fullmatch(r"[\w\-]+(\.[\w\-]+|\[[^\]]+\])*", expr):
         raise SystemExit("не разобрал выражение: " + expr)
@@ -132,7 +119,6 @@ def truthy(v):
 
 
 def cond_eval(ctx, c):
-    # в шаблоне используются простые условия и одиночное «or»; and/or в Liquid вычисляются справа налево
     if " or " in c:
         left, right = c.split(" or ", 1)
         return cond_eval(ctx, left) or cond_eval(ctx, right)
@@ -147,7 +133,6 @@ def cond_eval(ctx, c):
 
 
 def evaluate(ctx, expr):
-    """Значение выражения с фильтрами `| plus: N` и `| default: X` (остальные фильтры игнорируются)."""
     parts = [x.strip() for x in expr.split("|")]
     v = lookup(ctx, parts[0])
     for f in parts[1:]:
@@ -199,7 +184,7 @@ def run(nodes, ctx):
 def render_layout(path, ctx):
     src = open(path, encoding="utf-8").read()
     src = re.sub(r"\A---\n.*?\n---\n", "", src, flags=re.S)
-    head = src.split("<article", 1)[0]          # всё до разметки страницы — это сборка Markdown
+    head = src.split("<article", 1)[0]
     tree = parse(tokenize(head))
     c = dict(ctx)
     run(tree, c)
@@ -329,17 +314,17 @@ def check_static(root, i18n):
                 bad.append("%s: нет файла _includes/%s" % (f, inc))
     print("шаблоны: «%%» не найдено" if not bad else "шаблоны: ОШИБКИ " + "; ".join(bad))
     ok &= not bad
-    # внутренние слои (layout: default) рисуются раньше внешнего: lang/t/home задаём в каждом сами
+    layers_ok = True
     for f in sorted(os.listdir(os.path.join(root, "_layouts"))):
         src = open(os.path.join(root, "_layouts", f), encoding="utf-8").read()
         body = re.sub(r"\{%-?\s*assign .*?-?%\}", "", src, flags=re.S)
         tags = " ".join(re.findall(r"\{\{.*?\}\}|\{%.*?%\}", body, re.S))
         for var, pat in (("t", r"(?<![\w.])t\."), ("home", r"(?<![\w.])home\b"), ("lang", r"(?<![\w.])lang\b")):
-            if re.search(pat, tags) and ("assign %s =" % var) not in src and f != "default.html" or (
-                    f == "default.html" and re.search(pat, tags) and ("assign %s =" % var) not in src):
+            if re.search(pat, tags) and ("assign %s =" % var) not in src:
                 print("слой %-14s использует «%s», но не задаёт его" % (f, var))
-                ok = False
-    print("слои: переменные t/home заданы везде, где используются" if ok else "слои: ЕСТЬ ПРОБЛЕМЫ")
+                layers_ok = False
+    print("слои: переменные t/home заданы везде, где используются" if layers_ok else "слои: ЕСТЬ ПРОБЛЕМЫ")
+    ok &= layers_ok
     missing = sorted((l, k) for l in ("en", "ru", "be", "pl") for k in used if k not in i18n[l])
     print("i18n: все ключи из шаблонов есть в en/ru/be/pl" if not missing else "i18n: НЕТ КЛЮЧЕЙ %s" % missing)
     ok &= not missing
@@ -351,6 +336,20 @@ def check_static(root, i18n):
     print("latest.yml: " + ("актуален" if cur else "УСТАРЕЛ (python3 tools/make_latest.py)"))
     ok &= cur
     return ok
+
+
+def check_forms(root):
+    import issue_bot as IB
+    forms_ok = True
+    for rel, text in IB.all_forms(root).items():
+        path = os.path.join(root, rel)
+        cur = open(path, encoding="utf-8").read() if os.path.exists(path) else None
+        if cur != text:
+            print("форма %-42s УСТАРЕЛА (запустите Actions -> Run workflow или issue_bot.py forms)" % rel)
+            forms_ok = False
+    if forms_ok:
+        print("формы: .github/ISSUE_TEMPLATE/*.yml актуальны")
+    return forms_ok
 
 
 def main():
@@ -365,30 +364,7 @@ def main():
     ok &= check_home(root, i18n)
     ok &= check_media(root, i18n)
     ok &= check_publications(root, i18n)
-    for data_name, intro_key in ():
-        data = yaml.safe_load(open(os.path.join(root, "_data", data_name + ".yml"), encoding="utf-8"))
-        want_all = A.render(data)
-        body = want_all.split("\n---\n", 1)[1].lstrip("\n")
-        # хвост после блока `____` (разделы) должен совпасть полностью
-        marker = "\n____\n"
-        want_tail = body.split(marker, 1)[1]
-        for lang in ("en", "ru", "be", "pl"):
-            ctx = {"site": {"data": {data_name: data, "i18n": i18n}},
-                   "page": {"data": data_name, "lang": lang, "intro_key": intro_key}}
-            got = render_layout(os.path.join(root, "_layouts", "archive.html"), ctx)
-            head_expected = "%s\n\n**%s**\n\n* TOC\n{:toc}\n\n____\n" % (
-                i18n[lang][intro_key], i18n[lang]["contents"])
-            same = got == head_expected + want_tail
-            print("%-13s %-3s %s  (%d строк)" % (data_name, lang, "совпало" if same else "РАСХОЖДЕНИЕ",
-                                                  got.count("\n")))
-            if not same:
-                ok = False
-                import difflib
-                a, b = (head_expected + want_tail).split("\n"), got.split("\n")
-                for i, l in enumerate(difflib.unified_diff(a, b, "ожидалось", "шаблон", lineterm="", n=1)):
-                    if i > 25:
-                        break
-                    print("   ", l)
+    ok &= check_forms(root)
     sys.exit(0 if ok else 1)
 
 

@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """Снимок страниц-перечней сайта в Wayback Machine после добавления записи.
 
-Вызывается из .github/workflows/add-item.yml в самом конце, когда запись уже закоммичена.
+Вызывается из .github/workflows/add-item.yml после коммита данных.
 Сначала ждёт, пока GitHub Pages опубликует именно этот коммит (иначе в архив попадёт старая версия страницы),
-затем сохраняет страницы «СМИ и интервью» и «Публикации» на всех трёх языках.
+затем сохраняет страницы «СМИ и интервью» и «Публикации» на всех четырёх языках (en/ru/be/pl).
 Ошибки не роняют workflow: итог печатается и пишется в сводку запуска (GITHUB_STEP_SUMMARY).
 
   snapshot_pages.py --sha КОММИТ [--repo ВЛАДЕЛЕЦ/РЕПОЗИТОРИЙ] [--site https://steanlab.github.io]
@@ -20,7 +20,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import add_item as T  # noqa: E402
 
 PAGES = ["interview/", "bibliography/"]
-PREFIXES = ["", "ru/", "be/"]
+PREFIXES = ["", "ru/", "be/", "pl/"]
 
 
 def page_urls(site):
@@ -29,18 +29,24 @@ def page_urls(site):
 
 
 def wait_built(repo, sha, token, timeout=600, step=15, opener=None, sleep=time.sleep, fallback=240):
-    """Ждёт, пока Pages соберёт коммит sha. Если состояние сборки прочитать нельзя, ждёт фиксированное время."""
+    """Ждёт, пока Pages соберёт коммит sha. Делает ретраи при сетевых сбоях; если API недоступен — ждёт fallback."""
     op = opener or urllib.request.build_opener()
     t0 = time.time()
+    net_errors = 0
     while time.time() - t0 < timeout:
         req = urllib.request.Request("https://api.github.com/repos/%s/pages/builds/latest" % repo, headers={
             "Accept": "application/vnd.github+json", "Authorization": "Bearer %s" % token,
             "X-GitHub-Api-Version": "2022-11-28"})
         try:
             b = json.load(op.open(req, timeout=30))
+            net_errors = 0
         except Exception:
-            sleep(fallback)
-            return "ожидание %d с (состояние сборки прочитать не удалось)" % fallback
+            net_errors += 1
+            if net_errors >= 4:
+                sleep(fallback)
+                return "ожидание %d с (состояние сборки прочитать не удалось)" % fallback
+            sleep(step)
+            continue
         if b.get("commit") == sha:
             if b.get("status") == "built":
                 return "сборка Pages завершена"
@@ -50,7 +56,7 @@ def wait_built(repo, sha, token, timeout=600, step=15, opener=None, sleep=time.s
     raise RuntimeError("сборка Pages не завершилась за %d с" % timeout)
 
 
-def main(argv=None, wayback=T.save_wayback, wait=wait_built):
+def main(argv=None, wayback=T.save_wayback, wait=wait_built, cdn_delay=15):
     ap = argparse.ArgumentParser()
     ap.add_argument("--sha", required=True)
     ap.add_argument("--repo", default=os.environ.get("GITHUB_REPOSITORY", ""))
@@ -59,6 +65,8 @@ def main(argv=None, wayback=T.save_wayback, wait=wait_built):
     lines = []
     try:
         lines.append("Ожидание: " + wait(a.repo, a.sha, os.environ.get("GH_TOKEN", "")))
+        if wait is wait_built and cdn_delay:
+            time.sleep(cdn_delay)
     except Exception as e:
         lines.append("Снимки страниц не сделаны: %s" % e)
         print("\n".join(lines))
@@ -66,7 +74,7 @@ def main(argv=None, wayback=T.save_wayback, wait=wait_built):
     access, secret = os.environ.get("IA_ACCESS_KEY"), os.environ.get("IA_SECRET_KEY")
     for url in page_urls(a.site):
         try:
-            lines.append("%s -> %s" % (url, wayback(url, access=access, secret=secret, wait=150)))
+            lines.append("%s -> %s" % (url, wayback(url, access=access, secret=secret, wait=120)))
         except Exception as e:
             lines.append("%s -> не удалось (%s)" % (url, str(e)[:150]))
         time.sleep(3)

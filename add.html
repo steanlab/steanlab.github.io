@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Букмарклеты для архива</title>
+  <style>
+    body{font:16px/1.5 system-ui,sans-serif;max-width:600px;margin:40px auto;padding:0 16px}
+    .row{display:flex;gap:12px;align-items:center;margin:16px 0;flex-wrap:wrap}
+    a.bm{display:inline-block;padding:10px 16px;background:#0969da;color:#fff;text-decoration:none;border-radius:8px;font-weight:600}
+    button{padding:9px 14px;border:1px solid #d0d7de;background:#f6f8fa;border-radius:8px;cursor:pointer}
+  </style>
+</head>
+<body>
+  <h1>Быстрое добавление в архив</h1>
+  <p>На компьютере включи панель закладок (<code>Ctrl+Shift+B</code>) и <b>перетащи</b> синюю кнопку туда мышкой. На телефоне нажми «Копировать» и вставь в URL любой закладки.</p>
+  <div class="row">
+    <a class="bm" id="bm-int" href="#">+ Интервью</a>
+    <button type="button" onclick="copyBm('bm-int',this)">Копировать</button>
+  </div>
+  <div class="row">
+    <a class="bm" id="bm-pub" href="#">+ Публикация</a>
+    <button type="button" onclick="copyBm('bm-pub',this)">Копировать</button>
+  </div>
+  <script>
+    const mk = (tpl) => "javascript:(()=>{const u=new URL(location.href);for(const k of[...u.searchParams.keys()])if(k.startsWith('utm_')||['fbclid','gclid','yclid','mc_cid','mc_eid'].includes(k))u.searchParams.delete(k);const t=(document.querySelector('meta[property=\"og:title\"]')?.content||document.querySelector('meta[name=\"twitter:title\"]')?.content||document.title||'').trim();const q=new URLSearchParams({template:'"+tpl+"',material_title:t,url:u.toString()});window.open('https://github.com/steanlab/steanlab.github.io/issues/new?'+q.toString(),'_blank');})();";
+    document.getElementById("bm-int").href = mk("new-interview.yml");
+    document.getElementById("bm-pub").href = mk("new-publication.yml");
+    async function copyBm(id, btn) {
+      await navigator.clipboard.writeText(document.getElementById(id).href);
+      const old = btn.textContent; btn.textContent = "Скопировано";
+      setTimeout(() => btn.textContent = old, 1500);
+    }
+  </script>
+</body>
+</html>

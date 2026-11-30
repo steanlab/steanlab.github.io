@@ -1,28 +1,5 @@
 #!/usr/bin/env python3
-"""Добавление нового интервью или публикации в _data/media.yml / _data/publications.yml.
-
-  add     добавить запись в конец раздела (в разделах порядок «старые сверху»); по желанию сразу
-          сохранить страницу в Wayback Machine и добавить ссылку WEBARCHIVE
-  attach  добавить ссылку к существующей записи (например, ARCHIVE.IS после ручного сохранения или ODYSEE=https://odysee.com/…)
-
-Примеры:
-  python3 tools/add_item.py add --data media --section "Белсат" \\
-      --title "Заголовок материала" --url https://example.org/a --archive
-  python3 tools/add_item.py add --data publications --section "Серия «Слово о демосцене»" \\
-      --title "..." --url https://... --mark P
-  python3 tools/add_item.py add --data publications --new-section --level 2 --after "Тематические статьи: Химия" \\
-      --section "Тематические статьи: Новая тема" --title "..." --url https://... --mark ST
-  python3 tools/add_item.py attach --data media --url https://example.org/a --link ARCHIVE.IS=https://archive.is/AbCdE
-
-Ключи Wayback (необязательно, с ними надёжнее): переменные окружения IA_ACCESS_KEY и IA_SECRET_KEY
-(https://archive.org/account/s3.php). Без ключей используется обычное сохранение без авторизации.
-archive.today официального API не имеет: скрипт печатает ссылку «в один клик», а готовый короткий
-адрес добавляется командой attach.
-
-Данные перезаписываются тем же дампером, что и при переносе (tools/archive_data.py), поэтому остальные
-записи не меняются ни на байт. Перед записью проверяется, что собранный Markdown разбирается обратно в те же
-данные и что адрес ещё не встречался на странице.
-"""
+"""Добавление нового интервью или публикации в _data/media.yml / _data/publications.yml."""
 import argparse
 import datetime
 import json
@@ -54,20 +31,31 @@ def load(path):
     return d
 
 
+def url_key(u):
+    p = urllib.parse.urlsplit(u)
+    path = p.path.rstrip("/") or "/"
+    return urllib.parse.urlunsplit((p.scheme.lower(), p.netloc.lower(), path, p.query, ""))
+
+
 def all_urls(d):
     urls = set()
     for s in d["sections"]:
         for e in s["entries"]:
             if "url" in e:
                 urls.add(e["url"])
+                urls.add(url_key(e["url"]))
             for l in e.get("links", []):
                 if "url" in l:
                     urls.add(l["url"])
+                    urls.add(url_key(l["url"]))
     return urls
 
 
 def find_entry(d, url):
     hits = [e for s in d["sections"] for e in s["entries"] if e.get("url") == url]
+    if not hits:
+        k = url_key(url)
+        hits = [e for s in d["sections"] for e in s["entries"] if e.get("url") and url_key(e["url"]) == k]
     return hits[0] if len(hits) == 1 else None
 
 
@@ -81,8 +69,7 @@ def archive_today_link(url):
 
 
 def save_wayback(url, base=SAVE_BASE, access=None, secret=None, wait=180, step=5, opener=None):
-    """Сохраняет страницу в Wayback Machine и возвращает адрес снимка.
-    С ключами — через Save Page Now 2 (POST /save, опрос /save/status/<id>); без них — GET /save/<url>."""
+    """Сохраняет страницу в Wayback Machine и возвращает адрес снимка."""
     op = opener or urllib.request.build_opener()
     if access and secret:
         body = urllib.parse.urlencode({"url": url, "capture_all": "1"}).encode()
@@ -105,6 +92,8 @@ def save_wayback(url, base=SAVE_BASE, access=None, secret=None, wait=180, step=5
     req = urllib.request.Request(base + "/save/" + url, headers={"User-Agent": "Mozilla/5.0 (steanlab-site-src)"})
     resp = op.open(req, timeout=wait)
     loc = resp.headers.get("Content-Location") or resp.headers.get("Location") or ""
+    if not loc and resp.geturl() and resp.geturl() != req.full_url:
+        loc = resp.geturl()
     if "/web/" not in loc:
         raise RuntimeError("Wayback не вернул адрес снимка (HTTP %s)" % resp.status)
     return loc if loc.startswith("http") else "https://web.archive.org" + loc
@@ -113,8 +102,10 @@ def save_wayback(url, base=SAVE_BASE, access=None, secret=None, wait=180, step=5
 def self_check(d, src):
     """Собранный Markdown должен разбираться обратно в те же разделы и записи."""
     again = A.parse(A.render(d))
+
     def plain(x):
         return json.loads(json.dumps(x, ensure_ascii=False))
+
     if plain(again["sections"]) != plain(d["sections"]):
         raise SystemExit("самопроверка не пройдена: данные не переживают сборку Markdown и разбор обратно")
 
@@ -148,8 +139,7 @@ def save_data(d, key, root, added_url=None):
 
 
 def new_section(d, title, level=1, after=None):
-    """Создаёт пустой раздел и вставляет его после раздела `after` (None — в конец). Название должно быть новым:
-    одинаковые заголовки на странице получают разные якоря и портят оглавление."""
+    """Создаёт пустой раздел и вставляет его после раздела `after` (None — в конец)."""
     if any(s["title"] == title for s in d["sections"]):
         raise SystemExit("раздел «%s» уже существует" % title)
     if level not in (1, 2, 3):
@@ -168,7 +158,8 @@ def new_section(d, title, level=1, after=None):
 def cmd_add(a, wayback=save_wayback):
     path = os.path.join(a.root, DATA[a.data])
     d = load(path)
-    if a.url in all_urls(d):
+    used = all_urls(d)
+    if a.url in used or url_key(a.url) in used:
         raise SystemExit("этот адрес уже есть в данных: " + a.url)
     if getattr(a, "new_section", False):
         sec = new_section(d, a.section, getattr(a, "level", 1), getattr(a, "after", None))
@@ -214,14 +205,22 @@ def cmd_attach(a):
     if e is None:
         raise SystemExit("запись с адресом %s не найдена (или найдена не одна)" % a.url)
     used = all_urls(d)
+    entry_urls = {l["url"] for l in e.get("links", []) if "url" in l}
+    entry_keys = {url_key(u) for u in entry_urls}
+    added = False
     for item in a.link:
         label, _, url = item.partition("=")
         if not url:
             raise SystemExit("--link ожидает ПОДПИСЬ=АДРЕС")
-        if url in used:
+        if url in entry_urls or url_key(url) in entry_keys:
+            continue
+        if url in used or url_key(url) in used:
             raise SystemExit("адрес уже есть в данных: " + url)
         e.setdefault("links", []).append(make_link(label, url))
-    if not a.dry_run:
+        entry_urls.add(url)
+        entry_keys.add(url_key(url))
+        added = True
+    if not a.dry_run and added:
         save_data(d, a.data, a.root)
     print("ссылки добавлены" if not a.dry_run else "(пробный запуск)")
 

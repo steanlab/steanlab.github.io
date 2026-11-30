@@ -130,6 +130,9 @@ cards:
   - kind: web_archive
     label: ''
     url: https://web.archive.org/web/20261130162748/https://hackaday.com/2026/11/20/e-paper-price-tags-become-picture-frames/
+  - kind: archive_is
+    label: ''
+    url: https://archive.is/5CKh6
 - date: '2026-11-28'
   approx: false
   outlet: Рубрыка Бесараба «Топология сингулярности» (Раніца з Белсатам)

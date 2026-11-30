@@ -1,13 +1,13 @@
 # Собирается автоматически: python3 tools/make_latest.py (его вызывает tools/add_item.py).
 # Руками не править.
-total: 439
+total: 440
 langs:
 - code: be
   count: 235
 - code: ru
   count: 184
 - code: en
-  count: 15
+  count: 16
 - code: uk
   count: 4
 - code: pl
@@ -79,6 +79,8 @@ outlets:
   count: 2
 - name: EcoHome
   count: 1
+- name: Hackaday.io
+  count: 1
 - name: Hrodna Life
   count: 1
 - name: Inertia.pl
@@ -116,6 +118,18 @@ outlets:
 - name: ЭХО Новости
   count: 1
 cards:
+- date: '2026-11-30'
+  approx: false
+  outlet: Hackaday.io
+  title: E-Paper Price Tags Become Picture Frames
+  url: https://hackaday.com/2026/11/20/e-paper-price-tags-become-picture-frames/
+  lang: en
+  audio: false
+  search: e-paper price tags become picture frames hackaday.io
+  links:
+  - kind: web_archive
+    label: ''
+    url: https://web.archive.org/web/20261130162748/https://hackaday.com/2026/11/20/e-paper-price-tags-become-picture-frames/
 - date: '2026-11-28'
   approx: false
   outlet: Рубрыка Бесараба «Топология сингулярности» (Раніца з Белсатам)

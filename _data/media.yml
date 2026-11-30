@@ -102,6 +102,13 @@ sections:
     url: https://wydarzenia.interia.pl/zagranica/news-lukaszenka-nie-zwaza-na-skazenie-musimy-odzyskac-ziemie-czar,nId,23422756
     links:
     - {label: ARCHIVE.IS, type: archive_is, url: 'https://archive.is/aikqt'}
+- title: Hackaday.io
+  level: 1
+  entries:
+  - title: E-Paper Price Tags Become Picture Frames
+    url: https://hackaday.com/2026/11/20/e-paper-price-tags-become-picture-frames/
+    links:
+    - {label: WEBARCHIVE, type: web_archive, url: 'https://web.archive.org/web/20261130162748/https://hackaday.com/2026/11/20/e-paper-price-tags-become-picture-frames/'}
 - title: Наша Ніва
   level: 1
   entries:

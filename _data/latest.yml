@@ -1,5 +1,11 @@
 # Собирается автоматически: python3 tools/make_latest.py (его вызывает tools/add_item.py).
 # Руками не править.
+- date: '2026-11-30'
+  approx: false
+  kind: media
+  section: Hackaday.io
+  title: E-Paper Price Tags Become Picture Frames
+  url: https://hackaday.com/2026/11/20/e-paper-price-tags-become-picture-frames/
 - date: '2026-11-28'
   approx: false
   kind: media
@@ -42,9 +48,3 @@
   section: Белсат
   title: «Радыяцыйнае жыццё ўнутры бетоннага блоку не спыняецца». Эксперты – пра небяспеку ядравага могільніку
   url: https://belsat.eu/95326625/niebiaspeka-jadravaga-mogilniku
-- date: '2026-09-11'
-  approx: true
-  kind: media
-  section: Беларускае радыё Рацыя
-  title: «Ніводная не адпавядае правілам»
-  url: https://racyja.com/by/hramadstva/nivodnaja-ne-adpavjadae-pravilam/

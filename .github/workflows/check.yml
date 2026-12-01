@@ -8,7 +8,7 @@ on:
       - "_layouts/**"
       - "_includes/**"
       - "tools/**"
-      - ".github/ISSUE_TEMPLATE/**"
+      - ".github/**"
 
 permissions:
   contents: read
@@ -24,6 +24,27 @@ jobs:
           python-version: "3.12"
 
       - run: pip install "pyyaml>=6,<7"
+
+      - name: Check Python syntax and workflow YAML/bash
+        run: |
+          python3 -m py_compile tools/*.py
+          python3 - <<'PY'
+          import glob, re, subprocess, yaml
+          for path in sorted(glob.glob(".github/workflows/*.yml")):
+              data = yaml.safe_load(open(path, encoding="utf-8"))
+              for jname, job in (data.get("jobs") or {}).items():
+                  for step in job.get("steps") or []:
+                      script = step.get("run")
+                      if script:
+                          cleaned = re.sub(r"\$\{\{.*?\}\}", "DUMMY", script, flags=re.S)
+                          p = subprocess.run(["bash", "-n"], input=cleaned, text=True, capture_output=True)
+                          if p.returncode != 0:
+                              raise SystemExit(f"{path} ({jname}): ошибка bash:\n{p.stderr}")
+          print("YAML и bash во всех workflow проверены")
+          PY
+
+      - name: Run bot unit tests
+        run: python3 tools/test_bot.py
 
       - name: Check YAML syntax with Ruby Psych
         run: |

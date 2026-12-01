@@ -59,6 +59,7 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add _data/media.yml _data/publications.yml _data/projects.yml _data/i18n.yml _data/added.yml _data/latest.yml _data/media_cards.yml
           git add -A .github/ISSUE_TEMPLATE
+          if [ -d images/projects ]; then git add images/projects; fi
           if [ -f _data/channels.yml ]; then git add _data/channels.yml; fi
           if git diff --cached --quiet; then
             echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"

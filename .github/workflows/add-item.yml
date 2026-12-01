@@ -25,6 +25,7 @@ jobs:
       changed: ${{ steps.bot.outputs.changed }}
       sha: ${{ steps.commit.outputs.sha }}
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
 

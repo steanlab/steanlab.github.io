@@ -9,6 +9,11 @@ on:
       - "_includes/**"
       - "tools/**"
       - ".github/**"
+      - "_config.yml"
+      - "*.md"
+      - "ru/**"
+      - "be/**"
+      - "pl/**"
 
 permissions:
   contents: read

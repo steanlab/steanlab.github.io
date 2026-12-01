@@ -750,7 +750,7 @@ def handle_project_issue(ev, root, wayback):
                 for l in LANG_ORDER:
                     i18n[l][s_key] = alt[l]
                 if img_info["photo"]:
-                    entry["shot_photo" if group == "hardware" else "shot_smooth"] = True
+                    entry["shot_smooth"] = True
                 entry["shot"] = img_info["val"]
                 entry["shot_alt_key"] = s_key
 

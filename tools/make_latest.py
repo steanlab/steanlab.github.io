@@ -120,10 +120,12 @@ def card_links(entry):
 UA_OUTLETS = ("Argument UA", "Radio France internationale (UA)")   # издания на украинском: смешанные і и и там означают uk
 
 
+UA_OUTLETS = ("Argument UA", "Radio France internationale (UA)")   # издания на украинском: смешанные і и и там означают uk
+FR_OUTLETS = ("Le Bien Heureux",)
+
+
 def detect_lang(title, outlet=""):
-    """Язык заголовка по буквам: en, ru, uk, be или pl. Различаем по буквам, которых нет в соседних языках:
-    ў и і без и дают be, ї є ґ дают uk, ъ дают ru, польские диакритики дают pl. Смешанные і и и: uk в украинских изданиях (UA_OUTLETS), иначе be.
-    Если различающих букв нет, язык считается ru (самый частый случай); такие записи можно уточнить вручную."""
+    """Язык заголовка по буквам: en, ru, uk, be, pl или fr."""
     t = title.lower()
     # хвост «Праграмма Раніца з Белсатам …» стоит в заголовках разных языков и язык текста не показывает
     for tail in ("праграмма", "программа"):
@@ -134,7 +136,11 @@ def detect_lang(title, outlet=""):
     if cyr == 0 and lat == 0:
         return "en"
     if lat > cyr:
-        return "pl" if any(ch in t for ch in "ąćęłńóśźż") else "en"
+        if any(ch in t for ch in "ąćęłńóśźż"):
+            return "pl"
+        if outlet in FR_OUTLETS or any(ch in t for ch in "àâçèêëîïôùûœ"):
+            return "fr"
+        return "en"
     if "ў" in t:
         return "be"
     if any(ch in t for ch in "їєґ"):

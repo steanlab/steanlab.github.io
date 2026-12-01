@@ -927,6 +927,7 @@ def write_projects(root, projects, i18n):
                                                         sort_keys=False, width=10 ** 9, default_flow_style=False)
     A.write(proj_path, proj_text)
     A.write(i18n_path, i18n_text)
+    T.ML.regenerate(root)
 
 
 def handle_project_edit(ev, root, wayback):
@@ -1097,7 +1098,7 @@ def handle_project_issue(ev, root, wayback):
 
         t_key = "proj_%s_title" % slug
         d_key = "proj_%s_text" % slug
-        entry = {"title_key": t_key, "text_key": d_key}
+        entry = {"title_key": t_key, "text_key": d_key, "added": T.today_iso()}
         if group == "hardware":
             entry["group"] = "hardware"
         if url_info:
@@ -1148,6 +1149,7 @@ def handle_project_issue(ev, root, wayback):
                                                             sort_keys=False, width=10 ** 9, default_flow_style=False)
         A.write(proj_path, proj_text)
         A.write(i18n_path, i18n_text)
+        T.ML.regenerate(root)
     except (ValueError, SystemExit) as e:
         r.comment = "Проект не добавлен: %s\n\nИсправьте описание задачи и ответьте `/retry` (или создайте новую)." % (str(e).split("\n")[0])
         return r

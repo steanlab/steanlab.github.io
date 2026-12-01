@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Собирает по данным архива два служебных файла (руками не править):
   _data/latest.yml       последние добавленные записи для блока «Последнее добавленное» на главной;
+  feed.xml, feed.json (и ru/, be/, pl/)  ленты последних добавлений, см. tools/make_feeds.py;
   _data/media_cards.yml  все записи СМИ одним списком по убыванию даты, плюс список изданий со счётчиками
                          (для страницы СМИ: карточки, поиск, фильтр по изданию).
 Исходные данные: _data/media.yml и _data/publications.yml.
@@ -192,10 +193,13 @@ CARDS_HEADER = ("# Собирается автоматически: python3 tool
 
 def outputs(root):
     """{путь: текст} для всех генерируемых файлов."""
-    return {
+    import make_feeds  # ленты Atom и JSON Feed собираются из тех же данных
+    res = {
         "_data/latest.yml": dump(compute(root), HEADER),
         "_data/media_cards.yml": dump(build_cards(load(root, "_data/media.yml"), read_added(root)), CARDS_HEADER),
     }
+    res.update(make_feeds.outputs(root))
+    return res
 
 
 def regenerate(root):

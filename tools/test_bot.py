@@ -412,6 +412,41 @@ class TestIssueBot(unittest.TestCase):
         self.assertEqual((p["shot_w"], p["shot_h"]), (640, 320))
         self.assertTrue(CT.check_projects(self.tmp, i18n))
 
+    def test_feeds_include_new_project_and_skip_old(self):
+        import xml.dom.minidom
+        import make_feeds as MF
+        before = MF.outputs(self.tmp)
+        self.assertEqual(set(before), {"feed.xml", "feed.json", "ru/feed.xml", "ru/feed.json",
+                                       "be/feed.xml", "be/feed.json", "pl/feed.xml", "pl/feed.json"})
+        for rel, text in before.items():
+            if rel.endswith(".xml"):
+                xml.dom.minidom.parseString(text.encode("utf-8"))
+            else:
+                json.loads(text)
+        self.assertEqual(len(json.loads(before["feed.json"])["items"]), len(json.loads(before["ru/feed.json"])["items"]))
+        body = "\n".join([
+            "### Раздел страницы проектов\n\nОсновной список",
+            "### Позиция в разделе\n\nВ конец списка",
+            "### Название проекта\n\nru=Лента-проект\nen=Feed project\npl=Projekt do kanału\nbe=Праект для стужкі",
+            "### Описание проекта\n\nОписание с [GitHub](https://github.com/steanlab/x) внутри.",
+            "### Ссылка или путь на сайте (необязательно)\n\nhttps://steanlab.github.io/feed-test/",
+            "### Картинка или логотип (необязательно)\n\n_No response_",
+            "### Стиль картинки\n\nФото / сглаженный скриншот (как БелАЭС, badge154)",
+            "### Подпись к картинке (для скринридеров, необязательно)\n\n_No response_",
+            "### ID проекта (необязательно)\n\n_No response_",
+            "### Сохранить в Wayback Machine\n\nНет",
+        ])
+        r = IB.handle_issue(mk_issue_ev("[Проект] x", body, labels=[]), self.tmp, fake_wb)
+        self.assertTrue(r.changed, r.comment)
+        after = MF.outputs(self.tmp)
+        for rel in before:
+            self.assertEqual(after[rel], open(os.path.join(self.tmp, rel), encoding="utf-8").read())
+        pl = json.loads(after["pl/feed.json"])
+        self.assertEqual(pl["items"][0]["title"], "Projekt do kanału")
+        self.assertEqual(pl["items"][0]["url"], "https://steanlab.github.io/feed-test/")
+        self.assertEqual(json.loads(after["ru/feed.json"])["items"][0]["tags"], ["Проект"])
+        self.assertEqual(len(json.loads(after["feed.json"])["items"]), len(json.loads(before["feed.json"])["items"]) + 1)
+
     def test_ignores_stranger(self):
         ev = mk_issue_ev("[Интервью · текст] x", "### Раздел\n\nБелсат\n### Адрес материала (URL)\n\nhttps://belsat.eu/1", actor="stranger")
         with tempfile.TemporaryDirectory() as out_dir:

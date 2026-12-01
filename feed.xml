@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en">
+  <id>https://steanlab.github.io/feed.xml</id>
+  <title>Siarhei Besarab: Latest additions</title>
+  <subtitle>New interviews, publications and projects on the site</subtitle>
+  <updated>2026-12-01T00:00:00Z</updated>
+  <link rel="self" type="application/atom+xml" href="https://steanlab.github.io/feed.xml"/>
+  <link rel="alternate" type="text/html" href="https://steanlab.github.io/"/>
+  <author><name>Siarhei Besarab</name><uri>https://steanlab.github.io/</uri></author>
+  <entry>
+    <id>https://lebienheureux.be/2026/11/pin16-etiquette-rayon-cadre-photo-encre-electronique/</id>
+    <title>Une étiquette de rayon devient un cadre photo à encre électronique, au prix d’un aller simple</title>
+    <link rel="alternate" href="https://lebienheureux.be/2026/11/pin16-etiquette-rayon-cadre-photo-encre-electronique/"/>
+    <updated>2026-12-01T00:00:00Z</updated>
+    <published>2026-12-01T00:00:00Z</published>
+    <category term="Media"/>
+    <summary>Le Bien Heureux</summary>
+  </entry>
+  <entry>
+    <id>https://hackaday.com/2026/11/20/e-paper-price-tags-become-picture-frames/</id>
+    <title>E-Paper Price Tags Become Picture Frames</title>
+    <link rel="alternate" href="https://hackaday.com/2026/11/20/e-paper-price-tags-become-picture-frames/"/>
+    <updated>2026-11-30T00:00:00Z</updated>
+    <published>2026-11-30T00:00:00Z</published>
+    <category term="Media"/>
+    <summary>Hackaday.io</summary>
+  </entry>
+  <entry>
+    <id>https://www.youtube.com/watch?v=c4YCE7YLve8</id>
+    <title>Рубрыка Бесараба. Знікаючыя фатаграфіі і Лічбавая спадчына Праграмма Раніца з Белсатам 28.11.2026</title>
+    <link rel="alternate" href="https://www.youtube.com/watch?v=c4YCE7YLve8"/>
+    <updated>2026-11-28T00:00:00Z</updated>
+    <published>2026-11-28T00:00:00Z</published>
+    <category term="Media"/>
+    <summary>Рубрыка Бесараба «Топология сингулярности» (Раніца з Белсатам)</summary>
+  </entry>
+</feed>

@@ -1,0 +1,46 @@
+{
+  "version": "https://jsonfeed.org/version/1.1",
+  "title": "Siarhei (Sergiusz) Besarab: Ostatnio dodane",
+  "description": "Nowe wywiady, publikacje i projekty na stronie",
+  "home_page_url": "https://steanlab.github.io/pl/",
+  "feed_url": "https://steanlab.github.io/pl/feed.json",
+  "language": "pl",
+  "authors": [
+    {
+      "name": "Siarhei (Sergiusz) Besarab",
+      "url": "https://steanlab.github.io/pl/"
+    }
+  ],
+  "items": [
+    {
+      "id": "https://lebienheureux.be/2026/11/pin16-etiquette-rayon-cadre-photo-encre-electronique/",
+      "url": "https://lebienheureux.be/2026/11/pin16-etiquette-rayon-cadre-photo-encre-electronique/",
+      "title": "Une étiquette de rayon devient un cadre photo à encre électronique, au prix d’un aller simple",
+      "date_published": "2026-12-01T00:00:00Z",
+      "tags": [
+        "Media"
+      ],
+      "summary": "Le Bien Heureux"
+    },
+    {
+      "id": "https://hackaday.com/2026/11/20/e-paper-price-tags-become-picture-frames/",
+      "url": "https://hackaday.com/2026/11/20/e-paper-price-tags-become-picture-frames/",
+      "title": "E-Paper Price Tags Become Picture Frames",
+      "date_published": "2026-11-30T00:00:00Z",
+      "tags": [
+        "Media"
+      ],
+      "summary": "Hackaday.io"
+    },
+    {
+      "id": "https://www.youtube.com/watch?v=c4YCE7YLve8",
+      "url": "https://www.youtube.com/watch?v=c4YCE7YLve8",
+      "title": "Рубрыка Бесараба. Знікаючыя фатаграфіі і Лічбавая спадчына Праграмма Раніца з Белсатам 28.11.2026",
+      "date_published": "2026-11-28T00:00:00Z",
+      "tags": [
+        "Media"
+      ],
+      "summary": "Рубрыка Бесараба «Топология сингулярности» (Раніца з Белсатам)"
+    }
+  ]
+}

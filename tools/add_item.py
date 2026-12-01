@@ -115,6 +115,10 @@ ADDED_HEADER = ("# Когда запись была добавлена чере�
                 "# У записей, которых здесь нет, дата берётся из метки времени ссылки на веб-архив (≈ дата).\n")
 
 
+def today_iso():
+    return os.environ.get("ADDED_DATE") or datetime.datetime.now(datetime.timezone.utc).date().isoformat()
+
+
 def mark_added(root, url):
     """Запоминает дату добавления записи (для блока «Последнее добавленное» на главной)."""
     path = os.path.join(root, ADDED)
@@ -122,7 +126,7 @@ def mark_added(root, url):
     if os.path.exists(path):
         with open(path, encoding="utf-8") as f:
             cur = yaml.safe_load(f) or {}
-    day = os.environ.get("ADDED_DATE") or datetime.datetime.now(datetime.timezone.utc).date().isoformat()
+    day = today_iso()
     cur[url] = day
     text = ADDED_HEADER + yaml.dump(cur, Dumper=yaml.SafeDumper, allow_unicode=True, sort_keys=False,
                                      width=10 ** 9, default_flow_style=False)

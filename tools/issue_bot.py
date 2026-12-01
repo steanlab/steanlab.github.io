@@ -522,21 +522,27 @@ def validate(f, root=None):
 
 
 def find_form_key(root, f, labels, issue_title=""):
-    for fk, cfg in FORMS.items():
-        if (issue_title or "").startswith(cfg["prefix"]):
-            return fk
     if F_PROJ_DESC in f and F_PROJ_TITLE in f:
         return "projects"
     if F_ODYSEE in f:
         return "media_video"
+    if F_MARK in f or F_LEVEL in f:
+        return "publications"
+    for fk, cfg in FORMS.items():
+        if (issue_title or "").startswith(cfg["prefix"].rstrip()):
+            return fk
     for fk, cfg in FORMS.items():
         if cfg["label"] in labels:
             return fk
-    sec = f.get(F_SECTION, "")
-    hits = [dk for dk in ("media", "publications") if sec in section_titles(root, dk)]
-    if len(hits) == 1:
-        return "media_text" if hits[0] == "media" else "publications"
-    raise ValueError("не удалось определить тип формы (раздел «%s»)" % sec)
+    if F_SECTION in f and F_URL in f:
+        sec = f.get(F_SECTION, "")
+        after = f.get(F_AFTER, "")
+        for dk, fk in (("publications", "publications"), ("media", "media_text")):
+            titles = section_titles(root, dk)
+            if sec in titles or after in titles:
+                return fk
+        return "media_text"
+    raise ValueError("не удалось определить тип формы (раздел «%s»)" % f.get(F_SECTION, ""))
 
 
 def find_kind(root, f, labels, issue_title=""):

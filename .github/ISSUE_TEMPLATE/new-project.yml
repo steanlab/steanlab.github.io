@@ -38,7 +38,7 @@ body:
   id: project_desc
   attributes:
     label: Описание проекта
-    description: Краткое описание (один абзац или строками en=..., ru=..., be=..., pl=...)
+    description: 'Краткое описание (один абзац или строками en=..., ru=..., be=..., pl=...). Ссылки: [текст](https://...) или <a href=''...''>текст</a>.'
   validations:
     required: true
 - type: input

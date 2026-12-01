@@ -110,6 +110,14 @@ sections:
     links:
     - {label: WEBARCHIVE, type: web_archive, url: 'https://web.archive.org/web/20261130162748/https://hackaday.com/2026/11/20/e-paper-price-tags-become-picture-frames/'}
     - {label: ARCHIVE.IS, type: archive_is, url: 'https://archive.is/5CKh6'}
+- title: Le Bien Heureux
+  level: 1
+  entries:
+  - title: Une étiquette de rayon devient un cadre photo à encre électronique, au prix d’un aller simple
+    url: https://lebienheureux.be/2026/11/pin16-etiquette-rayon-cadre-photo-encre-electronique/
+    links:
+    - {label: WEBARCHIVE, type: web_archive, url: 'https://web.archive.org/web/20261201024237/https://lebienheureux.be/2026/11/pin16-etiquette-rayon-cadre-photo-encre-electronique/'}
+    - {label: ARCHIVE.IS, type: archive_is, url: 'https://archive.is/WJ1e0'}
 - title: Наша Ніва
   level: 1
   entries:

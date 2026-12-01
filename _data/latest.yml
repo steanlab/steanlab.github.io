@@ -1,5 +1,11 @@
 # Собирается автоматически: python3 tools/make_latest.py (его вызывает tools/add_item.py).
 # Руками не править.
+- date: '2026-12-01'
+  approx: false
+  kind: media
+  section: Le Bien Heureux
+  title: Une étiquette de rayon devient un cadre photo à encre électronique, au prix d’un aller simple
+  url: https://lebienheureux.be/2026/11/pin16-etiquette-rayon-cadre-photo-encre-electronique/
 - date: '2026-11-30'
   approx: false
   kind: media
@@ -42,9 +48,3 @@
   section: Беларускае радыё Рацыя
   title: “Беларусь сябе цалкам забяспечвала. АЭС была непатрэбна”
   url: https://racyja.com/by/ekanomika/belarus-sjabe-calkam-zabjaspecvala-aes-byla-nepatrebna/
-- date: '2026-09-11'
-  approx: true
-  kind: media
-  section: Белсат
-  title: «Радыяцыйнае жыццё ўнутры бетоннага блоку не спыняецца». Эксперты – пра небяспеку ядравага могільніку
-  url: https://belsat.eu/95326625/niebiaspeka-jadravaga-mogilniku

@@ -23,6 +23,7 @@ body:
     - Argument UA
     - Inertia.pl
     - Hackaday.io
+    - Le Bien Heureux
     - Наша Ніва
     - Беларускае радыё Рацыя
     - Белсат
@@ -122,6 +123,7 @@ body:
     - Argument UA
     - Inertia.pl
     - Hackaday.io
+    - Le Bien Heureux
     - Наша Ніва
     - Беларускае радыё Рацыя
     - Белсат
@@ -166,4 +168,4 @@ body:
     - Ходорковский LIVE
     - Авторский проект Николая Халезина «Перетрем с Халезиным»
     - Авторский проект Александра Ивулина «ЧестнОК-LIVE»
-    default: 51
+    default: 52

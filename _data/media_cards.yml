@@ -7,9 +7,11 @@ langs:
 - code: ru
   count: 184
 - code: en
-  count: 17
+  count: 16
 - code: uk
   count: 4
+- code: fr
+  count: 1
 - code: pl
   count: 1
 outlets:
@@ -125,7 +127,7 @@ cards:
   outlet: Le Bien Heureux
   title: Une étiquette de rayon devient un cadre photo à encre électronique, au prix d’un aller simple
   url: https://lebienheureux.be/2026/11/pin16-etiquette-rayon-cadre-photo-encre-electronique/
-  lang: en
+  lang: fr
   audio: false
   search: une étiquette de rayon devient un cadre photo à encre électronique, au prix d’un aller simple le bien heureux
   links:

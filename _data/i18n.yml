@@ -51,6 +51,16 @@ en:
   support_copied: Copied
   support_consult_h: Consultations
   support_consult: Paid chemical consultations on request, details by email. Advice on emergency response to environmental and chemical disasters is free.
+  sub_link: "Subscribe"
+  sub_intro: "New interviews, publications and projects are added to the site from time to time. To see them without visiting the site, add the feed to a feed reader. Pick your reader below and confirm the subscription there."
+  sub_pick: "Open in a reader"
+  sub_app: "App on this device"
+  sub_app_btn: "Open in the app"
+  sub_app_note: "Opens the feed in a reader app installed on this device. If nothing happens, no app is registered for feeds, so use another button or copy the address."
+  sub_addr_h: "Feed address"
+  sub_addr_note: "For any other reader, copy this address and paste it into the reader's add-feed field."
+  sub_raw: "Raw feeds"
+  sub_copy_fail: "Could not copy. Select the address and copy it manually."
   pub_announce: "News about new texts appears first in the Telegram channel <a href='https://t.me/lab66'>LAB-66</a>. Not every useful note grows into a full article, so small notes live only there."
   lang_h: Language
   lang_all: All
@@ -212,6 +222,16 @@ ru:
   support_copied: Скопировано
   support_consult_h: Консультации
   support_consult: Платные химические консультации по запросу, подробности по почте. Консультации по аварийному реагированию на экологические и химические катастрофы бесплатны.
+  sub_link: "Подписаться"
+  sub_intro: "На сайт время от времени добавляются новые интервью, публикации и проекты. Чтобы видеть их, не заходя на сайт, добавьте ленту в программу для чтения лент. Выберите свою ниже и подтвердите подписку там."
+  sub_pick: "Открыть в читалке"
+  sub_app: "Приложение на этом устройстве"
+  sub_app_btn: "Открыть в приложении"
+  sub_app_note: "Открывает ленту в программе для чтения лент, установленной на этом устройстве. Если ничего не произошло, такая программа в системе не зарегистрирована: нажмите другую кнопку или скопируйте адрес."
+  sub_addr_h: "Адрес ленты"
+  sub_addr_note: "Для любой другой читалки скопируйте этот адрес и вставьте в поле добавления ленты."
+  sub_raw: "Сами ленты"
+  sub_copy_fail: "Не удалось скопировать. Выделите адрес и скопируйте вручную."
   pub_announce: "Новости о новых текстах сначала выходят в Telegram-канале <a href='https://t.me/lab66'>LAB-66</a>. Не каждая полезная заметка вырастает в отдельную статью, поэтому маленькие заметки живут только там."
   lang_h: Язык
   lang_all: Все
@@ -373,6 +393,16 @@ be:
   support_copied: Скапіравана
   support_consult_h: Кансультацыі
   support_consult: Платныя хімічныя кансультацыі па запыце, падрабязнасці па пошце. Кансультацыі па аварыйным рэагаванні на экалагічныя і хімічныя катастрофы бясплатныя.
+  sub_link: "Падпісацца"
+  sub_intro: "На сайт час ад часу дадаюцца новыя інтэрв'ю, публікацыі і праекты. Каб бачыць іх, не заходзячы на сайт, дадайце стужку ў праграму для чытання стужак. Абярыце сваю ніжэй і пацвердзіце падпіску там."
+  sub_pick: "Адкрыць у праграме для чытання"
+  sub_app: "Праграма на гэтай прыладзе"
+  sub_app_btn: "Адкрыць у праграме"
+  sub_app_note: "Адкрывае стужку ў праграме для чытання стужак, усталяванай на гэтай прыладзе. Калі нічога не адбылося, такая праграма ў сістэме не зарэгістравана: націсніце іншую кнопку або скапіруйце адрас."
+  sub_addr_h: "Адрас стужкі"
+  sub_addr_note: "Для любой іншай праграмы скапіруйце гэты адрас і ўстаўце ў поле дадання стужкі."
+  sub_raw: "Самі стужкі"
+  sub_copy_fail: "Не атрымалася скапіраваць. Вылучыце адрас і скапіруйце ўручную."
   pub_announce: "Навіны пра новыя тэксты спачатку выходзяць у Telegram-канале <a href='https://t.me/lab66'>LAB-66</a>. Не кожная карысная нататка вырастае ў асобны артыкул, таму маленькія нататкі жывуць толькі там."
   lang_h: Мова
   lang_all: Усе
@@ -534,6 +564,16 @@ pl:
   support_copied: Skopiowano
   support_consult_h: Konsultacje
   support_consult: Płatne konsultacje chemiczne na życzenie, szczegóły przez e-mail. Porady dotyczące reagowania na katastrofy ekologiczne i chemiczne są bezpłatne.
+  sub_link: "Subskrybuj"
+  sub_intro: "Na stronie od czasu do czasu pojawiają się nowe wywiady, publikacje i projekty. Aby je widzieć bez odwiedzania strony, dodaj kanał do czytnika kanałów. Wybierz poniżej swój czytnik i potwierdź subskrypcję tam."
+  sub_pick: "Otwórz w czytniku"
+  sub_app: "Aplikacja na tym urządzeniu"
+  sub_app_btn: "Otwórz w aplikacji"
+  sub_app_note: "Otwiera kanał w aplikacji czytnika zainstalowanej na tym urządzeniu. Jeśli nic się nie dzieje, w systemie nie ma takiej aplikacji: użyj innego przycisku albo skopiuj adres."
+  sub_addr_h: "Adres kanału"
+  sub_addr_note: "Dla dowolnego innego czytnika skopiuj ten adres i wklej go w polu dodawania kanału."
+  sub_raw: "Surowe kanały"
+  sub_copy_fail: "Nie udało się skopiować. Zaznacz adres i skopiuj go ręcznie."
   pub_announce: "Wiadomości o nowych tekstach pojawiają się najpierw na kanale Telegram <a href='https://t.me/lab66'>LAB-66</a>. Nie każda przydatna notatka wyrasta na osobny artykuł, więc drobne notatki żyją tylko tam."
   lang_h: Język
   lang_all: Wszystkie

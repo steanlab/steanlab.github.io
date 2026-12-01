@@ -259,9 +259,15 @@ h3 { font-size: 1.15rem; }
 .support-crypto li:first-child { border-top: 0; }
 .support-crypto .coin { grid-column: 1 / -1; font-size: 0.9rem; color: $muted; }
 .support-crypto .addr { word-break: break-all; font-size: 0.88rem; }
-.support .copy { font: 500 0.85rem $sans; padding: 5px 12px; border: 1px solid $line; border-radius: 8px; background: $card; color: $ink-soft; cursor: pointer; }
-.support .copy:hover { background: var(--hover); }
+.support .copy, .subscribe .copy { font: 500 0.85rem $sans; padding: 5px 12px; border: 1px solid $line; border-radius: 8px; background: $card; color: $ink-soft; cursor: pointer; }
+.support .copy:hover, .subscribe .copy:hover { background: var(--hover); }
 .support .note { color: $muted; font-size: 0.9rem; margin: 0 0 8px; }
+.subscribe h2 { margin: 2rem 0 0.8rem; }
+.subscribe-readers { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 10px; }
+.subscribe .note { color: $muted; font-size: 0.9rem; margin: 0.6rem 0 0; }
+.subscribe .addr { display: block; word-break: break-all; font-size: 0.88rem; user-select: all; padding: 10px 12px; border: 1px solid $line; border-radius: 8px; background: $card; }
+.subscribe .copy { display: none; margin-top: 10px; }
+.js .subscribe .copy { display: inline-block; }
 .quiet { color: $muted; font-size: 0.9rem; margin: 2rem 0 0; }
 
 /* About: сводка и оглавление */

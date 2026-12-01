@@ -1,0 +1,50 @@
+{%- comment -%} Страница подписки на ленты. Адрес ленты совпадает с тем, что пишет tools/make_feeds.py: site.url + baseurl + home языка. {%- endcomment -%}
+{%- assign sl = page.lang | default: "en" -%}
+{%- assign st = site.data.i18n[sl] -%}
+{%- assign scur = site.languages | where: "code", sl | first -%}
+{%- assign shome = scur.home | default: "/" -%}
+{%- assign feed_url = site.url | append: site.baseurl | append: shome | append: "feed.xml" -%}
+{%- assign json_url = site.url | append: site.baseurl | append: shome | append: "feed.json" -%}
+{%- assign feed_enc = feed_url | url_encode -%}
+<div class="subscribe">
+  <p class="lead">{{ st.sub_intro }}</p>
+
+  <h2>{{ st.sub_pick }}</h2>
+  <ul class="subscribe-readers">
+    <li><a class="btn btn-outline" href="https://www.inoreader.com/?add_feed={{ feed_enc }}" rel="noopener">Inoreader</a></li>
+    <li><a class="btn btn-outline" href="https://feedly.com/i/subscription/feed/{{ feed_url }}" rel="noopener">Feedly</a></li>
+    <li><a class="btn btn-outline" href="https://feedbin.com/?subscribe={{ feed_enc }}" rel="noopener">Feedbin</a></li>
+  </ul>
+
+  <h2>{{ st.sub_app }}</h2>
+  <p><a class="btn btn-outline" href="feed:{{ feed_url }}">{{ st.sub_app_btn }}</a></p>
+  <p class="note">{{ st.sub_app_note }}</p>
+
+  <h2>{{ st.sub_addr_h }}</h2>
+  <code class="addr" id="sub-addr">{{ feed_url }}</code>
+  <button type="button" class="copy" id="sub-copy" data-done="{{ st.support_copied }}">{{ st.support_copy }}</button>
+  <p class="note" id="sub-copy-fail" hidden>{{ st.sub_copy_fail }}</p>
+  <p class="note">{{ st.sub_addr_note }}</p>
+  <p class="note">{{ st.sub_raw }}: <a href="{{ feed_url }}" rel="alternate" type="application/atom+xml">Atom</a>, <a href="{{ json_url }}" rel="alternate" type="application/feed+json">JSON Feed</a></p>
+</div>
+<script>
+(function () {
+  var b = document.getElementById("sub-copy"), addr = document.getElementById("sub-addr"), hint = document.getElementById("sub-copy-fail");
+  if (!b || !addr) return;
+  function select() {
+    try { var r = document.createRange(); r.selectNodeContents(addr); var s = window.getSelection(); s.removeAllRanges(); s.addRange(r); } catch (e) {}
+  }
+  function legacy() {
+    select();
+    try { return document.execCommand("copy"); } catch (e) { return false; }
+  }
+  b.addEventListener("click", function () {
+    var text = addr.textContent.trim(), old = b.textContent;
+    function done() { hint.hidden = true; b.textContent = b.getAttribute("data-done"); setTimeout(function () { b.textContent = old; }, 1600); }
+    function fail() { select(); hint.hidden = false; }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, function () { if (legacy()) { done(); } else { fail(); } });
+    } else if (legacy()) { done(); } else { fail(); }
+  });
+})();
+</script>

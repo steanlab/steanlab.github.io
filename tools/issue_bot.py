@@ -586,7 +586,7 @@ def leading_comments(path):
 def md_links_to_html(s):
     return re.sub(
         r"\[([^\[\]]+)\]\(((?:https?://|/)[^\s()]+)\)",
-        lambda m: "<a href='%s'>%s</a>" % (m.group(2).replace("'", "%27"), m.group(1)),
+        lambda m: "<a href='%s'>%s</a>" % (m.group(2).replace("'", "%27"), html.escape(m.group(1), quote=False)),
         s,
     )
 

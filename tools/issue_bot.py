@@ -594,7 +594,11 @@ def parse_ml(raw, field_name, required=True, max_len=1500):
                 raise ValueError("значение в поле «%s» (%s) слишком длинное" % (field_name, lang))
             out[lang] = val
         base = out.get("en") or next(iter(out.values()))
-        return {k: out.get(k, base) for k in LANG_ORDER}
+        return {k: md_links_to_html(out.get(k, base)) for k in LANG_ORDER}
+            val = md_links_to_html(" ".join(text.split()))
+            if len(val) > max_len:
+                raise ValueError("значение в поле «%s» слишком длинное" % field_name)
+        return {k: val for k in LANG_ORDER}
     val = " ".join(text.split())
     if len(val) > max_len:
         raise ValueError("значение в поле «%s» слишком длинное" % field_name)

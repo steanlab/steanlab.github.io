@@ -1,0 +1,72 @@
+name: Изменить или удалить интервью/публикацию
+description: Исправить или удалить запись на страницах интервью и публикаций
+title: '[Запись · правка] '
+labels:
+- edit-entry
+body:
+- type: markdown
+  attributes:
+    value: |-
+      Поле **Add a title** выше менять не нужно — оставьте `[Запись · правка]` как есть, бот сам переименует задачу.
+
+      Запись находится по адресу. **Пустое поле = оставить как есть.** Название раздела для переноса пишите точно так, как на странице. Ссылки на веб-архив при смене адреса не меняются.
+
+      После отправки бот обработает задачу примерно за минуту, а сайт обновится ещё через 1–2 минуты. Результат придёт комментарием в этой задаче.
+- type: dropdown
+  id: kind
+  attributes:
+    label: Что править
+    options:
+    - Интервью / комментарий в СМИ
+    - Публикация
+    default: 0
+- type: input
+  id: entry_url
+  attributes:
+    label: Адрес записи (как сейчас на сайте)
+    description: Основной адрес записи, как он указан на сайте.
+    placeholder: https://
+  validations:
+    required: true
+- type: dropdown
+  id: action
+  attributes:
+    label: Что сделать с записью
+    options:
+    - Изменить (пустые поля остаются как есть)
+    - Удалить запись
+    default: 0
+- type: checkboxes
+  id: confirm
+  attributes:
+    label: Подтверждение удаления
+    options:
+    - label: Да, удалить (отметка нужна только для действия «Удалить»)
+- type: input
+  id: new_title
+  attributes:
+    label: Новое название записи (необязательно)
+- type: input
+  id: new_url
+  attributes:
+    label: Новый адрес записи (необязательно)
+    placeholder: https://
+- type: input
+  id: new_section
+  attributes:
+    label: Перенести в раздел (необязательно)
+    description: Запись переедет в конец этого раздела.
+- type: dropdown
+  id: mark
+  attributes:
+    label: Метка (только для публикаций)
+    options:
+    - не менять
+    - убрать метку
+    - P — Patreon
+    - M — Medium
+    - PK — Pikabu
+    - ST — Substack
+    - TG — Telegram
+    - RD — Reddit
+    default: 0

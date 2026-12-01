@@ -1,0 +1,98 @@
+name: Изменить или удалить проект
+description: Изменить или удалить проект на странице /projects/
+title: '[Проект · правка] '
+labels:
+- edit-project
+body:
+- type: markdown
+  attributes:
+    value: |-
+      Поле **Add a title** выше менять не нужно — оставьте `[Проект · правка]` как есть, бот сам переименует задачу.
+
+      **Пустое поле = оставить как есть.** Текст можно задать просто (на все 4 языка) или построчно `en=...`, `ru=...`, `be=...`, `pl=...` (тогда изменятся только указанные языки). Чтобы убрать ссылку или картинку, напишите в поле `-`. Картинку можно перетащить прямо в поле. Перенос между разделами не поддерживается (удалите проект и добавьте заново).
+
+      После отправки бот обработает задачу примерно за минуту, а сайт обновится ещё через 1–2 минуты. Результат придёт комментарием в этой задаче.
+- type: dropdown
+  id: project
+  attributes:
+    label: Какой проект
+    options:
+    - — выберите проект —
+    - «Topology of the Singularity», a column
+    - LAB-66
+    - Belarusian Science Hackathon (SciHackathon)
+    - Open Letter of Belarusian Scientists Against Violence
+    - Big data analysis of repression in Belarus
+    - 'Where the wind blows from the Belarusian NPP: plume simulation'
+    - REBIS, an installation for cleaning air of mercury vapor
+    - 'Cardiohydrogel: minimally invasive treatment of myocardial infarction'
+    - Нататкі фітахіміка (Phytochemist’s Notes)
+    - malina.by, a memorial catalogue
+    - «Загляне сонца», a viewing guide
+    - Hame A15 clone mini-router
+    - BTHome Logger
+    - Periodic table for Flipper Zero
+    - BLE Beacon for Flipper Zero
+    - badge154
+    - pin16
+    default: 0
+  validations:
+    required: true
+- type: dropdown
+  id: action
+  attributes:
+    label: Действие
+    options:
+    - Изменить (пустые поля остаются как есть)
+    - Удалить проект
+    default: 0
+- type: checkboxes
+  id: confirm
+  attributes:
+    label: Подтверждение удаления
+    options:
+    - label: Да, удалить (отметка нужна только для действия «Удалить»)
+- type: textarea
+  id: new_title
+  attributes:
+    label: Новое название (необязательно)
+    description: Одна строка или строками en=..., ru=..., be=..., pl=...
+- type: textarea
+  id: new_desc
+  attributes:
+    label: Новое описание (необязательно)
+    description: 'Один абзац или строками en=..., ru=..., be=..., pl=.... Ссылки: [текст](https://...).'
+- type: input
+  id: new_url
+  attributes:
+    label: Новая ссылка или путь (необязательно, «-» убирает ссылку)
+    description: https://..., /путь или local:путь. «-» убирает ссылку у заголовка.
+- type: input
+  id: new_img
+  attributes:
+    label: Новая картинка или логотип (необязательно, «-» убирает картинку)
+    description: Перетащите картинку в это поле или укажите путь /images/projects/файл.jpg. «-» убирает картинку.
+    placeholder: /images/projects/...
+- type: dropdown
+  id: new_img_style
+  attributes:
+    label: Стиль новой картинки
+    options:
+    - Фото / сглаженный скриншот (как БелАЭС, badge154)
+    - Пиксель-арт (как Flipper Zero)
+    - Логотип слева (только для основного списка, как LAB-66 / REBIS)
+    default: 0
+- type: textarea
+  id: new_alt
+  attributes:
+    label: Новая подпись к картинке (необязательно)
+    description: Подпись к скриншоту или фото для скринридеров.
+- type: dropdown
+  id: wayback
+  attributes:
+    label: Сохранить в Wayback Machine
+    description: Только если указана новая внешняя ссылка.
+    options:
+    - Да
+    - Нет
+    default: 0

@@ -575,8 +575,12 @@ def leading_comments(path):
             else:
                 break
     return "".join(out)
-
-
+def md_links_to_html(s):
+    return re.sub(
+        r"\[([^\[\]]+)\]\(((?:https?://|/)[^\s()]+)\)",
+        lambda m: "<a href='%s'>%s</a>" % (m.group(2).replace("'", "%27"), m.group(1)),
+        s,
+    )
 def parse_ml(raw, field_name, required=True, max_len=1500):
     text = (raw or "").strip()
     if not text:

@@ -183,7 +183,7 @@ def build_project_form():
          "validations": {"required": True}},
         {"type": "textarea", "id": "project_desc", "attributes": {
             "label": F_PROJ_DESC,
-            "description": "Краткое описание (один абзац или строками en=..., ru=..., be=..., pl=...)"},
+            "description": "Краткое описание (один абзац или строками en=..., ru=..., be=..., pl=...). Ссылки: [текст](https://...) или <a href='...'>текст</a>."},
          "validations": {"required": True}},
         {"type": "input", "id": "project_url", "attributes": {
             "label": F_PROJ_URL,
@@ -575,18 +575,23 @@ def leading_comments(path):
             else:
                 break
     return "".join(out)
+
+
 def md_links_to_html(s):
     return re.sub(
         r"\[([^\[\]]+)\]\(((?:https?://|/)[^\s()]+)\)",
         lambda m: "<a href='%s'>%s</a>" % (m.group(2).replace("'", "%27"), m.group(1)),
         s,
     )
-def parse_ml(raw, field_name, required=True, max_len=1500):
+
+
+def parse_ml(raw, field_name, required=True, max_len=1500, html_links=False):
     text = (raw or "").strip()
     if not text:
         if required:
             raise ValueError("поле «%s» не заполнено" % field_name)
         return None
+    conv = md_links_to_html if html_links else (lambda s: s)
     lines = [l.strip() for l in text.replace("\r\n", "\n").split("\n") if l.strip()]
     if lines and all(ML_LINE.match(l) for l in lines):
         out = {}
@@ -598,12 +603,8 @@ def parse_ml(raw, field_name, required=True, max_len=1500):
                 raise ValueError("значение в поле «%s» (%s) слишком длинное" % (field_name, lang))
             out[lang] = val
         base = out.get("en") or next(iter(out.values()))
-        return {k: md_links_to_html(out.get(k, base)) for k in LANG_ORDER}
-            val = md_links_to_html(" ".join(text.split()))
-            if len(val) > max_len:
-                raise ValueError("значение в поле «%s» слишком длинное" % field_name)
-        return {k: val for k in LANG_ORDER}
-    val = " ".join(text.split())
+        return {k: conv(out.get(k, base)) for k in LANG_ORDER}
+    val = conv(" ".join(text.split()))
     if len(val) > max_len:
         raise ValueError("значение в поле «%s» слишком длинное" % field_name)
     return {k: val for k in LANG_ORDER}
@@ -688,7 +689,7 @@ def handle_project_issue(ev, root, wayback):
         group = PROJ_GROUPS.get(f.get(F_PROJ_GROUP, ""), "main")
         pos = PROJ_POS.get(f.get(F_PROJ_POS, ""), "end")
         title_ml = parse_ml(f.get(F_PROJ_TITLE), F_PROJ_TITLE, required=True, max_len=240)
-        desc_ml = parse_ml(f.get(F_PROJ_DESC), F_PROJ_DESC, required=True, max_len=1500)
+        desc_ml = parse_ml(f.get(F_PROJ_DESC), F_PROJ_DESC, required=True, max_len=1500, html_links=True)
         url_info = validate_project_url(f.get(F_PROJ_URL), root)
         img_info = validate_project_img(f.get(F_PROJ_IMG), f.get(F_PROJ_IMG_STYLE), group, root)
         alt_ml = parse_ml(f.get(F_PROJ_ALT), F_PROJ_ALT, required=False, max_len=300) if (img_info and img_info["kind"] == "shot") else None

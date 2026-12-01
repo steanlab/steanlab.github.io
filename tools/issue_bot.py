@@ -9,13 +9,19 @@
   * Новое интервью или комментарий в СМИ (видео)     -> _data/media.yml (YouTube + Odysee)
   * Новая публикация                                 -> _data/publications.yml
   * Новый проект                                     -> _data/projects.yml + _data/i18n.yml
+  * Изменить или удалить проект                      -> _data/projects.yml + _data/i18n.yml
+  * Изменить или удалить интервью/публикацию         -> _data/media.yml / _data/publications.yml
+Комментарий `/delete` (или `/удалить`) в исходной задаче интервью или публикации тоже удаляет эту запись.
+Картинку проекта можно просто перетащить в поле формы: бот сохранит её в images/projects/.
 """
 import argparse
+import copy
 import html
 import io
 import json
 import os
 import re
+import struct
 import sys
 import types
 import urllib.parse
@@ -68,6 +74,36 @@ PROJ_IMG_STYLES = {
     "Пиксель-арт (как Flipper Zero)": "pixel",
     "Логотип слева (только для основного списка, как LAB-66 / REBIS)": "logo",
 }
+# Поля формы «Изменить или удалить проект»
+F_EDIT_PROJECT = "Какой проект"
+F_EDIT_ACTION = "Действие"
+ACT_EDIT = "Изменить (пустые поля остаются как есть)"
+ACT_DELETE = "Удалить проект"
+E_TITLE = "Новое название (необязательно)"
+E_DESC = "Новое описание (необязательно)"
+E_URL = "Новая ссылка или путь (необязательно, «-» убирает ссылку)"
+E_IMG = "Новая картинка или логотип (необязательно, «-» убирает картинку)"
+E_IMG_STYLE = "Стиль новой картинки"
+E_ALT = "Новая подпись к картинке (необязательно)"
+F_CONFIRM = "Подтверждение удаления"
+CONFIRM_TEXT = "Да, удалить (отметка нужна только для действия «Удалить»)"
+PROJECT_PLACEHOLDER = "— выберите проект —"
+BUILD_NOTE = ("\n\nПосле отправки бот обработает задачу примерно за минуту, а сайт обновится ещё через 1–2 минуты. "
+              "Результат придёт комментарием в этой задаче.")
+# Поля формы «Изменить или удалить интервью/публикацию»
+F_EE_KIND = "Что править"
+KIND_MEDIA = "Интервью / комментарий в СМИ"
+KIND_PUB = "Публикация"
+F_EE_URL = "Адрес записи (как сейчас на сайте)"
+F_EE_ACTION = "Что сделать с записью"
+ACT_EE_EDIT = "Изменить (пустые поля остаются как есть)"
+ACT_EE_DELETE = "Удалить запись"
+F_EE_TITLE = "Новое название записи (необязательно)"
+F_EE_NEWURL = "Новый адрес записи (необязательно)"
+F_EE_SECTION = "Перенести в раздел (необязательно)"
+F_EE_MARK = "Метка (только для публикаций)"
+MARK_KEEP = "не менять"
+MARK_REMOVE = "убрать метку"
 PROJECTS_FILE = "_data/projects.yml"
 I18N_FILE = "_data/i18n.yml"
 LANG_ORDER = ("en", "ru", "be", "pl")
@@ -104,6 +140,20 @@ FORMS = {
         "label": "new-project",
     },
 }
+FORMS["entry_edit"] = {
+    "file": "edit-entry.yml",
+    "data": "media",
+    "name": "Изменить или удалить интервью/публикацию",
+    "prefix": "[Запись · правка] ",
+    "label": "edit-entry",
+}
+FORMS["project_edit"] = {
+    "file": "edit-project.yml",
+    "data": "projects",
+    "name": "Изменить или удалить проект",
+    "prefix": "[Проект · правка] ",
+    "label": "edit-project",
+}
 LEGACY_FORMS = (os.path.join(".github", "ISSUE_TEMPLATE", "new-interview.yml"),)
 
 ODYSEE_URL = re.compile(r"https://odysee\.com/[^\s<>\"'\[\]{}|\\^`]+")
@@ -116,6 +166,7 @@ URL_OK = re.compile(r"^https?://[^\s<>\"'\[\]{}|\\^`]+$")
 LINK_URL_OK = re.compile(r"^(https?://[^\s<>\"'\[\]{}|\\^`]+|/_posts/files/[^\s<>\"'\[\]{}|\\^`]+)$")
 LABEL_OK = re.compile(r"^[A-Za-z0-9А-Яа-яЁёІіЎў .\-_()]{1,30}$")
 RETRY_CMD = re.compile(r"^\s*/?(?:retry|rerun|повтор)\b", re.I)
+DELETE_CMD = re.compile(r"^\s*/?(?:delete|remove|удалить)\b", re.I)
 
 CHANNELS_FILE = "_data/channels.yml"
 CHANNELS_HEADER = "# Соответствие YouTube-каналов разделам (заполняется автоматически tools/issue_bot.py).\n"
@@ -170,7 +221,7 @@ def build_project_form():
         {"type": "markdown", "attributes": {
             "value": "Поле **Add a title** выше менять не нужно — оставьте `[Проект]` как есть, бот сам переименует задачу.\n\n"
                      "Текстовые поля поддерживают два режима: **просто текст** (подставится на все 4 языка) "
-                     "или **по строкам** `en=...`, `ru=...`, `be=...`, `pl=...`."}},
+                     "или **по строкам** `en=...`, `ru=...`, `be=...`, `pl=...`." + BUILD_NOTE}},
         {"type": "dropdown", "id": "group", "attributes": {
             "label": F_PROJ_GROUP,
             "options": list(PROJ_GROUPS), "default": 0}},
@@ -191,7 +242,7 @@ def build_project_form():
             "placeholder": "https://... или /stat/..."}},
         {"type": "input", "id": "project_img", "attributes": {
             "label": F_PROJ_IMG,
-            "description": "Сначала загрузите файл в images/projects/ и укажите путь /images/projects/файл.jpg (для логотипа слева можно https://...).",
+            "description": "Перетащите картинку прямо в это поле (бот сохранит её в images/projects/) или укажите путь /images/projects/файл.jpg (для логотипа слева можно https://...).",
             "placeholder": "/images/projects/..."}},
         {"type": "dropdown", "id": "project_img_style", "attributes": {
             "label": F_PROJ_IMG_STYLE,
@@ -206,6 +257,89 @@ def build_project_form():
             "label": F_ARCHIVE, "options": [YES, NO], "default": 0}},
     ]
     return {"name": cfg["name"], "description": "Добавить проект на страницу /projects/",
+            "title": cfg["prefix"], "labels": [cfg["label"]], "body": body}
+
+
+def project_choices(projects, i18n):
+    """[(подпись в выпадающем списке, индекс проекта)]: подпись — английское название."""
+    en = (i18n.get("en") or {})
+    out, seen = [], set()
+    for i, p in enumerate(projects):
+        t = " ".join(str(en.get(p.get("title_key")) or p.get("title_key") or "?").split())
+        if len(t) > 100:
+            t = t[:97] + "…"
+        label = t if t not in seen else "%s (%s)" % (t, p.get("title_key"))
+        seen.add(label)
+        out.append((label, i))
+    return out
+
+
+def build_project_edit_form(root):
+    cfg = FORMS["project_edit"]
+    projects = yaml.safe_load(open(os.path.join(root, PROJECTS_FILE), encoding="utf-8")) or []
+    i18n = yaml.safe_load(open(os.path.join(root, I18N_FILE), encoding="utf-8")) or {}
+    labels = [PROJECT_PLACEHOLDER] + [l for l, _ in project_choices(projects, i18n)]
+    body = [
+        {"type": "markdown", "attributes": {
+            "value": "Поле **Add a title** выше менять не нужно — оставьте `[Проект · правка]` как есть, бот сам переименует задачу.\n\n"
+                     "**Пустое поле = оставить как есть.** Текст можно задать просто (на все 4 языка) или построчно "
+                     "`en=...`, `ru=...`, `be=...`, `pl=...` (тогда изменятся только указанные языки). "
+                     "Чтобы убрать ссылку или картинку, напишите в поле `-`. "
+                     "Картинку можно перетащить прямо в поле. "
+                     "Перенос между разделами не поддерживается (удалите проект и добавьте заново)." + BUILD_NOTE}},
+        {"type": "dropdown", "id": "project", "attributes": {
+            "label": F_EDIT_PROJECT, "options": labels, "default": 0},
+         "validations": {"required": True}},
+        {"type": "dropdown", "id": "action", "attributes": {
+            "label": F_EDIT_ACTION, "options": [ACT_EDIT, ACT_DELETE], "default": 0}},
+        {"type": "checkboxes", "id": "confirm", "attributes": {
+            "label": F_CONFIRM, "options": [{"label": CONFIRM_TEXT}]}},
+        {"type": "textarea", "id": "new_title", "attributes": {
+            "label": E_TITLE, "description": "Одна строка или строками en=..., ru=..., be=..., pl=..."}},
+        {"type": "textarea", "id": "new_desc", "attributes": {
+            "label": E_DESC, "description": "Один абзац или строками en=..., ru=..., be=..., pl=.... Ссылки: [текст](https://...)."}},
+        {"type": "input", "id": "new_url", "attributes": {
+            "label": E_URL, "description": "https://..., /путь или local:путь. «-» убирает ссылку у заголовка."}},
+        {"type": "input", "id": "new_img", "attributes": {
+            "label": E_IMG, "description": "Перетащите картинку в это поле или укажите путь /images/projects/файл.jpg. «-» убирает картинку.",
+            "placeholder": "/images/projects/..."}},
+        {"type": "dropdown", "id": "new_img_style", "attributes": {
+            "label": E_IMG_STYLE, "options": list(PROJ_IMG_STYLES), "default": 0}},
+        {"type": "textarea", "id": "new_alt", "attributes": {
+            "label": E_ALT, "description": "Подпись к скриншоту или фото для скринридеров."}},
+        {"type": "dropdown", "id": "wayback", "attributes": {
+            "label": F_ARCHIVE, "description": "Только если указана новая внешняя ссылка.", "options": [YES, NO], "default": 0}},
+    ]
+    return {"name": cfg["name"], "description": "Изменить или удалить проект на странице /projects/",
+            "title": cfg["prefix"], "labels": [cfg["label"]], "body": body}
+
+
+def build_entry_edit_form(root):
+    cfg = FORMS["entry_edit"]
+    marks = load_marks(root)
+    body = [
+        {"type": "markdown", "attributes": {
+            "value": "Поле **Add a title** выше менять не нужно — оставьте `%s` как есть, бот сам переименует задачу.\n\n"
+                     "Запись находится по адресу. **Пустое поле = оставить как есть.** "
+                     "Название раздела для переноса пишите точно так, как на странице. "
+                     "Ссылки на веб-архив при смене адреса не меняются." % cfg["prefix"].strip() + BUILD_NOTE}},
+        {"type": "dropdown", "id": "kind", "attributes": {
+            "label": F_EE_KIND, "options": [KIND_MEDIA, KIND_PUB], "default": 0}},
+        {"type": "input", "id": "entry_url", "attributes": {
+            "label": F_EE_URL, "description": "Основной адрес записи, как он указан на сайте.", "placeholder": "https://"},
+         "validations": {"required": True}},
+        {"type": "dropdown", "id": "action", "attributes": {
+            "label": F_EE_ACTION, "options": [ACT_EE_EDIT, ACT_EE_DELETE], "default": 0}},
+        {"type": "checkboxes", "id": "confirm", "attributes": {
+            "label": F_CONFIRM, "options": [{"label": CONFIRM_TEXT}]}},
+        {"type": "input", "id": "new_title", "attributes": {"label": F_EE_TITLE}},
+        {"type": "input", "id": "new_url", "attributes": {"label": F_EE_NEWURL, "placeholder": "https://"}},
+        {"type": "input", "id": "new_section", "attributes": {
+            "label": F_EE_SECTION, "description": "Запись переедет в конец этого раздела."}},
+        {"type": "dropdown", "id": "mark", "attributes": {
+            "label": F_EE_MARK, "options": [MARK_KEEP, MARK_REMOVE] + mark_options(marks)[1:], "default": 0}},
+    ]
+    return {"name": cfg["name"], "description": "Исправить или удалить запись на страницах интервью и публикаций",
             "title": cfg["prefix"], "labels": [cfg["label"]], "body": body}
 
 
@@ -232,7 +366,7 @@ def build_form(form_key, titles, marks):
 
     body = [
         {"type": "markdown", "attributes": {
-            "value": "Поле **Add a title** выше менять не нужно — оставьте `%s` как есть, бот сам переименует задачу." % cfg["prefix"].strip()}},
+            "value": "Поле **Add a title** выше менять не нужно — оставьте `%s` как есть, бот сам переименует задачу." % cfg["prefix"].strip() + BUILD_NOTE}},
         {"type": "dropdown", "id": "section", "attributes": {
             "label": F_SECTION,
             "description": sec_desc,
@@ -290,7 +424,11 @@ def all_forms(root):
     cache = {}
     for fk, cfg in FORMS.items():
         dk = cfg["data"]
-        if dk == "projects":
+        if fk == "entry_edit":
+            form = build_entry_edit_form(root)
+        elif fk == "project_edit":
+            form = build_project_edit_form(root)
+        elif dk == "projects":
             form = build_project_form()
         else:
             if dk not in cache:
@@ -591,7 +729,7 @@ def md_links_to_html(s):
     )
 
 
-def parse_ml(raw, field_name, required=True, max_len=1500, html_links=False):
+def parse_ml(raw, field_name, required=True, max_len=1500, html_links=False, fill_missing=True):
     text = (raw or "").strip()
     if not text:
         if required:
@@ -608,6 +746,8 @@ def parse_ml(raw, field_name, required=True, max_len=1500, html_links=False):
             if len(val) > max_len:
                 raise ValueError("значение в поле «%s» (%s) слишком длинное" % (field_name, lang))
             out[lang] = val
+        if not fill_missing:
+            return {k: conv(v) for k, v in out.items()}
         base = out.get("en") or next(iter(out.values()))
         return {k: conv(out.get(k, base)) for k in LANG_ORDER}
     val = conv(" ".join(text.split()))
@@ -688,6 +828,235 @@ def validate_project_img(raw_img, style_label, group, root):
     return {"kind": "shot", "val": img, "photo": style == "photo"}
 
 
+ATTACH_URL = re.compile(r"https://(?:github\.com/user-attachments/assets|user-images\.githubusercontent\.com)/[A-Za-z0-9._/\-]+")
+MAX_IMAGE_BYTES = 6 * 1024 * 1024
+
+
+def download_attachment(url, opener=None, timeout=30):
+    op = opener or urllib.request.build_opener()
+    req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (steanlab-archive-bot/1.0)"})
+    data = op.open(req, timeout=timeout).read(MAX_IMAGE_BYTES + 1)
+    if len(data) > MAX_IMAGE_BYTES:
+        raise ValueError("картинка больше %d МБ, уменьшите её" % (MAX_IMAGE_BYTES // 1048576))
+    return data
+
+
+def image_info(data):
+    """(расширение, (ширина, высота) или None) по содержимому PNG/JPEG/GIF/WebP; иначе (None, None)."""
+    try:
+        if data[:8] == b"\x89PNG\r\n\x1a\n":
+            return "png", struct.unpack(">II", data[16:24])
+        if data[:6] in (b"GIF87a", b"GIF89a"):
+            return "gif", struct.unpack("<HH", data[6:10])
+        if data[:2] == b"\xff\xd8":
+            i = 2
+            while i + 9 < len(data):
+                if data[i] != 0xFF:
+                    i += 1
+                    continue
+                m = data[i + 1]
+                if m in (0xD8, 0x01) or 0xD0 <= m <= 0xD7:
+                    i += 2
+                    continue
+                seg = struct.unpack(">H", data[i + 2:i + 4])[0]
+                if 0xC0 <= m <= 0xCF and m not in (0xC4, 0xC8, 0xCC):
+                    h, w = struct.unpack(">HH", data[i + 5:i + 9])
+                    return "jpg", (w, h)
+                i += 2 + seg
+            return "jpg", None
+        if data[:4] == b"RIFF" and data[8:12] == b"WEBP":
+            kind = data[12:16]
+            if kind == b"VP8X":
+                return "webp", (1 + int.from_bytes(data[24:27], "little"), 1 + int.from_bytes(data[27:30], "little"))
+            if kind == b"VP8 ":
+                w, h = struct.unpack("<HH", data[26:30])
+                return "webp", (w & 0x3FFF, h & 0x3FFF)
+            if kind == b"VP8L":
+                b = int.from_bytes(data[21:25], "little")
+                return "webp", ((b & 0x3FFF) + 1, ((b >> 14) & 0x3FFF) + 1)
+            return "webp", None
+    except (struct.error, IndexError):
+        pass
+    return None, None
+
+
+def materialize_image(raw, root, hint):
+    """Если в поле картинки вложение GitHub (перетащенный файл), сохраняет его в images/projects/ и возвращает путь."""
+    m = ATTACH_URL.search(raw or "")
+    if not m:
+        return raw
+    data = download_attachment(m.group(0))
+    ext, _ = image_info(data)
+    if not ext:
+        raise ValueError("вложение не похоже на картинку PNG, JPEG, GIF или WebP")
+    base = re.sub(r"[^a-z0-9]+", "-", (hint or "project").lower()).strip("-")[:40] or "project"
+    folder = os.path.join(root, "images", "projects")
+    os.makedirs(folder, exist_ok=True)
+    name, n = "%s.%s" % (base, ext), 2
+    while os.path.exists(os.path.join(folder, name)):
+        name = "%s-%d.%s" % (base, n, ext)
+        n += 1
+    with open(os.path.join(folder, name), "wb") as fh:
+        fh.write(data)
+    return "/images/projects/" + name
+
+
+def set_shot_size(entry, root):
+    """Записывает реальные размеры скриншота (shot_w/shot_h), чтобы страница не прыгала при загрузке."""
+    path = os.path.join(root, entry["shot"].lstrip("/"))
+    try:
+        with open(path, "rb") as fh:
+            _, size = image_info(fh.read(65536))
+    except OSError:
+        size = None
+    entry.pop("shot_w", None)
+    entry.pop("shot_h", None)
+    if size and tuple(size) != (512, 256):
+        entry["shot_w"], entry["shot_h"] = int(size[0]), int(size[1])
+
+
+SHOT_KEYS = ("image", "shot", "shot_alt_key", "shot_photo", "shot_smooth", "shot_w", "shot_h")
+
+
+def write_projects(root, projects, i18n):
+    proj_path = os.path.join(root, PROJECTS_FILE)
+    i18n_path = os.path.join(root, I18N_FILE)
+    proj_text = leading_comments(proj_path) + yaml.dump(projects, Dumper=yaml.SafeDumper, allow_unicode=True,
+                                                        sort_keys=False, width=10 ** 9, default_flow_style=False)
+    i18n_text = leading_comments(i18n_path) + yaml.dump(i18n, Dumper=yaml.SafeDumper, allow_unicode=True,
+                                                        sort_keys=False, width=10 ** 9, default_flow_style=False)
+    A.write(proj_path, proj_text)
+    A.write(i18n_path, i18n_text)
+
+
+def handle_project_edit(ev, root, wayback):
+    r = Result()
+    f = parse_body(ev["issue"].get("body"))
+    try:
+        projects = yaml.safe_load(open(os.path.join(root, PROJECTS_FILE), encoding="utf-8")) or []
+        i18n = yaml.safe_load(open(os.path.join(root, I18N_FILE), encoding="utf-8")) or {}
+        choices = dict(project_choices(projects, i18n))
+        sel = f.get(F_EDIT_PROJECT, "")
+        if sel == PROJECT_PLACEHOLDER:
+            raise ValueError("в поле «%s» не выбран проект" % F_EDIT_PROJECT)
+        if sel not in choices:
+            raise ValueError("проект «%s» не найден в _data/projects.yml (список в форме мог устареть, создайте задачу заново)" % sel[:80])
+        idx = choices[sel]
+        entry = projects[idx]
+        group = "hardware" if entry.get("group") == "hardware" else "main"
+        en_title = (i18n.get("en") or {}).get(entry.get("title_key")) or sel
+        action = f.get(F_EDIT_ACTION, ACT_EDIT)
+        note = ""
+
+        if action == ACT_DELETE:
+            if "[x]" not in (f.get(F_CONFIRM) or "").lower():
+                raise ValueError("для удаления отметьте галочку «%s»" % F_CONFIRM)
+            projects.pop(idx)
+            for key in (entry.get("title_key"), entry.get("text_key"), entry.get("shot_alt_key")):
+                if key:
+                    for l in LANG_ORDER:
+                        (i18n.get(l) or {}).pop(key, None)
+            verb = "удалён"
+            commit = "Удалён проект: %s (_data/projects.yml)" % str(en_title)[:80]
+            summary = "Проект «%s» удалён из `_data/projects.yml` и `_data/i18n.yml`. Файлы картинок в `images/projects/` остались." % en_title
+        else:
+            before = copy.deepcopy((entry, i18n))
+            title_ml = parse_ml(f.get(E_TITLE), E_TITLE, required=False, max_len=240, fill_missing=False)
+            desc_ml = parse_ml(f.get(E_DESC), E_DESC, required=False, max_len=1500, html_links=True, fill_missing=False)
+            for key, ml in ((entry["title_key"], title_ml), (entry.get("text_key"), desc_ml)):
+                if ml and key:
+                    for l, v in ml.items():
+                        i18n.setdefault(l, {})[key] = v
+
+            raw_url = (f.get(E_URL) or "").strip()
+            if raw_url == "-":
+                for k in ("url", "external", "local"):
+                    entry.pop(k, None)
+            elif raw_url:
+                info = validate_project_url(raw_url, root)
+                for j, other in enumerate(projects):
+                    u = other.get("url")
+                    if j == idx or not u:
+                        continue
+                    if u == info["url"] or (u.startswith("http") and info["url"].startswith("http") and T.url_key(u) == T.url_key(info["url"])):
+                        raise ValueError("проект с таким адресом уже существует: " + info["url"])
+                for k in ("url", "external", "local"):
+                    entry.pop(k, None)
+                if info.get("external"):
+                    entry["external"] = True
+                if info.get("local"):
+                    entry["local"] = True
+                entry["url"] = info["url"]
+                if info.get("external") and f.get(F_ARCHIVE, YES) == YES and entry.get("url") != (before[0].get("url")):
+                    try:
+                        note = "Wayback Machine (новая ссылка): %s" % wayback(
+                            info["url"], access=os.environ.get("IA_ACCESS_KEY"), secret=os.environ.get("IA_SECRET_KEY"))
+                    except Exception as e:
+                        note = "Wayback Machine: сохранить внешнюю ссылку не удалось (%s)." % str(e)[:200]
+
+            raw_img = (f.get(E_IMG) or "").strip()
+            if raw_img and raw_img != "-":
+                raw_img = materialize_image(raw_img, root, entry["title_key"].replace("proj_", "", 1).replace("_title", ""))
+            alt_ml = parse_ml(f.get(E_ALT), E_ALT, required=False, max_len=300, fill_missing=False)
+            old_alt_key = entry.get("shot_alt_key")
+            if raw_img == "-":
+                for k in SHOT_KEYS:
+                    entry.pop(k, None)
+                if old_alt_key:
+                    for l in LANG_ORDER:
+                        (i18n.get(l) or {}).pop(old_alt_key, None)
+            elif raw_img:
+                img = validate_project_img(raw_img, f.get(E_IMG_STYLE), group, root)
+                for k in SHOT_KEYS:
+                    entry.pop(k, None)
+                if img["kind"] == "image":
+                    entry["image"] = img["val"]
+                    if old_alt_key:
+                        for l in LANG_ORDER:
+                            (i18n.get(l) or {}).pop(old_alt_key, None)
+                else:
+                    s_key = old_alt_key
+                    if not s_key:
+                        base = entry["title_key"]
+                        base = base[len("proj_"):] if base.startswith("proj_") else base
+                        base = base[:-len("_title")] if base.endswith("_title") else base
+                        used = set().union(*(set(i18n.get(l) or {}) for l in LANG_ORDER))
+                        s_key = "proj_%s_shot" % base
+                        if s_key in used:
+                            s_key = "proj_%s_shot" % slugify_project(base, used)
+                    for l in LANG_ORDER:
+                        cur = (i18n.get(l) or {}).get(s_key)
+                        i18n.setdefault(l, {})[s_key] = (alt_ml or {}).get(l) or cur or (i18n.get(l) or {}).get(entry["title_key"], "")
+                    if img["photo"]:
+                        entry["shot_smooth"] = True
+                    entry["shot"] = img["val"]
+                    entry["shot_alt_key"] = s_key
+                    set_shot_size(entry, root)
+            elif alt_ml:
+                if not entry.get("shot_alt_key"):
+                    raise ValueError("у проекта нет скриншота или фото, подпись менять не к чему")
+                for l, v in alt_ml.items():
+                    i18n.setdefault(l, {})[entry["shot_alt_key"]] = v
+
+            if copy.deepcopy((entry, i18n)) == before:
+                r.comment = "Ничего не изменено: все поля пусты или совпадают с текущими значениями."
+                r.close = True
+                return r
+            verb = "изменён"
+            commit = "Изменён проект: %s (_data/projects.yml)" % str(en_title)[:80]
+            summary = "Проект «%s» изменён в `_data/projects.yml` и `_data/i18n.yml`." % en_title
+        write_projects(root, projects, i18n)
+    except (ValueError, SystemExit) as e:
+        r.comment = "Проект не изменён: %s\n\nИсправьте описание задачи и ответьте `/retry` (или создайте новую)." % (str(e).split("\n")[0])
+        return r
+    r.changed = True
+    r.close = True
+    r.issue_title = format_issue_title(FORMS["project_edit"]["prefix"], verb, str(en_title))
+    r.commit = commit
+    r.comment = "\n\n".join(x for x in (summary, note, "Задача закрыта.") if x)
+    return r
+
+
 def handle_project_issue(ev, root, wayback):
     r = Result()
     f = parse_body(ev["issue"].get("body"))
@@ -697,7 +1066,8 @@ def handle_project_issue(ev, root, wayback):
         title_ml = parse_ml(f.get(F_PROJ_TITLE), F_PROJ_TITLE, required=True, max_len=240)
         desc_ml = parse_ml(f.get(F_PROJ_DESC), F_PROJ_DESC, required=True, max_len=1500, html_links=True)
         url_info = validate_project_url(f.get(F_PROJ_URL), root)
-        img_info = validate_project_img(f.get(F_PROJ_IMG), f.get(F_PROJ_IMG_STYLE), group, root)
+        raw_img = materialize_image(f.get(F_PROJ_IMG), root, (f.get(F_PROJ_ID) or "").strip().lower() or slugify_project(title_ml["en"], set()))
+        img_info = validate_project_img(raw_img, f.get(F_PROJ_IMG_STYLE), group, root)
         alt_ml = parse_ml(f.get(F_PROJ_ALT), F_PROJ_ALT, required=False, max_len=300) if (img_info and img_info["kind"] == "shot") else None
 
         proj_path = os.path.join(root, PROJECTS_FILE)
@@ -753,6 +1123,7 @@ def handle_project_issue(ev, root, wayback):
                     entry["shot_smooth"] = True
                 entry["shot"] = img_info["val"]
                 entry["shot_alt_key"] = s_key
+                set_shot_size(entry, root)
 
         hw_idx = next((i for i, x in enumerate(projects) if x.get("group") == "hardware"), len(projects))
         if group == "main":
@@ -813,6 +1184,10 @@ def handle_issue(ev, root, wayback, fetch_title=fetch_page_title):
     r = Result()
     issue = ev["issue"]
     f = parse_body(issue.get("body"))
+    if F_EE_KIND in f and F_EE_URL in f:
+        return handle_entry_edit(ev, root)
+    if F_EDIT_PROJECT in f and F_EDIT_ACTION in f:
+        return handle_project_edit(ev, root, wayback)
     if F_PROJ_DESC in f and F_PROJ_TITLE in f:
         return handle_project_issue(ev, root, wayback)
     if F_SECTION not in f or F_URL not in f:
@@ -890,6 +1265,89 @@ def handle_issue(ev, root, wayback, fetch_title=fetch_page_title):
     return r
 
 
+def handle_entry_edit(ev, root):
+    r = Result()
+    f = parse_body(ev["issue"].get("body"))
+    try:
+        key = "publications" if (f.get(F_EE_KIND) or "").startswith(KIND_PUB) else "media"
+        url = (f.get(F_EE_URL) or "").strip()
+        if not URL_OK.match(url) or len(url) > 2000 or not balanced(url, "(", ")"):
+            raise ValueError("адрес записи некорректен")
+        d = T.load(os.path.join(root, T.DATA[key]))
+        e = T.find_entry(d, url)
+        if e is None:
+            raise ValueError("запись с адресом %s не найдена в %s (проверьте тип записи и адрес)" % (url, T.DATA[key]))
+        title_before = str(e.get("title") or url)
+        if (f.get(F_EE_ACTION) or ACT_EE_EDIT) == ACT_EE_DELETE:
+            if "[x]" not in (f.get(F_CONFIRM) or "").lower():
+                raise ValueError("для удаления отметьте галочку «%s»" % F_CONFIRM)
+            a = types.SimpleNamespace(data=key, root=root, url=url, dry_run=False)
+            with redirect_stdout(io.StringIO()):
+                T.cmd_delete(a)
+            verb, msg = "удалена", "Запись «%s» удалена из `%s`. Если раздел опустел, его можно убрать вручную." % (title_before, T.DATA[key])
+            commit = "Удалено: %s (%s)" % (title_before[:80], T.DATA[key])
+        else:
+            new_title = " ".join((f.get(F_EE_TITLE) or "").split())
+            if new_title and (len(new_title) > 400 or not balanced(new_title, "[", "]")):
+                raise ValueError("название должно быть до 400 символов и с парными квадратными скобками")
+            new_url = (f.get(F_EE_NEWURL) or "").strip()
+            if new_url and (not URL_OK.match(new_url) or len(new_url) > 2000 or not balanced(new_url, "(", ")")):
+                raise ValueError("новый адрес некорректен")
+            mark_raw = (f.get(F_EE_MARK) or MARK_KEEP).strip()
+            mark = None
+            if mark_raw not in ("", MARK_KEEP):
+                if key != "publications":
+                    raise ValueError("метки бывают только у публикаций")
+                mark = "" if mark_raw == MARK_REMOVE else mark_raw.split(MARK_SEP)[0].strip()
+            a = types.SimpleNamespace(data=key, root=root, url=url, title=new_title or None, new_url=new_url or None,
+                                      section=(f.get(F_EE_SECTION) or "").strip() or None, mark=mark, dry_run=False)
+            with redirect_stdout(io.StringIO()):
+                changed = T.cmd_edit(a)
+            if not changed:
+                r.comment = "Ничего не изменено: все поля пусты или совпадают с текущими значениями."
+                r.close = True
+                return r
+            verb = "изменена"
+            msg = "Запись «%s» изменена в `%s` (%s)." % (new_title or title_before, T.DATA[key], ", ".join(changed))
+            commit = "Изменено: %s (%s)" % ((new_title or title_before)[:80], T.DATA[key])
+    except (ValueError, SystemExit) as e:
+        r.comment = "Запись не изменена: %s\n\nИсправьте описание задачи и ответьте `/retry` (или создайте новую)." % (str(e).split("\n")[0])
+        return r
+    r.changed = True
+    r.close = True
+    r.issue_title = format_issue_title(FORMS["entry_edit"]["prefix"], verb, new_title if (verb == "изменена" and new_title) else title_before)
+    r.commit = commit
+    r.comment = "%s\n\nЗадача закрыта." % msg
+    return r
+
+
+def handle_delete(ev, root, f):
+    """Комментарий `/delete` в исходной задаче интервью или публикации: убирает запись с адресом из формы."""
+    r = Result()
+    issue = ev["issue"]
+    if F_PROJ_TITLE in f or F_EDIT_PROJECT in f:
+        r.comment = "Проекты удаляются через форму «%s»: выберите проект и действие «%s»." % (FORMS["project_edit"]["name"], ACT_DELETE)
+        return r
+    if F_SECTION not in f or F_URL not in f:
+        return r
+    labels = [l["name"] for l in issue.get("labels", [])]
+    try:
+        key = find_kind(root, f, labels, issue.get("title", ""))
+        url = (f.get(F_URL) or "").strip()
+        if not URL_OK.match(url) or len(url) > 2000 or not balanced(url, "(", ")"):
+            raise ValueError("адрес материала в задаче некорректен")
+        a = types.SimpleNamespace(data=key, root=root, url=url, dry_run=False)
+        with redirect_stdout(io.StringIO()):
+            title = T.cmd_delete(a)
+    except (ValueError, SystemExit) as e:
+        r.comment = "Запись не удалена: %s" % str(e).split("\n")[0]
+        return r
+    r.changed = True
+    r.commit = "Удалено: %s (%s)" % (str(title)[:80], T.DATA[key])
+    r.comment = "Запись «%s» удалена из `%s`. Если после этого раздел опустел, его можно убрать вручную." % (title, T.DATA[key])
+    return r
+
+
 def handle_comment(ev, root, wayback=T.save_wayback, fetch_title=fetch_page_title):
     r = Result()
     issue, comment = ev["issue"], ev["comment"]
@@ -897,6 +1355,8 @@ def handle_comment(ev, root, wayback=T.save_wayback, fetch_title=fetch_page_titl
     text = comment.get("body", "")
     if RETRY_CMD.match(text):
         return handle_issue(ev, root, wayback, fetch_title=fetch_title)
+    if DELETE_CMD.match(text):
+        return handle_delete(ev, root, f)
     if F_SECTION not in f or F_URL not in f:
         return r
     arch = extract_archive_url(text)

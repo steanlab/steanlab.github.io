@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Добавление нового интервью или публикации в _data/media.yml / _data/publications.yml."""
+"""Добавление, дополнение и удаление записей интервью и публикаций: _data/media.yml, _data/publications.yml."""
 import argparse
 import datetime
 import json
@@ -129,6 +129,42 @@ def mark_added(root, url):
     A.write(path, text)
 
 
+def unmark_added(root, url):
+    """Убирает дату добавления удалённой записи из _data/added.yml."""
+    path = os.path.join(root, ADDED)
+    if not os.path.exists(path):
+        return
+    with open(path, encoding="utf-8") as f:
+        cur = yaml.safe_load(f) or {}
+    keys = [k for k in cur if k == url or url_key(k) == url_key(url)]
+    if not keys:
+        return
+    for k in keys:
+        del cur[k]
+    text = ADDED_HEADER + yaml.dump(cur, Dumper=yaml.SafeDumper, allow_unicode=True, sort_keys=False,
+                                     width=10 ** 9, default_flow_style=False)
+    A.write(path, text)
+
+
+def rename_added(root, old, new):
+    """Переносит дату добавления на новый адрес записи в _data/added.yml."""
+    path = os.path.join(root, ADDED)
+    if not os.path.exists(path):
+        return
+    with open(path, encoding="utf-8") as f:
+        cur = yaml.safe_load(f) or {}
+    keys = [k for k in cur if k == old or url_key(k) == url_key(old)]
+    if not keys:
+        return
+    day = cur[keys[0]]
+    for k in keys:
+        del cur[k]
+    cur[new] = day
+    text = ADDED_HEADER + yaml.dump(cur, Dumper=yaml.SafeDumper, allow_unicode=True, sort_keys=False,
+                                     width=10 ** 9, default_flow_style=False)
+    A.write(path, text)
+
+
 def save_data(d, key, root, added_url=None):
     src = "_posts/2014-3-2-interview.md" if key == "media" else "_posts/2014-3-3-bibliography.md"
     self_check(d, src)
@@ -225,10 +261,76 @@ def cmd_attach(a):
     print("ссылки добавлены" if not a.dry_run else "(пробный запуск)")
 
 
+def cmd_edit(a):
+    """Правит запись с адресом a.url: title, new_url, section (перенос в конец раздела), mark ('' убирает метку).
+    Поля None не меняются. Возвращает список названий изменений (пустой, если менять нечего)."""
+    path = os.path.join(a.root, DATA[a.data])
+    d = load(path)
+    e = find_entry(d, a.url)
+    if e is None:
+        raise SystemExit("запись с адресом %s не найдена (или найдена не одна)" % a.url)
+    old_url = e["url"]
+    changed = []
+    if a.title and a.title != e.get("title"):
+        e["title"] = a.title
+        changed.append("название")
+    if a.new_url and a.new_url != e["url"]:
+        own = {e["url"], url_key(e["url"])}
+        others = all_urls(d) - own
+        if a.new_url in others or url_key(a.new_url) in others:
+            raise SystemExit("этот адрес уже есть в данных: " + a.new_url)
+        e["url"] = a.new_url
+        changed.append("адрес")
+    if a.mark is not None:
+        cur = e.get("mark")
+        if a.mark == "":
+            if cur:
+                e.pop("mark")
+                changed.append("метка убрана")
+        else:
+            if a.mark not in MARKS:
+                raise SystemExit("метка может быть только %s" % ", ".join(MARKS))
+            if cur != a.mark:
+                e["mark"] = a.mark
+                e.pop("lead", None)
+                changed.append("метка")
+    if a.section:
+        src = next(s for s in d["sections"] if any(x is e for x in s["entries"]))
+        dst = [s for s in d["sections"] if s["title"] == a.section]
+        if len(dst) != 1:
+            raise SystemExit("раздел «%s» не найден (название нужно точно как на странице)" % a.section)
+        if dst[0] is not src:
+            src["entries"] = [x for x in src["entries"] if x is not e]
+            dst[0]["entries"].append(e)
+            changed.append("раздел")
+    if changed and not a.dry_run:
+        if e["url"] != old_url:
+            rename_added(a.root, old_url, e["url"])
+        save_data(d, a.data, a.root)
+    return changed
+
+
+def cmd_delete(a):
+    """Удаляет запись с адресом a.url. Пустой раздел остаётся (его можно убрать вручную)."""
+    path = os.path.join(a.root, DATA[a.data])
+    d = load(path)
+    e = find_entry(d, a.url)
+    if e is None:
+        raise SystemExit("запись с адресом %s не найдена (или найдена не одна)" % a.url)
+    title = e.get("title") or a.url
+    for s in d["sections"]:
+        s["entries"] = [x for x in s["entries"] if x is not e]
+    if not a.dry_run:
+        unmark_added(a.root, e["url"])
+        save_data(d, a.data, a.root)
+    print("удалено:" if not a.dry_run else "(пробный запуск) было бы удалено:", title)
+    return title
+
+
 def main(argv=None):
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = p.add_subparsers(dest="cmd", required=True)
-    for name in ("add", "attach"):
+    for name in ("add", "attach", "delete"):
         s = sub.add_parser(name)
         s.add_argument("--data", choices=sorted(DATA), required=True)
         s.add_argument("--root", default=".")
@@ -246,7 +348,7 @@ def main(argv=None):
     a = p.parse_args(argv)
     if a.cmd == "attach" and not a.link:
         p.error("для attach нужен хотя бы один --link")
-    {"add": cmd_add, "attach": cmd_attach}[a.cmd](a)
+    {"add": cmd_add, "attach": cmd_attach, "delete": cmd_delete}[a.cmd](a)
 
 
 if __name__ == "__main__":

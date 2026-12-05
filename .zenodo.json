@@ -1,0 +1,20 @@
+{
+  "title": "Siarhei Besarab (@steanlab): Scientific, Media & Open-Source Archive",
+  "upload_type": "dataset",
+  "description": "Living personal web archive of independent scientist and science communicator Siarhei Besarab (@steanlab): interviews, media appearances, popular-science publications, and technical notes.",
+  "creators": [
+    {
+      "name": "Besarab, Siarhei",
+      "affiliation": "Independent Researcher / LAB-66",
+      "orcid": "0000-0002-7474-9044"
+    }
+  ],
+  "keywords": [
+    "science communication",
+    "radiation safety",
+    "chemistry",
+    "media archive",
+    "open science"
+  ],
+  "access_right": "open"
+}

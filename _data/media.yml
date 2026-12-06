@@ -2019,6 +2019,12 @@ sections:
     url: https://www.youtube.com/watch?v=BY3Dmm8He50
     links:
     - {label: ODYSEE, type: mirror, url: 'https://odysee.com/belarusian-science-academic-authoritarianism-freedom-malanka-media-siarhei-besarab:7688c32033cfae5b050be70f55a2ab7db34af058'}
+  - title: Пожар на российском секретном ядерном объекте в Сарове | Malanka Media - Итоги недели
+    url: https://www.youtube.com/watch?v=HtiaGpVZEgI
+    links:
+    - {label: WEBARCHIVE, type: web_archive, url: 'https://web.archive.org/web/20261206195122/https://www.youtube.com/watch?v=HtiaGpVZEgI'}
+    - {label: Оригинал стрима, type: other, url: 'https://www.youtube.com/watch?v=a2D6blsnnKE&t=1285s'}
+    - {label: ODYSEE, type: mirror, url: 'https://odysee.com/@SiarheiBesarab:4/sarov-nuclear-accident-2026-malanka-media-siarhei-besarab:7'}
 - title: Телеканал Дождь
   level: 1
   entries:

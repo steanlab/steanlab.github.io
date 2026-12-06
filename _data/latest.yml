@@ -1,5 +1,11 @@
 # Собирается автоматически: python3 tools/make_latest.py (его вызывает tools/add_item.py).
 # Руками не править.
+- date: '2026-12-06'
+  approx: false
+  kind: media
+  section: Malanka Media
+  title: Пожар на российском секретном ядерном объекте в Сарове | Malanka Media - Итоги недели
+  url: https://www.youtube.com/watch?v=HtiaGpVZEgI
 - date: '2026-12-01'
   approx: false
   kind: media
@@ -42,9 +48,3 @@
   section: Беларускае радыё Рацыя
   title: “Дэградацыя сістэмы біябяспекі ў Расеі стварае глабальныя рызыкі”
   url: https://racyja.com/by/hramadstva/dehradacyja-sistemy-bijabjaspeki-u-rasei-stvarae-hlabalnyja-ryzyki/
-- date: '2026-09-22'
-  approx: true
-  kind: media
-  section: Беларускае радыё Рацыя
-  title: “Беларусь сябе цалкам забяспечвала. АЭС была непатрэбна”
-  url: https://racyja.com/by/ekanomika/belarus-sjabe-calkam-zabjaspecvala-aes-byla-nepatrebna/

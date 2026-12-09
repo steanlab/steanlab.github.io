@@ -3,6 +3,12 @@
 - date: '2026-12-09'
   approx: false
   kind: media
+  section: Белсат
+  title: На народную прэмію беларускім навукоўцам намінавалі пяць чалавек і метэорную сетку. Галасаванне пачалося
+  url: https://belsat.eu/96935163/bizon-higs
+- date: '2026-12-09'
+  approx: false
+  kind: media
   section: Electronics For You (EFY)
   title: New Firmware Keeps A Smart Scale Off The Cloud
   url: https://www.electronicsforu.com/news/new-firmware-keeps-a-smart-scale-off-the-cloud
@@ -42,9 +48,3 @@
   section: Беларускае радыё Рацыя
   title: Сяргей Бесараб пра 27 тон радыеактыўнага грузу на мяжы з ЕЗ
   url: https://racyja.com/by/ekanomika/sjarhej-besarab-pra-27-ton-radyeaktyunaha-hruzu-na-mjazy-z-ez/
-- date: '2026-10-12'
-  approx: true
-  kind: media
-  section: RFE/RL
-  title: Too Soon? Swaths Of Chernobyl-Affected Land In Belarus To Lose 'Contaminated' Status
-  url: https://www.rferl.org/a/belarus-chernobyl-contaminated-land-status-change-2027/33873097.html

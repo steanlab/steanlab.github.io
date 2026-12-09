@@ -945,6 +945,13 @@ sections:
     url: https://www.youtube.com/watch?v=8LqQDSUGKzQ
     links:
     - {label: ODYSEE, type: mirror, url: 'https://odysee.com/shocking-climate-forecast-for-belarus-siarhei-besarab-belsat-zoom:e7706e6659aa5f9bd3a76c51dc5a8321441465df'}
+  - title: На народную прэмію беларускім навукоўцам намінавалі пяць чалавек і метэорную сетку. Галасаванне пачалося
+    url: https://belsat.eu/96935163/bizon-higs
+    links:
+    - {label: WEBARCHIVE, type: web_archive, url: 'https://web.archive.org/web/20261209103017/https://belsat.eu/96935163/bizon-higs'}
+    - {label: RU, type: language_version, url: 'https://ru.belsat.eu/96935470/bizon-higgs'}
+    - {label: webarchive (RU), type: web_archive, url: 'https://web.archive.org/web/20261209103556/https://ru.belsat.eu/96935470/bizon-higgs'}
+    - {label: ARCHIVE.IS, type: archive_is, url: 'https://archive.is/3qQ6S'}
 - title: Рубрыка Бесараба «Топология сингулярности» (Раніца з Белсатам)
   level: 1
   entries:

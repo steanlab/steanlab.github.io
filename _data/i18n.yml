@@ -9,15 +9,13 @@ en:
   nav_about: About me
   nav_media: Media & interviews
   nav_publications: Publications
-  nav_stat: "@malina_by guide"
+  nav_stat: '@malina_by guide'
   language: Language
   marks_label: Marks
   contents: CONTENTS
   read_more: Read more
-  media_intro: >-
-    A curated selection of my interviews and expert takes on science and tech, featured across various media outlets. Sorted by outlet, updated when time allows
-  publications_intro: >-
-    A curated subset of authored works published across various platforms. This list serves as the primary, periodically updated bibliography of technical journalism and science communication articles
+  media_intro: A curated selection of my interviews and expert takes on science and tech, featured across various media outlets. Sorted by outlet, updated when time allows
+  publications_intro: A curated subset of authored works published across various platforms. This list serves as the primary, periodically updated bibliography of technical journalism and science communication articles
   home_lead: Independent scientist, research chemist and science writer. This site collects my media appearances, publications and a short CV.
   stat_records: records in the media archive
   stat_copies: copies kept in web archives
@@ -27,41 +25,41 @@ en:
   best_heading: Best coverage
   best_note: Nine selected items. The one-line summaries are in English, the titles are in the original language (EN, RU, UK, BE).
   nav_menu: Menu
-  theme_toggle: "Switch light or dark theme"
-  search_btn: "Search"
-  search_hint: "Search titles of publications, media items and projects. Press / to open"
-  search_ph: "Search titles"
-  search_none: "Nothing found"
-  search_more: "Showing 40 of {n}. Refine the query"
-  search_close: "Close search"
-  search_kind_pub: "Publication"
-  search_kind_media: "Media"
-  search_kind_project: "Project"
+  theme_toggle: Switch light or dark theme
+  search_btn: Search
+  search_hint: Search titles of publications, media items and projects. Press / to open
+  search_ph: Title or outlet
+  search_none: Nothing found
+  search_more: Showing 40 of {n}. Refine the query
+  search_close: Close search
+  search_kind_pub: Publication
+  search_kind_media: Media
+  search_kind_project: Project
   skip_link: Skip to content
   to_top: Back to top
   support_link: Support the author
-  support_intro: "Support helps keep this work independent: time for research and writing, the LAB66 science communication project, and the equipment and hosting behind it."
+  support_intro: 'Support helps keep this work independent: time for research and writing, the LAB66 science communication project, and the equipment and hosting behind it.'
   support_methods_h: Ways to support
-  support_indep_h: "Independence"
-  support_indep: "Support does not affect what I write or the conclusions I reach. I remain an independent author, and the views on this site are my own."
-  support_preferred: "Preferred: lowest fees"
+  support_indep_h: Independence
+  support_indep: Support does not affect what I write or the conclusions I reach. I remain an independent author, and the views on this site are my own.
+  support_preferred: 'Preferred: lowest fees'
   support_crypto_h: Cryptocurrency
   support_crypto_note: Copy the address and check its first and last characters before sending. Send only the coin shown, on the network shown.
   support_copy: Copy
   support_copied: Copied
   support_consult_h: Consultations
   support_consult: Paid chemical consultations on request, details by email. Advice on emergency response to environmental and chemical disasters is free.
-  sub_link: "Subscribe"
-  sub_intro: "New interviews, publications and projects are added to the site from time to time. To see them without visiting the site, add the feed to a feed reader. Pick your reader below and confirm the subscription there."
-  sub_pick: "Open in a reader"
-  sub_app: "App on this device"
-  sub_app_btn: "Open in the app"
-  sub_app_note: "Opens the feed in a reader app installed on this device. If nothing happens, no app is registered for feeds, so use another button or copy the address."
-  sub_addr_h: "Feed address"
-  sub_addr_note: "For any other reader, copy this address and paste it into the reader's add-feed field."
-  sub_raw: "Raw feeds"
-  sub_copy_fail: "Could not copy. Select the address and copy it manually."
-  pub_announce: "News about new texts appears first in the Telegram channel <a href='https://t.me/lab66'>LAB-66</a>. Not every useful note grows into a full article, so small notes live only there."
+  sub_link: Subscribe
+  sub_intro: New interviews, publications and projects are added to the site from time to time. To see them without visiting the site, add the feed to a feed reader. Pick your reader below and confirm the subscription there.
+  sub_pick: Open in a reader
+  sub_app: App on this device
+  sub_app_btn: Open in the app
+  sub_app_note: Opens the feed in a reader app installed on this device. If nothing happens, no app is registered for feeds, so use another button or copy the address.
+  sub_addr_h: Feed address
+  sub_addr_note: For any other reader, copy this address and paste it into the reader's add-feed field.
+  sub_raw: Raw feeds
+  sub_copy_fail: Could not copy. Select the address and copy it manually.
+  pub_announce: News about new texts appears first in the Telegram channel <a href='https://t.me/lab66'>LAB-66</a>. Not every useful note grows into a full article, so small notes live only there.
   lang_h: Language
   lang_all: All
   avail_emergency: Free and urgent advice on emergency response to environmental and chemical disasters.
@@ -73,14 +71,14 @@ en:
   hero_lead: Independent scientist and research chemist in colloid and surface chemistry, author of 12 patents. A regular expert for Belsat, RFE/RL and Deutsche Welle on nuclear safety, global catastrophic risks and technology analysis. Based in the European Union.
   cta_press: Press kit
   cta_media: Media archive
-  portrait_alt: "Portrait of Siarhei Besarab. Photo: Oleslawlama, CC BY-SA 4.0, cropped"
-  expertise_h: "Expertise: what I can comment on"
+  portrait_alt: 'Portrait of Siarhei Besarab. Photo: Oleslawlama, CC BY-SA 4.0, cropped'
+  expertise_h: 'Expertise: what I can comment on'
   card1_title: Nuclear, radiation & chemical safety
   card1_text: Belarusian NPP, Chernobyl-affected territories, radioactive waste repositories and disposal sites, radioactive and hazardous materials, protective equipment, risk assessment.
   card2_title: Futures studies & global risks
   card2_text: Technology foresight, techno-ethics, human-technology convergence, existential and dual-use risks.
   card3_title: Technology analysis
-  card3_text: "AI and data science, biosensors and wearables, FoodTech: what new technologies really offer and what they risk."
+  card3_text: 'AI and data science, biosensors and wearables, FoodTech: what new technologies really offer and what they risk.'
   card4_title: Colloid & surface chemistry
   card4_text: Adsorption, porous materials, filtration, catalysts, nanomaterials, supramolecular chemistry, green chemistry.
   card5_title: Environment & climate
@@ -89,40 +87,39 @@ en:
   card6_text: Science journalism, STEM education, open science, evidence-based policy.
   expertise_more: All areas
   latest_h: Latest added
-  talks_h: "Selected talks"
-  talks_ongoing: "ongoing"
-  talks_video: "video"
-  talk_khalezin_title: "Interview about radiation, GMOs and 5G"
-  talk_melkozerov_title: "Interview about the state of science in Belarus"
-  talk_ivulin_title: "Interview about science, health and nuclear power"
-  talk_column_venue: "Author's column in the morning show «Раніца з Белсатам», Belsat"
+  talks_h: Selected talks
+  talks_ongoing: ongoing
+  talks_video: video
+  talk_khalezin_title: Interview about radiation, GMOs and 5G
+  talk_melkozerov_title: Interview about the state of science in Belarus
+  talk_ivulin_title: Interview about science, health and nuclear power
+  talk_column_venue: Author's column in the morning show «Раніца з Белсатам», Belsat
   all_records: All records →
   kind_media: Media
   kind_publications: Publication
   press_h: Press kit
-  contacts_h: "Contacts and press kit"
-  contact_email: "Email"
-  contact_signal_t: "my Signal profile"
-  contact_tg_t: "direct messages of the LAB-66 channel"
-  contact_pgp_t: "public key"
-  contact_note: "For sensitive topics, Signal is better than Telegram."
-  contact_emerg: "Emergencies: free urgent advice on environmental and chemical disasters. Write on Signal."
-  counter_note: "The site uses GoatCounter, a visit counter without cookies and without personal data."
+  contacts_h: Contacts and press kit
+  contact_email: Email
+  contact_signal_t: my Signal profile
+  contact_tg_t: direct messages of the LAB-66 channel
+  contact_pgp_t: public key
+  contact_note: For sensitive topics, Signal is better than Telegram.
+  contact_emerg: 'Emergencies: free urgent advice on environmental and chemical disasters. Write on Signal.'
+  counter_note: The site uses GoatCounter, a visit counter without cookies and without personal data.
   press_text: Everything a journalist needs in one place. Replies in English, Russian, Belarusian and Polish.
   write: Write to me
   press_bio: Biography
-  press_page: "How to credit, short bios"
-  outlet_rubric: "Рубрыка Бесараба «Топология сингулярности» (Раніца з Белсатам)"
+  press_page: How to credit, short bios
+  outlet_rubric: Рубрыка Бесараба «Топология сингулярности» (Раніца з Белсатам)
   press_media: Media archive
   press_pgp: Public PGP key
   press_photo: Portrait photo
-  press_photos_more: "Other photos (Wikimedia Commons)"
-  principle: "Nothing is removed: every record keeps its source link, web-archive copies and audio file, if there is one."
+  press_photos_more: Other photos (Wikimedia Commons)
+  principle: 'Nothing is removed: every record keeps its source link, web-archive copies and audio file, if there is one.'
   search_label: Search
-  search_ph: Title or outlet
   outlets_h: Outlets
-  count_tpl: "Showing {n} of {total}"
-  legend_date: "≈ date of the earliest web-archive copy"
+  count_tpl: Showing {n} of {total}
+  legend_date: ≈ date of the earliest web-archive copy
   empty: Nothing found. Try a different query.
   reset_filter: Show all outlets
   l_src: Source
@@ -137,42 +134,45 @@ en:
   proj_malina_text: A catalogue of all videos by Mikita Melkazyorau, made in his memory, with a guide to guests by profession.
   proj_zs_title: «Загляне сонца», a viewing guide
   proj_zs_text: A catalogue of the lesser-known educational channel «Загляне сонца» by Mikita Melkazyorau, with a button that picks a random episode.
-  proj_rubric_title: "«Topology of the Singularity», a column"
-  proj_rubric_text: "An author’s column on science, technology and the future in the programme «Раніца з Белсатам» on Belsat (on air it is called «Рубрыка Бесараба»). All episodes, on YouTube and Odysee, are in the media archive."
-  proj_lab66_title: "LAB-66"
-  proj_lab66_text: "An author’s science communication project on chemistry, radiation, chemical and biological safety and citizen science, founded in 2019 and named after laboratory No. 66 of the Institute of General and Inorganic Chemistry of the National Academy of Sciences of Belarus."
-  proj_scihack_title: "Belarusian Science Hackathon (SciHackathon)"
-  proj_scihack_text: "A pilot hackathon held on 2–3 June 2017 at the High-Tech Park in Minsk, which brought scientists and IT specialists together to solve scientific and technical problems. More than 300 participants took part. I was one of the organizers and its scientific curator."
-  proj_letter_title: "Open Letter of Belarusian Scientists Against Violence"
-  proj_letter_text: "A civic initiative of August 2020 that condemned violence and election fraud in Belarus and called for an end to repression and for the restoration of the rule of law and academic freedom. It was signed by more than 2,845 scientists and university staff."
-  proj_repr_title: "Big data analysis of repression in Belarus"
-  proj_repr_text: "An independent big data analysis, November and December 2022: a map of Belarusian «extremism», a statistical portrait of a Belarusian «extremist» and a statistical portrait of a repressed Belarusian scientist."
-  proj_rebis_title: "REBIS, an installation for cleaning air of mercury vapor"
-  proj_rebis_text: "A compact installation for emergency demercurization that removes metallic mercury from air and surfaces. It automatically estimates the scale of contamination, selects the treatment mode and works autonomously with environmentally safe reagents."
-  proj_cardio_title: "Cardiohydrogel: minimally invasive treatment of myocardial infarction"
-  proj_cardio_text: "Development of an artificial extracellular hydrogel matrix for treating myocardial infarction. Hydrogels (tissue sealants) are considered a minimally invasive way to treat and prevent this disease."
-  proj_wind_title: "Where the wind blows from the Belarusian NPP: plume simulation"
-  proj_wind_text: "A web map that simulates the movement of an emergency release plume from the Belarusian nuclear power plant. It is tied to real Open-Meteo wind data, requested anew at every launch. It draws the plume on a map, counts the cities in its path and estimates when it would reach them. An educational citizen science project. MIT license."
-  proj_wind_shot: "Cooling towers of a nuclear power plant with steam plumes at night"
-  proj_notes_title: "Нататкі фітахіміка (Phytochemist’s Notes)"
-  proj_notes_text: "Audio sketches recorded with <a href='https://be.wikisource.org/wiki/%D0%90%D1%9E%D1%82%D0%B0%D1%80:%D0%AE%D1%81%D1%82%D1%8B%D0%BD%D0%B0_%D0%A1%D0%B0%D1%9E%D0%BA%D0%B0'>Юстына Саўка</a>, broadcast for the children’s programme «Дасціпныя. Нястомныя. Кемлівыя» on the «Культура» radio channel. Recordings of the episodes are on Wikisource."
-  proj_hw_heading: "Hardware and open source"
-  proj_hame_title: "Hame A15 clone mini-router"
-  proj_hame_text: "A guide to bringing a clone of the popular Chinese Hame A15 mini-router up to a working state, published on Habr in 2018 and presented at Chaos Constructions 2019. Also the author’s own open software based on OpenWRT for Ralink processors."
-  proj_bthome_title: "BTHome Logger"
-  proj_bthome_text: "An open source Android app for logging data from Bluetooth Low Energy sensors that use the BTHome format. Accepted by F-Droid, publication pending."
-  proj_elements_title: "Periodic table for Flipper Zero"
-  proj_elements_text: "A Flipper Zero app: a compact reference to 119 elements with physical, quantum, geochemical and biological data. MIT license."
-  proj_elements_shot: "Start screen of the Periodic table app on a Flipper Zero display"
-  proj_beacon_title: "BLE Beacon for Flipper Zero"
-  proj_beacon_text: "A Flipper Zero app that turns the device into a configurable Bluetooth Low Energy beacon with unencrypted advertisements, for testing scanners and smart-home integrations. MIT license."
-  proj_beacon_shot: "Start screen of the BLE Beacon app on a Flipper Zero display"
-  proj_b154_title: "badge154"
-  proj_b154_text: "A web tool for uploading slideshows over Bluetooth to Hanshow Nebular 154 e-paper price tags, and open firmware for these tags on Telink TLSR8258 processors."
-  proj_b154_shot: "The badge154 firmware info screen on a Hanshow Nebular 154 e-paper price tag"
-  proj_pin16_title: "pin16"
-  proj_pin16_text: "A web page for uploading slideshows over Bluetooth to Solum e-paper price tags, and open firmware for these tags on Silicon Labs EFR32BG22 processors."
-  proj_pin16_shot: "The pin16 test screen on a Solum EL016 e-paper price tag"
+  proj_rubric_title: «Topology of the Singularity», a column
+  proj_rubric_text: An author’s column on science, technology and the future in the programme «Раніца з Белсатам» on Belsat (on air it is called «Рубрыка Бесараба»). All episodes, on YouTube and Odysee, are in the media archive.
+  proj_lab66_title: LAB-66
+  proj_lab66_text: An author’s science communication project on chemistry, radiation, chemical and biological safety and citizen science, founded in 2019 and named after laboratory No. 66 of the Institute of General and Inorganic Chemistry of the National Academy of Sciences of Belarus.
+  proj_scihack_title: Belarusian Science Hackathon (SciHackathon)
+  proj_scihack_text: A pilot hackathon held on 2–3 June 2017 at the High-Tech Park in Minsk, which brought scientists and IT specialists together to solve scientific and technical problems. More than 300 participants took part. I was one of the organizers and its scientific curator.
+  proj_letter_title: Open Letter of Belarusian Scientists Against Violence
+  proj_letter_text: A civic initiative of August 2020 that condemned violence and election fraud in Belarus and called for an end to repression and for the restoration of the rule of law and academic freedom. It was signed by more than 2,845 scientists and university staff.
+  proj_repr_title: Big data analysis of repression in Belarus
+  proj_repr_text: 'An independent big data analysis, November and December 2022: a map of Belarusian «extremism», a statistical portrait of a Belarusian «extremist» and a statistical portrait of a repressed Belarusian scientist.'
+  proj_rebis_title: REBIS, an installation for cleaning air of mercury vapor
+  proj_rebis_text: A compact installation for emergency demercurization that removes metallic mercury from air and surfaces. It automatically estimates the scale of contamination, selects the treatment mode and works autonomously with environmentally safe reagents.
+  proj_cardio_title: 'Cardiohydrogel: minimally invasive treatment of myocardial infarction'
+  proj_cardio_text: Development of an artificial extracellular hydrogel matrix for treating myocardial infarction. Hydrogels (tissue sealants) are considered a minimally invasive way to treat and prevent this disease.
+  proj_wind_title: 'Where the wind blows from the Belarusian NPP: plume simulation'
+  proj_wind_text: A web map that simulates the movement of an emergency release plume from the Belarusian nuclear power plant. It is tied to real Open-Meteo wind data, requested anew at every launch. It draws the plume on a map, counts the cities in its path and estimates when it would reach them. An educational citizen science project. MIT license.
+  proj_wind_shot: Cooling towers of a nuclear power plant with steam plumes at night
+  proj_notes_title: Нататкі фітахіміка (Phytochemist’s Notes)
+  proj_notes_text: Audio sketches recorded with <a href='https://be.wikisource.org/wiki/%D0%90%D1%9E%D1%82%D0%B0%D1%80:%D0%AE%D1%81%D1%82%D1%8B%D0%BD%D0%B0_%D0%A1%D0%B0%D1%9E%D0%BA%D0%B0'>Юстына Саўка</a>, broadcast for the children’s programme «Дасціпныя. Нястомныя. Кемлівыя» on the «Культура» radio channel. Recordings of the episodes are on Wikisource.
+  proj_hw_heading: Hardware and open source
+  proj_hame_title: Hame A15 clone mini-router
+  proj_hame_text: A guide to bringing a clone of the popular Chinese Hame A15 mini-router up to a working state, published on Habr in 2018 and presented at Chaos Constructions 2019. Also the author’s own open software based on OpenWRT for Ralink processors.
+  proj_bthome_title: BTHome Logger
+  proj_bthome_text: An open source Android app for logging data from Bluetooth Low Energy sensors that use the BTHome format. Accepted by F-Droid, publication pending.
+  proj_elements_title: Periodic table for Flipper Zero
+  proj_elements_text: 'A Flipper Zero app: a compact reference to 119 elements with physical, quantum, geochemical and biological data. MIT license.'
+  proj_elements_shot: Start screen of the Periodic table app on a Flipper Zero display
+  proj_beacon_title: BLE Beacon for Flipper Zero
+  proj_beacon_text: A Flipper Zero app that turns the device into a configurable Bluetooth Low Energy beacon with unencrypted advertisements, for testing scanners and smart-home integrations. MIT license.
+  proj_beacon_shot: Start screen of the BLE Beacon app on a Flipper Zero display
+  proj_b154_title: badge154
+  proj_b154_text: A web tool for uploading slideshows over Bluetooth to Hanshow Nebular 154 e-paper price tags, and open firmware for these tags on Telink TLSR8258 processors.
+  proj_b154_shot: The badge154 firmware info screen on a Hanshow Nebular 154 e-paper price tag
+  proj_pin16_title: pin16
+  proj_pin16_text: A web page for uploading slideshows over Bluetooth to Solum e-paper price tags, and open firmware for these tags on Silicon Labs EFR32BG22 processors.
+  proj_pin16_shot: The pin16 test screen on a Solum EL016 e-paper price tag
+  proj_libres3lite_https_github_com_title: '[LibreS3Lite](https://github.com/steanlab/LibreS3Lite)'
+  proj_libres3lite_https_github_com_text: Cloud-free open-source firmware for Picooc S3 Lite Wi-Fi smart scales (ESP8266EX revision) and a local 50 kHz BIA body-composition stack. Sends weight and body-composition metrics directly to Home Assistant via MQTT Auto-Discovery, webhooks, and health platforms (openScale, Health Connect, Google Fit, Apple Health), with offline buffering and OTA updates. Documented on <a href='https://hackaday.io/project/207586-libres3lite-open-fw-for-picooc-s3-lite-scale'>Hackaday.io</a> and featured in <a href='https://www.electronicsforu.com/news/new-firmware-keeps-a-smart-scale-off-the-cloud'>Electronics For You</a>. MIT license.
+  proj_libres3lite_https_github_com_shot: Printed circuit board of a Picooc S3 Lite smart scale showing the ESP8266 Wi-Fi chip
 ru:
   name: Сергей Бесараб
   description: Мультидисциплинарный учёный · Химик-исследователь · Автор
@@ -180,15 +180,13 @@ ru:
   nav_about: Об авторе
   nav_media: СМИ и интервью
   nav_publications: Публикации
-  nav_stat: "Путеводитель по @malina_by"
+  nav_stat: Путеводитель по @malina_by
   language: Язык
   marks_label: Метки
   contents: СОДЕРЖАНИЕ
   read_more: Читать далее
-  media_intro: >-
-    Подмножество моих интервью и комментариев в средствах массовой информации. Сортировка по изданиям, актуализируется по мере возможного
-  publications_intro: >-
-    Подмножество авторских работ, опубликованных на различных ресурсах. Можно считать данный перечень основной, периодически актуализируемой библиографией технической публицистики и научно-популярных статей.
+  media_intro: Подмножество моих интервью и комментариев в средствах массовой информации. Сортировка по изданиям, актуализируется по мере возможного
+  publications_intro: Подмножество авторских работ, опубликованных на различных ресурсах. Можно считать данный перечень основной, периодически актуализируемой библиографией технической публицистики и научно-популярных статей.
   home_lead: Независимый учёный, химик-исследователь и автор научно-популярных текстов. На сайте собраны выступления в СМИ, публикации и краткое резюме.
   stat_records: материалов в архиве СМИ
   stat_copies: копий сохранено в веб-архивах
@@ -198,41 +196,41 @@ ru:
   best_heading: Избранные материалы
   best_note: Девять избранных материалов. Краткие описания на английском, названия на языке оригинала (EN, RU, UK, BE).
   nav_menu: Меню
-  theme_toggle: "Переключить светлую или тёмную тему"
-  search_btn: "Поиск"
-  search_hint: "Поиск по заголовкам публикаций, материалов в СМИ и проектов. Открыть можно клавишей /"
-  search_ph: "Поиск по заголовкам"
-  search_none: "Ничего не найдено"
-  search_more: "Показаны первые 40 из {n}. Уточните запрос"
-  search_close: "Закрыть поиск"
-  search_kind_pub: "Публикация"
-  search_kind_media: "СМИ"
-  search_kind_project: "Проект"
+  theme_toggle: Переключить светлую или тёмную тему
+  search_btn: Поиск
+  search_hint: Поиск по заголовкам публикаций, материалов в СМИ и проектов. Открыть можно клавишей /
+  search_ph: Название или издание
+  search_none: Ничего не найдено
+  search_more: Показаны первые 40 из {n}. Уточните запрос
+  search_close: Закрыть поиск
+  search_kind_pub: Публикация
+  search_kind_media: СМИ
+  search_kind_project: Проект
   skip_link: Перейти к содержимому
   to_top: Наверх
   support_link: Поддержать автора
-  support_intro: "Поддержка помогает сохранять независимость этой работы: время на исследования и тексты, научно-коммуникационный проект LAB66, оборудование и хостинг."
+  support_intro: 'Поддержка помогает сохранять независимость этой работы: время на исследования и тексты, научно-коммуникационный проект LAB66, оборудование и хостинг.'
   support_methods_h: Способы поддержки
-  support_indep_h: "Независимость"
-  support_indep: "Поддержка не влияет на то, что я пишу, и на мои выводы. Я остаюсь независимым автором, а взгляды на этом сайте мои собственные."
-  support_preferred: "Предпочтительно: минимальные комиссии"
+  support_indep_h: Независимость
+  support_indep: Поддержка не влияет на то, что я пишу, и на мои выводы. Я остаюсь независимым автором, а взгляды на этом сайте мои собственные.
+  support_preferred: 'Предпочтительно: минимальные комиссии'
   support_crypto_h: Криптовалюта
   support_crypto_note: Скопируйте адрес и перед отправкой проверьте его первые и последние символы. Отправляйте только указанную монету в указанной сети.
   support_copy: Копировать
   support_copied: Скопировано
   support_consult_h: Консультации
   support_consult: Платные химические консультации по запросу, подробности по почте. Консультации по аварийному реагированию на экологические и химические катастрофы бесплатны.
-  sub_link: "Подписаться"
-  sub_intro: "На сайт время от времени добавляются новые интервью, публикации и проекты. Чтобы видеть их, не заходя на сайт, добавьте ленту в программу для чтения лент. Выберите свою ниже и подтвердите подписку там."
-  sub_pick: "Открыть в читалке"
-  sub_app: "Приложение на этом устройстве"
-  sub_app_btn: "Открыть в приложении"
-  sub_app_note: "Открывает ленту в программе для чтения лент, установленной на этом устройстве. Если ничего не произошло, такая программа в системе не зарегистрирована: нажмите другую кнопку или скопируйте адрес."
-  sub_addr_h: "Адрес ленты"
-  sub_addr_note: "Для любой другой читалки скопируйте этот адрес и вставьте в поле добавления ленты."
-  sub_raw: "Сами ленты"
-  sub_copy_fail: "Не удалось скопировать. Выделите адрес и скопируйте вручную."
-  pub_announce: "Новости о новых текстах сначала выходят в Telegram-канале <a href='https://t.me/lab66'>LAB-66</a>. Не каждая полезная заметка вырастает в отдельную статью, поэтому маленькие заметки живут только там."
+  sub_link: Подписаться
+  sub_intro: На сайт время от времени добавляются новые интервью, публикации и проекты. Чтобы видеть их, не заходя на сайт, добавьте ленту в программу для чтения лент. Выберите свою ниже и подтвердите подписку там.
+  sub_pick: Открыть в читалке
+  sub_app: Приложение на этом устройстве
+  sub_app_btn: Открыть в приложении
+  sub_app_note: 'Открывает ленту в программе для чтения лент, установленной на этом устройстве. Если ничего не произошло, такая программа в системе не зарегистрирована: нажмите другую кнопку или скопируйте адрес.'
+  sub_addr_h: Адрес ленты
+  sub_addr_note: Для любой другой читалки скопируйте этот адрес и вставьте в поле добавления ленты.
+  sub_raw: Сами ленты
+  sub_copy_fail: Не удалось скопировать. Выделите адрес и скопируйте вручную.
+  pub_announce: Новости о новых текстах сначала выходят в Telegram-канале <a href='https://t.me/lab66'>LAB-66</a>. Не каждая полезная заметка вырастает в отдельную статью, поэтому маленькие заметки живут только там.
   lang_h: Язык
   lang_all: Все
   avail_emergency: Бесплатные срочные консультации по аварийному реагированию на экологические и химические катастрофы.
@@ -244,14 +242,14 @@ ru:
   hero_lead: Независимый учёный, химик-исследователь в области коллоидной химии и химии поверхности, автор 12 патентов. Постоянный эксперт Белсата, Радио Свобода и Deutsche Welle по ядерной безопасности, глобальным катастрофическим рискам и аналитике технологий. Живёт в Европейском союзе.
   cta_press: Пресс-кит
   cta_media: Архив СМИ
-  portrait_alt: "Портрет Сергея Бесараба. Фото: Oleslawlama, CC BY-SA 4.0, обрезано"
-  expertise_h: "Экспертиза: что могу прокомментировать"
+  portrait_alt: 'Портрет Сергея Бесараба. Фото: Oleslawlama, CC BY-SA 4.0, обрезано'
+  expertise_h: 'Экспертиза: что могу прокомментировать'
   card1_title: Ядерная, радиационная и химическая безопасность
   card1_text: БелАЭС, чернобыльские территории, могильники радиоактивных отходов и пункты захоронения, радиоактивные и опасные вещества, средства защиты, оценка рисков.
   card2_title: Футурология и глобальные риски
   card2_text: Технологическое прогнозирование, техноэтика, конвергенция человека и технологий, экзистенциальные риски и технологии двойного назначения.
   card3_title: Технологическая аналитика
-  card3_text: "ИИ и анализ данных, биосенсоры и носимая электроника, FoodTech: что новые технологии дают и чем рискуют."
+  card3_text: 'ИИ и анализ данных, биосенсоры и носимая электроника, FoodTech: что новые технологии дают и чем рискуют.'
   card4_title: Коллоидная химия и наука о поверхности
   card4_text: Адсорбция, пористые материалы, фильтрация, катализаторы, наноматериалы, супрамолекулярная химия, зелёная химия.
   card5_title: Экология и климат
@@ -260,40 +258,39 @@ ru:
   card6_text: Научная журналистика, STEM-образование, открытая наука, политика на основе доказательств.
   expertise_more: Все направления
   latest_h: Последнее добавленное
-  talks_h: "Избранные выступления"
-  talks_ongoing: "регулярно"
-  talks_video: "видео"
-  talk_khalezin_title: "Интервью о радиации, ГМО и 5G"
-  talk_melkozerov_title: "Интервью о состоянии науки в Беларуси"
-  talk_ivulin_title: "Интервью о науке, здоровье и атомной энергетике"
-  talk_column_venue: "Авторская рубрика в утреннем шоу «Раніца з Белсатам», Белсат"
+  talks_h: Избранные выступления
+  talks_ongoing: регулярно
+  talks_video: видео
+  talk_khalezin_title: Интервью о радиации, ГМО и 5G
+  talk_melkozerov_title: Интервью о состоянии науки в Беларуси
+  talk_ivulin_title: Интервью о науке, здоровье и атомной энергетике
+  talk_column_venue: Авторская рубрика в утреннем шоу «Раніца з Белсатам», Белсат
   all_records: Все материалы →
   kind_media: СМИ
   kind_publications: Публикация
   press_h: Пресс-кит
-  contacts_h: "Контакты и пресс-кит"
-  contact_email: "Почта"
-  contact_signal_t: "мой профиль в Signal"
-  contact_tg_t: "личные сообщения канала LAB-66"
-  contact_pgp_t: "публичный ключ"
-  contact_note: "Для чувствительных тем Signal лучше Telegram."
-  contact_emerg: "Чрезвычайные ситуации: бесплатные срочные консультации по экологическим и химическим катастрофам. Пишите в Signal."
-  counter_note: "На сайте стоит GoatCounter, счётчик посещений без cookie и без персональных данных."
+  contacts_h: Контакты и пресс-кит
+  contact_email: Почта
+  contact_signal_t: мой профиль в Signal
+  contact_tg_t: личные сообщения канала LAB-66
+  contact_pgp_t: публичный ключ
+  contact_note: Для чувствительных тем Signal лучше Telegram.
+  contact_emerg: 'Чрезвычайные ситуации: бесплатные срочные консультации по экологическим и химическим катастрофам. Пишите в Signal.'
+  counter_note: На сайте стоит GoatCounter, счётчик посещений без cookie и без персональных данных.
   press_text: Всё, что нужно журналисту, в одном месте. Отвечаю на английском, русском, беларусском и польском.
   write: Написать
   press_bio: Биография
-  press_page: "Как подписывать, краткие биографии"
-  outlet_rubric: "Рубрыка Бесараба «Топология сингулярности» (Раніца з Белсатам)"
+  press_page: Как подписывать, краткие биографии
+  outlet_rubric: Рубрыка Бесараба «Топология сингулярности» (Раніца з Белсатам)
   press_media: Архив СМИ
   press_pgp: Публичный PGP-ключ
   press_photo: Портрет
-  press_photos_more: "Другие фото (Wikimedia Commons)"
-  principle: "Ничего не удаляется: в каждой записи сохраняются ссылка на источник, копия в веб-архивах и аудиофайл, если он есть."
+  press_photos_more: Другие фото (Wikimedia Commons)
+  principle: 'Ничего не удаляется: в каждой записи сохраняются ссылка на источник, копия в веб-архивах и аудиофайл, если он есть.'
   search_label: Поиск
-  search_ph: Название или издание
   outlets_h: Издания
-  count_tpl: "Показано {n} из {total}"
-  legend_date: "≈ дата самой ранней копии в веб-архиве"
+  count_tpl: Показано {n} из {total}
+  legend_date: ≈ дата самой ранней копии в веб-архиве
   empty: Ничего не найдено. Попробуйте другой запрос.
   reset_filter: Показать все издания
   l_src: Источник
@@ -308,42 +305,45 @@ ru:
   proj_malina_text: Каталог всех видео Никиты Мелкозерова, созданный в его память, с путеводителем по гостям и их профессиям.
   proj_zs_title: «Загляне сонца», путеводитель
   proj_zs_text: Каталог малоизвестного просветительского канала «Загляне сонца» Никиты Мелкозерова с кнопкой, которая выбирает случайную серию.
-  proj_rubric_title: "«Топология сингулярности», авторская рубрика"
-  proj_rubric_text: "Авторская рубрика о науке, технологиях и будущем в программе «Раніца з Белсатам» на Белсате (в эфире называется «Рубрыка Бесараба»). Все выпуски на YouTube и Odysee находятся в архиве СМИ."
-  proj_lab66_title: "LAB-66"
-  proj_lab66_text: "Авторский проект научной коммуникации по химии, радиационной, химической и биологической безопасности и гражданской науке, основан в 2019 году и назван в честь лаборатории № 66 Института общей и неорганической химии НАН Беларуси."
-  proj_scihack_title: "Белорусский научный хакатон (SciHackathon)"
-  proj_scihack_text: "Пилотный хакатон, прошедший 2–3 июня 2017 года в Парке высоких технологий в Минске: учёные и IT-специалисты вместе решали научно-технические задачи. Участвовало более 300 человек. Я был одним из организаторов и научным куратором."
-  proj_letter_title: "Обращение белорусских учёных против насилия"
-  proj_letter_text: "Гражданская инициатива августа 2020 года, осудившая насилие и фальсификацию выборов и призвавшая прекратить репрессии, восстановить верховенство права и академическую свободу. Обращение подписали более 2845 учёных и сотрудников вузов."
-  proj_repr_title: "Анализ больших данных о репрессиях в Беларуси"
-  proj_repr_text: "Независимый анализ больших данных, ноябрь и декабрь 2022 года: карта белорусского «экстремизма», статистический портрет белорусского «экстремиста» и статистический портрет репрессированного белорусского учёного."
-  proj_rebis_title: "REBIS, установка для очистки воздуха от паров ртути"
-  proj_rebis_text: "Компактная установка аварийной демеркуризации, удаляющая металлическую ртуть из воздуха и с поверхностей. Автоматически оценивает масштаб загрязнения, подбирает режим обработки и работает автономно с экологически безопасными реагентами."
-  proj_cardio_title: "Кардиогидрогель: малоинвазивное лечение инфаркта миокарда"
-  proj_cardio_text: "Разработка искусственного внеклеточного гидрогелевого матрикса для лечения инфаркта миокарда. Гидрогели (тканевые герметики) рассматриваются как малоинвазивный способ лечения и профилактики этого заболевания."
-  proj_wind_title: "Куда дует ветер от БелАЭС: симуляция шлейфа"
-  proj_wind_text: "Веб-карта, имитирующая движение шлейфа аварийного выброса от Белорусской АЭС. Привязана к реальным данным о ветре Open-Meteo, которые запрашиваются заново при каждом запуске. Рисует шлейф на карте, считает города на его пути и время, когда он дошёл бы до них. Образовательный проект гражданской науки. Лицензия MIT."
-  proj_wind_shot: "Градирни атомной электростанции с шлейфами пара ночью"
-  proj_notes_title: "«Нататкі фітахіміка»"
-  proj_notes_text: "Аудионаброски, записанные вместе с <a href='https://be.wikisource.org/wiki/%D0%90%D1%9E%D1%82%D0%B0%D1%80:%D0%AE%D1%81%D1%82%D1%8B%D0%BD%D0%B0_%D0%A1%D0%B0%D1%9E%D0%BA%D0%B0'>Юстыной Саўкай</a>, выходившие для детской программы «Дасціпныя. Нястомныя. Кемлівыя» на канале радио «Культура». Записи выпусков есть в Викитеке."
-  proj_hw_heading: "Электроника и открытый код"
-  proj_hame_title: "Мини-роутер Hame A15 (клон)"
-  proj_hame_text: "Руководство по доведению клона популярного китайского мини-роутера Hame A15 до рабочего состояния. Опубликовано на Habr в 2018 году, представлено на Chaos Constructions 2019. Также собственное открытое ПО автора на базе OpenWRT для процессоров Ralink."
-  proj_bthome_title: "BTHome Logger"
-  proj_bthome_text: "Приложение для Android с открытым кодом: записывает данные Bluetooth-датчиков в формате BTHome. Принято в F-Droid, публикация ожидается."
-  proj_elements_title: "Таблица Менделеева для Flipper Zero"
-  proj_elements_text: "Приложение для Flipper Zero: компактный справочник по 119 элементам с физическими, квантовыми, геохимическими и биологическими данными. Лицензия MIT."
-  proj_elements_shot: "Стартовый экран приложения «Периодическая таблица» на дисплее Flipper Zero"
-  proj_beacon_title: "BLE-маяк для Flipper Zero"
-  proj_beacon_text: "Приложение для Flipper Zero: превращает устройство в настраиваемый маяк Bluetooth Low Energy с незашифрованными рекламными пакетами для проверки сканеров и интеграций умного дома. Лицензия MIT."
-  proj_beacon_shot: "Стартовый экран приложения BLE Beacon на дисплее Flipper Zero"
-  proj_b154_title: "badge154"
-  proj_b154_text: "Веб-инструмент для загрузки слайдшоу по Bluetooth на электронные ценники Hanshow Nebular 154 (e-paper), а также открытая прошивка для этих ценников на процессорах Telink TLSR8258."
-  proj_b154_shot: "Экран информации о прошивке badge154 на электронном ценнике Hanshow Nebular 154"
-  proj_pin16_title: "pin16"
-  proj_pin16_text: "Веб-страница для загрузки слайдшоу по Bluetooth на электронные ценники Solum (e-paper), а также открытая прошивка для этих ценников на процессорах Silicon Labs EFR32BG22."
-  proj_pin16_shot: "Тестовый экран pin16 на электронном ценнике Solum EL016"
+  proj_rubric_title: «Топология сингулярности», авторская рубрика
+  proj_rubric_text: Авторская рубрика о науке, технологиях и будущем в программе «Раніца з Белсатам» на Белсате (в эфире называется «Рубрыка Бесараба»). Все выпуски на YouTube и Odysee находятся в архиве СМИ.
+  proj_lab66_title: LAB-66
+  proj_lab66_text: Авторский проект научной коммуникации по химии, радиационной, химической и биологической безопасности и гражданской науке, основан в 2019 году и назван в честь лаборатории № 66 Института общей и неорганической химии НАН Беларуси.
+  proj_scihack_title: Белорусский научный хакатон (SciHackathon)
+  proj_scihack_text: 'Пилотный хакатон, прошедший 2–3 июня 2017 года в Парке высоких технологий в Минске: учёные и IT-специалисты вместе решали научно-технические задачи. Участвовало более 300 человек. Я был одним из организаторов и научным куратором.'
+  proj_letter_title: Обращение белорусских учёных против насилия
+  proj_letter_text: Гражданская инициатива августа 2020 года, осудившая насилие и фальсификацию выборов и призвавшая прекратить репрессии, восстановить верховенство права и академическую свободу. Обращение подписали более 2845 учёных и сотрудников вузов.
+  proj_repr_title: Анализ больших данных о репрессиях в Беларуси
+  proj_repr_text: 'Независимый анализ больших данных, ноябрь и декабрь 2022 года: карта белорусского «экстремизма», статистический портрет белорусского «экстремиста» и статистический портрет репрессированного белорусского учёного.'
+  proj_rebis_title: REBIS, установка для очистки воздуха от паров ртути
+  proj_rebis_text: Компактная установка аварийной демеркуризации, удаляющая металлическую ртуть из воздуха и с поверхностей. Автоматически оценивает масштаб загрязнения, подбирает режим обработки и работает автономно с экологически безопасными реагентами.
+  proj_cardio_title: 'Кардиогидрогель: малоинвазивное лечение инфаркта миокарда'
+  proj_cardio_text: Разработка искусственного внеклеточного гидрогелевого матрикса для лечения инфаркта миокарда. Гидрогели (тканевые герметики) рассматриваются как малоинвазивный способ лечения и профилактики этого заболевания.
+  proj_wind_title: 'Куда дует ветер от БелАЭС: симуляция шлейфа'
+  proj_wind_text: Веб-карта, имитирующая движение шлейфа аварийного выброса от Белорусской АЭС. Привязана к реальным данным о ветре Open-Meteo, которые запрашиваются заново при каждом запуске. Рисует шлейф на карте, считает города на его пути и время, когда он дошёл бы до них. Образовательный проект гражданской науки. Лицензия MIT.
+  proj_wind_shot: Градирни атомной электростанции с шлейфами пара ночью
+  proj_notes_title: «Нататкі фітахіміка»
+  proj_notes_text: Аудионаброски, записанные вместе с <a href='https://be.wikisource.org/wiki/%D0%90%D1%9E%D1%82%D0%B0%D1%80:%D0%AE%D1%81%D1%82%D1%8B%D0%BD%D0%B0_%D0%A1%D0%B0%D1%9E%D0%BA%D0%B0'>Юстыной Саўкай</a>, выходившие для детской программы «Дасціпныя. Нястомныя. Кемлівыя» на канале радио «Культура». Записи выпусков есть в Викитеке.
+  proj_hw_heading: Электроника и открытый код
+  proj_hame_title: Мини-роутер Hame A15 (клон)
+  proj_hame_text: Руководство по доведению клона популярного китайского мини-роутера Hame A15 до рабочего состояния. Опубликовано на Habr в 2018 году, представлено на Chaos Constructions 2019. Также собственное открытое ПО автора на базе OpenWRT для процессоров Ralink.
+  proj_bthome_title: BTHome Logger
+  proj_bthome_text: 'Приложение для Android с открытым кодом: записывает данные Bluetooth-датчиков в формате BTHome. Принято в F-Droid, публикация ожидается.'
+  proj_elements_title: Таблица Менделеева для Flipper Zero
+  proj_elements_text: 'Приложение для Flipper Zero: компактный справочник по 119 элементам с физическими, квантовыми, геохимическими и биологическими данными. Лицензия MIT.'
+  proj_elements_shot: Стартовый экран приложения «Периодическая таблица» на дисплее Flipper Zero
+  proj_beacon_title: BLE-маяк для Flipper Zero
+  proj_beacon_text: 'Приложение для Flipper Zero: превращает устройство в настраиваемый маяк Bluetooth Low Energy с незашифрованными рекламными пакетами для проверки сканеров и интеграций умного дома. Лицензия MIT.'
+  proj_beacon_shot: Стартовый экран приложения BLE Beacon на дисплее Flipper Zero
+  proj_b154_title: badge154
+  proj_b154_text: Веб-инструмент для загрузки слайдшоу по Bluetooth на электронные ценники Hanshow Nebular 154 (e-paper), а также открытая прошивка для этих ценников на процессорах Telink TLSR8258.
+  proj_b154_shot: Экран информации о прошивке badge154 на электронном ценнике Hanshow Nebular 154
+  proj_pin16_title: pin16
+  proj_pin16_text: Веб-страница для загрузки слайдшоу по Bluetooth на электронные ценники Solum (e-paper), а также открытая прошивка для этих ценников на процессорах Silicon Labs EFR32BG22.
+  proj_pin16_shot: Тестовый экран pin16 на электронном ценнике Solum EL016
+  proj_libres3lite_https_github_com_title: '[LibreS3Lite](https://github.com/steanlab/LibreS3Lite)'
+  proj_libres3lite_https_github_com_text: Открытая прошивка без привязки к облаку для умных весов Picooc S3 Lite (Wi-Fi-ревизия на ESP8266EX) и локальный стек расчёта состава тела (50 кГц BIA). Передаёт данные о весе и составе тела напрямую в Home Assistant через MQTT Auto-Discovery, вебхуки и приложения здоровья (openScale, Health Connect, Google Fit, Apple Health), поддерживает офлайн-буферизацию и OTA-обновления. Подробности на <a href='https://hackaday.io/project/207586-libres3lite-open-fw-for-picooc-s3-lite-scale'>Hackaday.io</a> и в <a href='https://www.electronicsforu.com/news/new-firmware-keeps-a-smart-scale-off-the-cloud'>Electronics For You</a>. Лицензия MIT.
+  proj_libres3lite_https_github_com_shot: Printed circuit board of a Picooc S3 Lite smart scale showing the ESP8266 Wi-Fi chip
 be:
   name: Сяргей Бесараб
   description: Мультыдысцыплінарны навуковец · Хімік-даследчык · Аўтар
@@ -351,15 +351,13 @@ be:
   nav_about: Пра аўтара
   nav_media: СМІ і інтэрв’ю
   nav_publications: Публікацыі
-  nav_stat: "Даведнік па @malina_by"
+  nav_stat: Даведнік па @malina_by
   language: Мова
   marks_label: Меткі
   contents: ЗМЕСТ
   read_more: Чытаць далей
-  media_intro: >-
-    Падмноства маіх інтэрв’ю і каментарыяў у сродках масавай інфармацыі. Сартыроўка па выданнях, актуалізуецца па меры магчымасці
-  publications_intro: >-
-    Падмноства аўтарскіх прац, апублікаваных на розных рэсурсах. Гэты пералік можна лічыць асноўнай, перыядычна актуалізаванай бібліяграфіяй тэхнічнай публіцыстыкі і навукова-папулярных артыкулаў.
+  media_intro: Падмноства маіх інтэрв’ю і каментарыяў у сродках масавай інфармацыі. Сартыроўка па выданнях, актуалізуецца па меры магчымасці
+  publications_intro: Падмноства аўтарскіх прац, апублікаваных на розных рэсурсах. Гэты пералік можна лічыць асноўнай, перыядычна актуалізаванай бібліяграфіяй тэхнічнай публіцыстыкі і навукова-папулярных артыкулаў.
   home_lead: Незалежны навуковец, хімік-даследчык і аўтар навукова-папулярных тэкстаў. На сайце сабраны выступы ў СМІ, публікацыі і кароткае рэзюмэ.
   stat_records: матэрыялаў у архіве СМІ
   stat_copies: копій захавана ў вэб-архівах
@@ -369,41 +367,41 @@ be:
   best_heading: Выбраныя матэрыялы
   best_note: Дзевяць выбраных матэрыялаў. Кароткія апісанні па-англійску, назвы на мове арыгінала (EN, RU, UK, BE).
   nav_menu: Меню
-  theme_toggle: "Пераключыць светлую або цёмную тэму"
-  search_btn: "Пошук"
-  search_hint: "Пошук па загалоўках публікацый, матэрыялаў у СМІ і праектаў. Адкрыць можна клавішай /"
-  search_ph: "Пошук па загалоўках"
-  search_none: "Нічога не знойдзена"
-  search_more: "Паказаны першыя 40 з {n}. Удакладніце запыт"
-  search_close: "Закрыць пошук"
-  search_kind_pub: "Публікацыя"
-  search_kind_media: "СМІ"
-  search_kind_project: "Праект"
+  theme_toggle: Пераключыць светлую або цёмную тэму
+  search_btn: Пошук
+  search_hint: Пошук па загалоўках публікацый, матэрыялаў у СМІ і праектаў. Адкрыць можна клавішай /
+  search_ph: Назва або выданне
+  search_none: Нічога не знойдзена
+  search_more: Паказаны першыя 40 з {n}. Удакладніце запыт
+  search_close: Закрыць пошук
+  search_kind_pub: Публікацыя
+  search_kind_media: СМІ
+  search_kind_project: Праект
   skip_link: Перайсці да зместу
   to_top: Уверх
   support_link: Падтрымаць аўтара
-  support_intro: "Падтрымка дапамагае захоўваць незалежнасць гэтай працы: час на даследаванні і тэксты, навукова-камунікацыйны праект LAB66, абсталяванне і хостынг."
+  support_intro: 'Падтрымка дапамагае захоўваць незалежнасць гэтай працы: час на даследаванні і тэксты, навукова-камунікацыйны праект LAB66, абсталяванне і хостынг.'
   support_methods_h: Спосабы падтрымкі
-  support_indep_h: "Незалежнасць"
-  support_indep: "Падтрымка не ўплывае на тое, што я пішу, і на мае высновы. Я застаюся незалежным аўтарам, а погляды на гэтым сайце мае ўласныя."
-  support_preferred: "Пераважна: мінімальныя камісіі"
+  support_indep_h: Незалежнасць
+  support_indep: Падтрымка не ўплывае на тое, што я пішу, і на мае высновы. Я застаюся незалежным аўтарам, а погляды на гэтым сайце мае ўласныя.
+  support_preferred: 'Пераважна: мінімальныя камісіі'
   support_crypto_h: Крыптавалюта
   support_crypto_note: Скапіруйце адрас і перад адпраўкай праверце яго першыя і апошнія сімвалы. Адпраўляйце толькі ўказаную манету ва ўказанай сетцы.
   support_copy: Капіраваць
   support_copied: Скапіравана
   support_consult_h: Кансультацыі
   support_consult: Платныя хімічныя кансультацыі па запыце, падрабязнасці па пошце. Кансультацыі па аварыйным рэагаванні на экалагічныя і хімічныя катастрофы бясплатныя.
-  sub_link: "Падпісацца"
-  sub_intro: "На сайт час ад часу дадаюцца новыя інтэрв'ю, публікацыі і праекты. Каб бачыць іх, не заходзячы на сайт, дадайце стужку ў праграму для чытання стужак. Абярыце сваю ніжэй і пацвердзіце падпіску там."
-  sub_pick: "Адкрыць у праграме для чытання"
-  sub_app: "Праграма на гэтай прыладзе"
-  sub_app_btn: "Адкрыць у праграме"
-  sub_app_note: "Адкрывае стужку ў праграме для чытання стужак, усталяванай на гэтай прыладзе. Калі нічога не адбылося, такая праграма ў сістэме не зарэгістравана: націсніце іншую кнопку або скапіруйце адрас."
-  sub_addr_h: "Адрас стужкі"
-  sub_addr_note: "Для любой іншай праграмы скапіруйце гэты адрас і ўстаўце ў поле дадання стужкі."
-  sub_raw: "Самі стужкі"
-  sub_copy_fail: "Не атрымалася скапіраваць. Вылучыце адрас і скапіруйце ўручную."
-  pub_announce: "Навіны пра новыя тэксты спачатку выходзяць у Telegram-канале <a href='https://t.me/lab66'>LAB-66</a>. Не кожная карысная нататка вырастае ў асобны артыкул, таму маленькія нататкі жывуць толькі там."
+  sub_link: Падпісацца
+  sub_intro: На сайт час ад часу дадаюцца новыя інтэрв'ю, публікацыі і праекты. Каб бачыць іх, не заходзячы на сайт, дадайце стужку ў праграму для чытання стужак. Абярыце сваю ніжэй і пацвердзіце падпіску там.
+  sub_pick: Адкрыць у праграме для чытання
+  sub_app: Праграма на гэтай прыладзе
+  sub_app_btn: Адкрыць у праграме
+  sub_app_note: 'Адкрывае стужку ў праграме для чытання стужак, усталяванай на гэтай прыладзе. Калі нічога не адбылося, такая праграма ў сістэме не зарэгістравана: націсніце іншую кнопку або скапіруйце адрас.'
+  sub_addr_h: Адрас стужкі
+  sub_addr_note: Для любой іншай праграмы скапіруйце гэты адрас і ўстаўце ў поле дадання стужкі.
+  sub_raw: Самі стужкі
+  sub_copy_fail: Не атрымалася скапіраваць. Вылучыце адрас і скапіруйце ўручную.
+  pub_announce: Навіны пра новыя тэксты спачатку выходзяць у Telegram-канале <a href='https://t.me/lab66'>LAB-66</a>. Не кожная карысная нататка вырастае ў асобны артыкул, таму маленькія нататкі жывуць толькі там.
   lang_h: Мова
   lang_all: Усе
   avail_emergency: Бясплатныя тэрміновыя кансультацыі па аварыйным рэагаванні на экалагічныя і хімічныя катастрофы.
@@ -415,14 +413,14 @@ be:
   hero_lead: Незалежны навуковец, хімік-даследчык у галіне калоіднай хіміі і хіміі паверхні, аўтар 12 патэнтаў. Пастаянны эксперт Белсата, Радыё Свабода і Deutsche Welle па ядзернай бяспецы, глабальных катастрофічных рызыках і аналітыцы тэхналогій. Жыве ў Еўрапейскім саюзе.
   cta_press: Прэс-кіт
   cta_media: Архіў СМІ
-  expertise_h: "Экспертыза: што магу пракаментаваць"
-  portrait_alt: "Партрэт Сяргея Бесараба. Фота: Oleslawlama, CC BY-SA 4.0, абрэзана"
+  expertise_h: 'Экспертыза: што магу пракаментаваць'
+  portrait_alt: 'Партрэт Сяргея Бесараба. Фота: Oleslawlama, CC BY-SA 4.0, абрэзана'
   card1_title: Ядзерная, радыяцыйная і хімічная бяспека
   card1_text: БелАЭС, чарнобыльскія тэрыторыі, могільнікі радыеактыўных адходаў і пункты іх захавання, радыеактыўныя і небяспечныя рэчывы, сродкі абароны, ацэнка рызык.
   card2_title: Футуралогія і глабальныя рызыкі
   card2_text: Тэхналагічнае прагназаванне, тэхнаэтыка, канвергенцыя чалавека і тэхналогій, экзістэнцыяльныя рызыкі і тэхналогіі двайнога прызначэння.
   card3_title: Тэхналагічная аналітыка
-  card3_text: "ШІ і аналіз даных, біясенсары і насімая электроніка, FoodTech: што новыя тэхналогіі даюць і якія рызыкі нясуць."
+  card3_text: 'ШІ і аналіз даных, біясенсары і насімая электроніка, FoodTech: што новыя тэхналогіі даюць і якія рызыкі нясуць.'
   card4_title: Калоідная хімія і навука пра паверхню
   card4_text: Адсорбцыя, порыстыя матэрыялы, фільтрацыя, каталізатары, нанаматэрыялы, супрамалекулярная хімія, зялёная хімія.
   card5_title: Экалогія і клімат
@@ -431,40 +429,39 @@ be:
   card6_text: Навуковая журналістыка, STEM-адукацыя, адкрытая навука, палітыка на аснове доказаў.
   expertise_more: Усе напрамкі
   latest_h: Апошняе дададзенае
-  talks_h: "Выбраныя выступы"
-  talks_ongoing: "рэгулярна"
-  talks_video: "відэа"
-  talk_khalezin_title: "Інтэрв’ю пра радыяцыю, ГМА і 5G"
-  talk_melkozerov_title: "Інтэрв’ю пра стан навукі ў Беларусі"
-  talk_ivulin_title: "Інтэрв’ю пра навуку, здароўе і атамную энергетыку"
-  talk_column_venue: "Аўтарская рубрыка ў ранішнім шоу «Раніца з Белсатам», Белсат"
+  talks_h: Выбраныя выступы
+  talks_ongoing: рэгулярна
+  talks_video: відэа
+  talk_khalezin_title: Інтэрв’ю пра радыяцыю, ГМА і 5G
+  talk_melkozerov_title: Інтэрв’ю пра стан навукі ў Беларусі
+  talk_ivulin_title: Інтэрв’ю пра навуку, здароўе і атамную энергетыку
+  talk_column_venue: Аўтарская рубрыка ў ранішнім шоу «Раніца з Белсатам», Белсат
   all_records: Усе матэрыялы →
   kind_media: СМІ
   kind_publications: Публікацыя
   press_h: Прэс-кіт
-  contacts_h: "Кантакты і прэс-кіт"
-  contact_email: "Пошта"
-  contact_signal_t: "мой профіль у Signal"
-  contact_tg_t: "асабістыя паведамленні канала LAB-66"
-  contact_pgp_t: "публічны ключ"
-  contact_note: "Для адчувальных тэм Signal лепшы за Telegram."
-  contact_emerg: "Надзвычайныя сітуацыі: бясплатныя тэрміновыя кансультацыі па экалагічных і хімічных катастрофах. Пішыце ў Signal."
-  counter_note: "На сайце стаіць GoatCounter, лічыльнік наведванняў без cookie і без персанальных даных."
+  contacts_h: Кантакты і прэс-кіт
+  contact_email: Пошта
+  contact_signal_t: мой профіль у Signal
+  contact_tg_t: асабістыя паведамленні канала LAB-66
+  contact_pgp_t: публічны ключ
+  contact_note: Для адчувальных тэм Signal лепшы за Telegram.
+  contact_emerg: 'Надзвычайныя сітуацыі: бясплатныя тэрміновыя кансультацыі па экалагічных і хімічных катастрофах. Пішыце ў Signal.'
+  counter_note: На сайце стаіць GoatCounter, лічыльнік наведванняў без cookie і без персанальных даных.
   press_text: Усё, што трэба журналісту, у адным месцы. Адказваю па-англійску, па-руску, па-беларуску і па-польску.
   write: Напісаць
   press_bio: Біяграфія
-  press_page: "Як падпісваць, кароткія біяграфіі"
-  outlet_rubric: "Рубрыка Бесараба «Тапалогія сінгулярнасці» (Раніца з Белсатам)"
+  press_page: Як падпісваць, кароткія біяграфіі
+  outlet_rubric: Рубрыка Бесараба «Тапалогія сінгулярнасці» (Раніца з Белсатам)
   press_media: Архіў СМІ
   press_pgp: Публічны PGP-ключ
   press_photo: Партрэт
-  press_photos_more: "Іншыя фота (Вікісховішча)"
-  principle: "Нічога не выдаляецца: у кожным запісе захоўваюцца спасылка на крыніцу, копія ў вэб-архівах і аўдыёфайл, калі ён ёсць."
+  press_photos_more: Іншыя фота (Вікісховішча)
+  principle: 'Нічога не выдаляецца: у кожным запісе захоўваюцца спасылка на крыніцу, копія ў вэб-архівах і аўдыёфайл, калі ён ёсць.'
   search_label: Пошук
-  search_ph: Назва або выданне
   outlets_h: Выданні
-  count_tpl: "Паказана {n} з {total}"
-  legend_date: "≈ дата самай ранняй копіі ў вэб-архіве"
+  count_tpl: Паказана {n} з {total}
+  legend_date: ≈ дата самай ранняй копіі ў вэб-архіве
   empty: Нічога не знойдзена. Паспрабуйце іншы запыт.
   reset_filter: Паказаць усе выданні
   l_src: Крыніца
@@ -479,42 +476,45 @@ be:
   proj_malina_text: Каталог усіх відэа Мікіты Мелказёрава, створаны ў яго памяць, з даведнікам па гасцях і іх прафесіях.
   proj_zs_title: «Загляне сонца», даведнік
   proj_zs_text: Каталог малавядомага асветніцкага канала «Загляне сонца» Мікіты Мелказёрава з кнопкай, якая выбірае выпадковую серыю.
-  proj_rubric_title: "«Тапалогія сінгулярнасці», аўтарская рубрыка"
-  proj_rubric_text: "Аўтарская рубрыка пра навуку, тэхналогіі і будучыню ў праграме «Раніца з Белсатам» на Белсаце (у эфіры называецца «Рубрыка Бесараба»). Усе выпускі на YouTube і Odysee знаходзяцца ў архіве СМІ."
-  proj_lab66_title: "LAB-66"
-  proj_lab66_text: "Аўтарскі праект навуковай камунікацыі па хіміі, радыяцыйнай, хімічнай і біялагічнай бяспецы і грамадзянскай навуцы, заснаваны ў 2019 годзе і названы ў гонар лабараторыі № 66 Інстытута агульнай і неарганічнай хіміі НАН Беларусі."
-  proj_scihack_title: "Беларускі навуковы хакатон (SciHackathon)"
-  proj_scihack_text: "Пілотны хакатон, які прайшоў 2–3 чэрвеня 2017 года ў Парку высокіх тэхналогій у Мінску: навукоўцы і IT-спецыялісты разам вырашалі навукова-тэхнічныя задачы. Удзельнічала больш за 300 чалавек. Я быў адным з арганізатараў і навуковым куратарам."
-  proj_letter_title: "Зварот беларускіх навукоўцаў супраць гвалту"
-  proj_letter_text: "Грамадзянская ініцыятыва жніўня 2020 года, якая асудзіла гвалт і фальсіфікацыю выбараў і заклікала спыніць рэпрэсіі, аднавіць вяршэнства права і акадэмічную свабоду. Зварот падпісалі больш за 2845 навукоўцаў і супрацоўнікаў ВНУ."
-  proj_repr_title: "Аналіз вялікіх даных пра рэпрэсіі ў Беларусі"
-  proj_repr_text: "Незалежны аналіз вялікіх даных, лістапад і снежань 2022 года: карта беларускага «экстрэмізму», статыстычны партрэт беларускага «экстрэміста» і статыстычны партрэт рэпрэсаванага беларускага навукоўца."
-  proj_rebis_title: "REBIS, устаноўка для ачысткі паветра ад пароў ртуці"
-  proj_rebis_text: "Кампактная ўстаноўка для аварыйнай дэмеркурызацыі, якая выдаляе металічную ртуць з паветра і з паверхняў. Аўтаматычна ацэньвае маштаб забруджвання, падбірае рэжым апрацоўкі і працуе аўтаномна з экалагічна бяспечнымі рэагентамі."
-  proj_cardio_title: "Кардыягідрагель: малаінвазіўнае лячэнне інфаркту міякарда"
-  proj_cardio_text: "Распрацоўка штучнага пазаклеткавага гідрагелевага матрыкса для лячэння інфаркту міякарда. Гідрагелі (тканкавыя герметыкі) разглядаюцца як малаінвазіўны спосаб лячэння і прафілактыкі гэтага захворвання."
-  proj_wind_title: "Куды дзьме вецер ад БелАЭС: сімуляцыя шлейфу"
-  proj_wind_text: "Вэб-карта, якая імітуе рух шлейфу аварыйнага выкіду ад Беларускай АЭС. Прывязана да рэальных даных пра вецер Open-Meteo, якія запытваюцца нанова пры кожным запуску. Малюе шлейф на карце, лічыць гарады на яго шляху і час, калі ён дайшоў бы да іх. Адукацыйны праект грамадзянскай навукі. Ліцэнзія MIT."
-  proj_wind_shot: "Градзірні атамнай электрастанцыі са шлейфамі пары ўначы"
-  proj_notes_title: "«Нататкі фітахіміка»"
-  proj_notes_text: "Аўдыёнарысы, запісаныя разам з <a href='https://be.wikisource.org/wiki/%D0%90%D1%9E%D1%82%D0%B0%D1%80:%D0%AE%D1%81%D1%82%D1%8B%D0%BD%D0%B0_%D0%A1%D0%B0%D1%9E%D0%BA%D0%B0'>Юстынай Саўкай</a>, якія выходзілі для дзіцячай праграмы «Дасціпныя. Нястомныя. Кемлівыя» на канале радыё «Культура». Запісы выпускаў ёсць у Вікікрыніцах."
-  proj_hw_heading: "Электроніка і адкрыты код"
-  proj_hame_title: "Міні-роўтар Hame A15 (клон)"
-  proj_hame_text: "Кіраўніцтва па даводцы да працоўнага стану клона папулярнага кітайскага міні-роўтара Hame A15. Апублікавана на Habr у 2018 годзе, прадстаўлена на Chaos Constructions 2019. Таксама ўласнае адкрытае ПЗ аўтара на базе OpenWRT для працэсараў Ralink."
-  proj_bthome_title: "BTHome Logger"
-  proj_bthome_text: "Праграма для Android з адкрытым кодам: запісвае даныя Bluetooth-датчыкаў у фармаце BTHome. Прынята ў F-Droid, публікацыя чакаецца."
-  proj_elements_title: "Табліца Мендзялеева для Flipper Zero"
-  proj_elements_text: "Праграма для Flipper Zero: кампактны даведнік па 119 элементах з фізічнымі, квантавымі, геахімічнымі і біялагічнымі данымі. Ліцэнзія MIT."
-  proj_elements_shot: "Стартавы экран праграмы «Перыядычная табліца» на дысплеі Flipper Zero"
-  proj_beacon_title: "BLE-маяк для Flipper Zero"
-  proj_beacon_text: "Праграма для Flipper Zero: ператварае прыладу ў наладжвальны маяк Bluetooth Low Energy з незашыфраванымі рэкламнымі пакетамі для праверкі сканераў і інтэграцый разумнага дома. Ліцэнзія MIT."
-  proj_beacon_shot: "Стартавы экран праграмы BLE Beacon на дысплеі Flipper Zero"
-  proj_b154_title: "badge154"
-  proj_b154_text: "Вэб-інструмент для загрузкі слайдшоу па Bluetooth на электронныя цэньнікі Hanshow Nebular 154 (e-paper), а таксама адкрытая прашыўка для гэтых цэньнікаў на працэсарах Telink TLSR8258."
-  proj_b154_shot: "Экран інфармацыі аб прашыўцы badge154 на электронным цэньніку Hanshow Nebular 154"
-  proj_pin16_title: "pin16"
-  proj_pin16_text: "Вэб-старонка для загрузкі слайдшоу па Bluetooth на электронныя цэньнікі Solum (e-paper), а таксама адкрытая прашыўка для гэтых цэньнікаў на працэсарах Silicon Labs EFR32BG22."
-  proj_pin16_shot: "Тэставы экран pin16 на электронным цэньніку Solum EL016"
+  proj_rubric_title: «Тапалогія сінгулярнасці», аўтарская рубрыка
+  proj_rubric_text: Аўтарская рубрыка пра навуку, тэхналогіі і будучыню ў праграме «Раніца з Белсатам» на Белсаце (у эфіры называецца «Рубрыка Бесараба»). Усе выпускі на YouTube і Odysee знаходзяцца ў архіве СМІ.
+  proj_lab66_title: LAB-66
+  proj_lab66_text: Аўтарскі праект навуковай камунікацыі па хіміі, радыяцыйнай, хімічнай і біялагічнай бяспецы і грамадзянскай навуцы, заснаваны ў 2019 годзе і названы ў гонар лабараторыі № 66 Інстытута агульнай і неарганічнай хіміі НАН Беларусі.
+  proj_scihack_title: Беларускі навуковы хакатон (SciHackathon)
+  proj_scihack_text: 'Пілотны хакатон, які прайшоў 2–3 чэрвеня 2017 года ў Парку высокіх тэхналогій у Мінску: навукоўцы і IT-спецыялісты разам вырашалі навукова-тэхнічныя задачы. Удзельнічала больш за 300 чалавек. Я быў адным з арганізатараў і навуковым куратарам.'
+  proj_letter_title: Зварот беларускіх навукоўцаў супраць гвалту
+  proj_letter_text: Грамадзянская ініцыятыва жніўня 2020 года, якая асудзіла гвалт і фальсіфікацыю выбараў і заклікала спыніць рэпрэсіі, аднавіць вяршэнства права і акадэмічную свабоду. Зварот падпісалі больш за 2845 навукоўцаў і супрацоўнікаў ВНУ.
+  proj_repr_title: Аналіз вялікіх даных пра рэпрэсіі ў Беларусі
+  proj_repr_text: 'Незалежны аналіз вялікіх даных, лістапад і снежань 2022 года: карта беларускага «экстрэмізму», статыстычны партрэт беларускага «экстрэміста» і статыстычны партрэт рэпрэсаванага беларускага навукоўца.'
+  proj_rebis_title: REBIS, устаноўка для ачысткі паветра ад пароў ртуці
+  proj_rebis_text: Кампактная ўстаноўка для аварыйнай дэмеркурызацыі, якая выдаляе металічную ртуць з паветра і з паверхняў. Аўтаматычна ацэньвае маштаб забруджвання, падбірае рэжым апрацоўкі і працуе аўтаномна з экалагічна бяспечнымі рэагентамі.
+  proj_cardio_title: 'Кардыягідрагель: малаінвазіўнае лячэнне інфаркту міякарда'
+  proj_cardio_text: Распрацоўка штучнага пазаклеткавага гідрагелевага матрыкса для лячэння інфаркту міякарда. Гідрагелі (тканкавыя герметыкі) разглядаюцца як малаінвазіўны спосаб лячэння і прафілактыкі гэтага захворвання.
+  proj_wind_title: 'Куды дзьме вецер ад БелАЭС: сімуляцыя шлейфу'
+  proj_wind_text: Вэб-карта, якая імітуе рух шлейфу аварыйнага выкіду ад Беларускай АЭС. Прывязана да рэальных даных пра вецер Open-Meteo, якія запытваюцца нанова пры кожным запуску. Малюе шлейф на карце, лічыць гарады на яго шляху і час, калі ён дайшоў бы да іх. Адукацыйны праект грамадзянскай навукі. Ліцэнзія MIT.
+  proj_wind_shot: Градзірні атамнай электрастанцыі са шлейфамі пары ўначы
+  proj_notes_title: «Нататкі фітахіміка»
+  proj_notes_text: Аўдыёнарысы, запісаныя разам з <a href='https://be.wikisource.org/wiki/%D0%90%D1%9E%D1%82%D0%B0%D1%80:%D0%AE%D1%81%D1%82%D1%8B%D0%BD%D0%B0_%D0%A1%D0%B0%D1%9E%D0%BA%D0%B0'>Юстынай Саўкай</a>, якія выходзілі для дзіцячай праграмы «Дасціпныя. Нястомныя. Кемлівыя» на канале радыё «Культура». Запісы выпускаў ёсць у Вікікрыніцах.
+  proj_hw_heading: Электроніка і адкрыты код
+  proj_hame_title: Міні-роўтар Hame A15 (клон)
+  proj_hame_text: Кіраўніцтва па даводцы да працоўнага стану клона папулярнага кітайскага міні-роўтара Hame A15. Апублікавана на Habr у 2018 годзе, прадстаўлена на Chaos Constructions 2019. Таксама ўласнае адкрытае ПЗ аўтара на базе OpenWRT для працэсараў Ralink.
+  proj_bthome_title: BTHome Logger
+  proj_bthome_text: 'Праграма для Android з адкрытым кодам: запісвае даныя Bluetooth-датчыкаў у фармаце BTHome. Прынята ў F-Droid, публікацыя чакаецца.'
+  proj_elements_title: Табліца Мендзялеева для Flipper Zero
+  proj_elements_text: 'Праграма для Flipper Zero: кампактны даведнік па 119 элементах з фізічнымі, квантавымі, геахімічнымі і біялагічнымі данымі. Ліцэнзія MIT.'
+  proj_elements_shot: Стартавы экран праграмы «Перыядычная табліца» на дысплеі Flipper Zero
+  proj_beacon_title: BLE-маяк для Flipper Zero
+  proj_beacon_text: 'Праграма для Flipper Zero: ператварае прыладу ў наладжвальны маяк Bluetooth Low Energy з незашыфраванымі рэкламнымі пакетамі для праверкі сканераў і інтэграцый разумнага дома. Ліцэнзія MIT.'
+  proj_beacon_shot: Стартавы экран праграмы BLE Beacon на дысплеі Flipper Zero
+  proj_b154_title: badge154
+  proj_b154_text: Вэб-інструмент для загрузкі слайдшоу па Bluetooth на электронныя цэньнікі Hanshow Nebular 154 (e-paper), а таксама адкрытая прашыўка для гэтых цэньнікаў на працэсарах Telink TLSR8258.
+  proj_b154_shot: Экран інфармацыі аб прашыўцы badge154 на электронным цэньніку Hanshow Nebular 154
+  proj_pin16_title: pin16
+  proj_pin16_text: Вэб-старонка для загрузкі слайдшоу па Bluetooth на электронныя цэньнікі Solum (e-paper), а таксама адкрытая прашыўка для гэтых цэньнікаў на працэсарах Silicon Labs EFR32BG22.
+  proj_pin16_shot: Тэставы экран pin16 на электронным цэньніку Solum EL016
+  proj_libres3lite_https_github_com_title: '[LibreS3Lite](https://github.com/steanlab/LibreS3Lite)'
+  proj_libres3lite_https_github_com_text: Адкрытая прашыўка без прывязкі да воблака для разумных вагаў Picooc S3 Lite (Wi-Fi-рэвізія на ESP8266EX) і лакальны стэк разліку складу цела (50 кГц BIA). Перадае даныя пра вагу і склад цела наўпрост у Home Assistant праз MQTT Auto-Discovery, вэбхукі і праграмы здароўя (openScale, Health Connect, Google Fit, Apple Health), падтрымлівае афлайн-буферызацыю і OTA-абнаўленні. Падрабязнасці на <a href='https://hackaday.io/project/207586-libres3lite-open-fw-for-picooc-s3-lite-scale'>Hackaday.io</a> і ў <a href='https://www.electronicsforu.com/news/new-firmware-keeps-a-smart-scale-off-the-cloud'>Electronics For You</a>. Ліцэнзія MIT.
+  proj_libres3lite_https_github_com_shot: Printed circuit board of a Picooc S3 Lite smart scale showing the ESP8266 Wi-Fi chip
 pl:
   name: Siarhei (Sergiusz) Besarab
   description: Naukowiec multidyscyplinarny · Chemik-badacz · Autor
@@ -522,15 +522,13 @@ pl:
   nav_about: O autorze
   nav_media: Media i wywiady
   nav_publications: Publikacje
-  nav_stat: "Przewodnik po @malina_by"
+  nav_stat: Przewodnik po @malina_by
   language: Język
   marks_label: Oznaczenia
   contents: SPIS TREŚCI
   read_more: Czytaj dalej
-  media_intro: >-
-    Wybór moich wywiadów i eksperckich komentarzy o nauce i technologii, które ukazały się w różnych mediach. Wpisy są pogrupowane według wydań i uzupełniane, kiedy pozwala na to czas.
-  publications_intro: >-
-    Wybór prac autorskich opublikowanych na różnych platformach. Ta lista jest główną, okresowo uzupełnianą bibliografią tekstów z dziennikarstwa technicznego i popularyzacji nauki.
+  media_intro: Wybór moich wywiadów i eksperckich komentarzy o nauce i technologii, które ukazały się w różnych mediach. Wpisy są pogrupowane według wydań i uzupełniane, kiedy pozwala na to czas.
+  publications_intro: Wybór prac autorskich opublikowanych na różnych platformach. Ta lista jest główną, okresowo uzupełnianą bibliografią tekstów z dziennikarstwa technicznego i popularyzacji nauki.
   home_lead: Niezależny naukowiec, chemik-badacz i autor tekstów popularnonaukowych. Na tej stronie zebrałem swoje wystąpienia w mediach, publikacje i krótkie CV.
   stat_records: wpisów w archiwum mediów
   stat_copies: kopii w archiwach internetowych
@@ -540,41 +538,41 @@ pl:
   best_heading: Najlepsze publikacje o mnie
   best_note: Dziewięć wybranych materiałów. Krótkie opisy są po angielsku, a tytuły w języku oryginału (EN, RU, UK, BE).
   nav_menu: Menu
-  theme_toggle: "Przełącz jasny lub ciemny motyw"
-  search_btn: "Szukaj"
-  search_hint: "Szukaj w tytułach publikacji, materiałów medialnych i projektów. Naciśnij /, aby otworzyć"
-  search_ph: "Szukaj w tytułach"
-  search_none: "Nic nie znaleziono"
-  search_more: "Pokazano 40 z {n}. Doprecyzuj zapytanie"
-  search_close: "Zamknij wyszukiwanie"
-  search_kind_pub: "Publikacja"
-  search_kind_media: "Media"
-  search_kind_project: "Projekt"
+  theme_toggle: Przełącz jasny lub ciemny motyw
+  search_btn: Szukaj
+  search_hint: Szukaj w tytułach publikacji, materiałów medialnych i projektów. Naciśnij /, aby otworzyć
+  search_ph: Tytuł lub wydawca
+  search_none: Nic nie znaleziono
+  search_more: Pokazano 40 z {n}. Doprecyzuj zapytanie
+  search_close: Zamknij wyszukiwanie
+  search_kind_pub: Publikacja
+  search_kind_media: Media
+  search_kind_project: Projekt
   skip_link: Przejdź do treści
   to_top: Do góry
   support_link: Wesprzyj autora
-  support_intro: "Wsparcie pozwala zachować niezależność tej pracy: daje czas na badania i pisanie, na projekt popularyzatorski LAB66 oraz na sprzęt i hosting, które za nim stoją."
+  support_intro: 'Wsparcie pozwala zachować niezależność tej pracy: daje czas na badania i pisanie, na projekt popularyzatorski LAB66 oraz na sprzęt i hosting, które za nim stoją.'
   support_methods_h: Sposoby wsparcia
-  support_indep_h: "Niezależność"
-  support_indep: "Wsparcie nie wpływa na to, co piszę, ani na moje wnioski. Pozostaję niezależnym autorem, a poglądy na tej stronie są moje własne."
-  support_preferred: "Najlepiej: najniższe opłaty"
+  support_indep_h: Niezależność
+  support_indep: Wsparcie nie wpływa na to, co piszę, ani na moje wnioski. Pozostaję niezależnym autorem, a poglądy na tej stronie są moje własne.
+  support_preferred: 'Najlepiej: najniższe opłaty'
   support_crypto_h: Kryptowaluty
   support_crypto_note: Skopiuj adres i przed wysłaniem sprawdź jego pierwsze i ostatnie znaki. Wysyłaj tylko wskazaną monetę i tylko we wskazanej sieci.
   support_copy: Kopiuj
   support_copied: Skopiowano
   support_consult_h: Konsultacje
   support_consult: Płatne konsultacje chemiczne na życzenie, szczegóły przez e-mail. Porady dotyczące reagowania na katastrofy ekologiczne i chemiczne są bezpłatne.
-  sub_link: "Subskrybuj"
-  sub_intro: "Na stronie od czasu do czasu pojawiają się nowe wywiady, publikacje i projekty. Aby je widzieć bez odwiedzania strony, dodaj kanał do czytnika kanałów. Wybierz poniżej swój czytnik i potwierdź subskrypcję tam."
-  sub_pick: "Otwórz w czytniku"
-  sub_app: "Aplikacja na tym urządzeniu"
-  sub_app_btn: "Otwórz w aplikacji"
-  sub_app_note: "Otwiera kanał w aplikacji czytnika zainstalowanej na tym urządzeniu. Jeśli nic się nie dzieje, w systemie nie ma takiej aplikacji: użyj innego przycisku albo skopiuj adres."
-  sub_addr_h: "Adres kanału"
-  sub_addr_note: "Dla dowolnego innego czytnika skopiuj ten adres i wklej go w polu dodawania kanału."
-  sub_raw: "Surowe kanały"
-  sub_copy_fail: "Nie udało się skopiować. Zaznacz adres i skopiuj go ręcznie."
-  pub_announce: "Wiadomości o nowych tekstach pojawiają się najpierw na kanale Telegram <a href='https://t.me/lab66'>LAB-66</a>. Nie każda przydatna notatka wyrasta na osobny artykuł, więc drobne notatki żyją tylko tam."
+  sub_link: Subskrybuj
+  sub_intro: Na stronie od czasu do czasu pojawiają się nowe wywiady, publikacje i projekty. Aby je widzieć bez odwiedzania strony, dodaj kanał do czytnika kanałów. Wybierz poniżej swój czytnik i potwierdź subskrypcję tam.
+  sub_pick: Otwórz w czytniku
+  sub_app: Aplikacja na tym urządzeniu
+  sub_app_btn: Otwórz w aplikacji
+  sub_app_note: 'Otwiera kanał w aplikacji czytnika zainstalowanej na tym urządzeniu. Jeśli nic się nie dzieje, w systemie nie ma takiej aplikacji: użyj innego przycisku albo skopiuj adres.'
+  sub_addr_h: Adres kanału
+  sub_addr_note: Dla dowolnego innego czytnika skopiuj ten adres i wklej go w polu dodawania kanału.
+  sub_raw: Surowe kanały
+  sub_copy_fail: Nie udało się skopiować. Zaznacz adres i skopiuj go ręcznie.
+  pub_announce: Wiadomości o nowych tekstach pojawiają się najpierw na kanale Telegram <a href='https://t.me/lab66'>LAB-66</a>. Nie każda przydatna notatka wyrasta na osobny artykuł, więc drobne notatki żyją tylko tam.
   lang_h: Język
   lang_all: Wszystkie
   avail_emergency: Bezpłatne i pilne porady dotyczące reagowania na katastrofy ekologiczne i chemiczne.
@@ -586,14 +584,14 @@ pl:
   hero_lead: Niezależny naukowiec i chemik-badacz w dziedzinie chemii koloidów i powierzchni, autor 12 patentów. Stały ekspert Belsatu, Radia Wolna Europa i Deutsche Welle w sprawach bezpieczeństwa jądrowego, globalnych zagrożeń katastroficznych i analizy technologii. Mieszkam w Unii Europejskiej.
   cta_press: Materiały dla prasy
   cta_media: Archiwum mediów
-  portrait_alt: "Portret Siarhei Besaraba. Zdjęcie: Oleslawlama, CC BY-SA 4.0, przycięte"
-  expertise_h: "Ekspertyza: co mogę skomentować"
+  portrait_alt: 'Portret Siarhei Besaraba. Zdjęcie: Oleslawlama, CC BY-SA 4.0, przycięte'
+  expertise_h: 'Ekspertyza: co mogę skomentować'
   card1_title: Bezpieczeństwo jądrowe, radiacyjne i chemiczne
   card1_text: Białoruska elektrownia jądrowa, tereny skażone po Czarnobylu, składowiska i miejsca unieszkodliwiania odpadów promieniotwórczych, materiały promieniotwórcze i niebezpieczne, środki ochrony, ocena ryzyka.
   card2_title: Studia nad przyszłością i globalne ryzyka
   card2_text: Prognozowanie technologiczne, technoetyka, zbliżanie się człowieka i technologii, ryzyka egzystencjalne i podwójnego zastosowania.
   card3_title: Analiza technologii
-  card3_text: "Sztuczna inteligencja i analiza danych, biosensory i urządzenia noszone, FoodTech: co nowe technologie naprawdę dają i czym grożą."
+  card3_text: 'Sztuczna inteligencja i analiza danych, biosensory i urządzenia noszone, FoodTech: co nowe technologie naprawdę dają i czym grożą.'
   card4_title: Chemia koloidów i powierzchni
   card4_text: Adsorpcja, materiały porowate, filtracja, katalizatory, nanomateriały, chemia supramolekularna, zielona chemia.
   card5_title: Środowisko i klimat
@@ -602,40 +600,39 @@ pl:
   card6_text: Dziennikarstwo naukowe, edukacja STEM, otwarta nauka, polityka oparta na dowodach.
   expertise_more: Wszystkie dziedziny
   latest_h: Ostatnio dodane
-  talks_h: "Wybrane wystąpienia"
-  talks_ongoing: "trwa"
-  talks_video: "wideo"
-  talk_khalezin_title: "Wywiad o promieniowaniu, GMO i 5G"
-  talk_melkozerov_title: "Wywiad o stanie nauki na Białorusi"
-  talk_ivulin_title: "Wywiad o nauce, zdrowiu i energetyce jądrowej"
-  talk_column_venue: "Autorska rubryka w programie porannym «Раніца з Белсатам», Belsat"
+  talks_h: Wybrane wystąpienia
+  talks_ongoing: trwa
+  talks_video: wideo
+  talk_khalezin_title: Wywiad o promieniowaniu, GMO i 5G
+  talk_melkozerov_title: Wywiad o stanie nauki na Białorusi
+  talk_ivulin_title: Wywiad o nauce, zdrowiu i energetyce jądrowej
+  talk_column_venue: Autorska rubryka w programie porannym «Раніца з Белсатам», Belsat
   all_records: Wszystkie wpisy →
   kind_media: Media
   kind_publications: Publikacja
   press_h: Materiały dla prasy
-  contacts_h: "Kontakt i materiały dla prasy"
-  contact_email: "E-mail"
-  contact_signal_t: "mój profil w Signal"
-  contact_tg_t: "wiadomości prywatne kanału LAB-66"
-  contact_pgp_t: "klucz publiczny"
-  contact_note: "W delikatnych sprawach lepiej używać Signala niż Telegrama."
-  contact_emerg: "Sytuacje awaryjne: bezpłatne, pilne porady dotyczące katastrof ekologicznych i chemicznych. Napisz na Signal."
-  counter_note: "Strona używa GoatCounter, licznika odwiedzin bez plików cookie i bez danych osobowych."
+  contacts_h: Kontakt i materiały dla prasy
+  contact_email: E-mail
+  contact_signal_t: mój profil w Signal
+  contact_tg_t: wiadomości prywatne kanału LAB-66
+  contact_pgp_t: klucz publiczny
+  contact_note: W delikatnych sprawach lepiej używać Signala niż Telegrama.
+  contact_emerg: 'Sytuacje awaryjne: bezpłatne, pilne porady dotyczące katastrof ekologicznych i chemicznych. Napisz na Signal.'
+  counter_note: Strona używa GoatCounter, licznika odwiedzin bez plików cookie i bez danych osobowych.
   press_text: Wszystko, czego potrzebuje dziennikarz, w jednym miejscu. Odpowiadam po angielsku, rosyjsku, białorusku i polsku.
   write: Napisz do mnie
   press_bio: Biogram
-  press_page: "Jak podpisywać, krótkie biogramy"
-  outlet_rubric: "Rubryka Besaraba «Topologia osobliwości» (Раніца з Белсатам)"
+  press_page: Jak podpisywać, krótkie biogramy
+  outlet_rubric: Rubryka Besaraba «Topologia osobliwości» (Раніца з Белсатам)
   press_media: Archiwum mediów
   press_pgp: Klucz publiczny PGP
   press_photo: Zdjęcie portretowe
-  press_photos_more: "Inne zdjęcia (Wikimedia Commons)"
-  principle: "Nic nie jest usuwane: każdy wpis zachowuje link do źródła, kopie w archiwach internetowych i plik audio, jeśli taki istnieje."
+  press_photos_more: Inne zdjęcia (Wikimedia Commons)
+  principle: 'Nic nie jest usuwane: każdy wpis zachowuje link do źródła, kopie w archiwach internetowych i plik audio, jeśli taki istnieje.'
   search_label: Szukaj
-  search_ph: Tytuł lub wydawca
   outlets_h: Wydawcy
-  count_tpl: "Pokazano {n} z {total}"
-  legend_date: "≈ data najwcześniejszej kopii w archiwum internetowym"
+  count_tpl: Pokazano {n} z {total}
+  legend_date: ≈ data najwcześniejszej kopii w archiwum internetowym
   empty: Nic nie znaleziono. Spróbuj innego zapytania.
   reset_filter: Pokaż wszystkich wydawców
   l_src: Źródło
@@ -650,39 +647,42 @@ pl:
   proj_malina_text: Katalog wszystkich filmów Mikity Miełkaziorau, stworzony ku jego pamięci, z przewodnikiem po gościach według zawodu.
   proj_zs_title: «Загляне сонца», przewodnik po programie
   proj_zs_text: Katalog mniej znanego kanału edukacyjnego «Загляне сонца» Mikity Miełkaziorau, z przyciskiem, który wybiera losowy odcinek.
-  proj_rubric_title: "«Topologia osobliwości», rubryka autorska"
-  proj_rubric_text: "Autorska rubryka o nauce, technologii i przyszłości w programie «Раніца з Белсатам» w Belsacie (na antenie nazywa się «Рубрыка Бесараба»). Wszystkie odcinki, na YouTube i Odysee, są w archiwum mediów."
-  proj_lab66_title: "LAB-66"
-  proj_lab66_text: "Autorski projekt popularyzacji nauki o chemii, radiacji, bezpieczeństwie chemicznym i biologicznym oraz nauce obywatelskiej, założony w 2019 roku i nazwany od laboratorium nr 66 Instytutu Chemii Ogólnej i Nieorganicznej Narodowej Akademii Nauk Białorusi."
-  proj_scihack_title: "Białoruski Hackathon Naukowy (SciHackathon)"
-  proj_scihack_text: "Pilotażowy hackathon, który odbył się 2–3 czerwca 2017 roku w Parku Wysokich Technologii w Mińsku i połączył naukowców oraz specjalistów IT w rozwiązywaniu problemów naukowych i technicznych. Wzięło w nim udział ponad 300 osób. Byłem jednym z organizatorów i jego kuratorem naukowym."
-  proj_letter_title: "List otwarty białoruskich naukowców przeciwko przemocy"
-  proj_letter_text: "Inicjatywa obywatelska z sierpnia 2020 roku, która potępiła przemoc i fałszerstwa wyborcze oraz wezwała do zakończenia represji, przywrócenia rządów prawa i wolności akademickiej. List podpisało ponad 2845 naukowców i pracowników uczelni."
-  proj_repr_title: "Analiza dużych zbiorów danych o represjach na Białorusi"
-  proj_repr_text: "Niezależna analiza dużych zbiorów danych, listopad i grudzień 2022 roku: mapa białoruskiego „ekstremizmu”, statystyczny portret białoruskiego „ekstremisty” i statystyczny portret represjonowanego białoruskiego naukowca."
-  proj_rebis_title: "REBIS, instalacja do oczyszczania powietrza z oparów rtęci"
-  proj_rebis_text: "Kompaktowa instalacja do awaryjnej demerkuryzacji, która usuwa rtęć metaliczną z powietrza i z powierzchni. Automatycznie ocenia skalę zanieczyszczenia, dobiera tryb oczyszczania i działa autonomicznie z użyciem bezpiecznych dla środowiska odczynników."
-  proj_cardio_title: "Kardiohydrożel: małoinwazyjne leczenie zawału serca"
-  proj_cardio_text: "Opracowanie sztucznej zewnątrzkomórkowej matrycy hydrożelowej do leczenia zawału mięśnia sercowego. Hydrożele (uszczelniacze tkankowe) są rozważane jako małoinwazyjny sposób leczenia i profilaktyki tej choroby."
-  proj_wind_title: "Dokąd powieje wiatr od BelAES: symulacja smugi"
-  proj_wind_text: "Mapa internetowa symulująca ruch smugi awaryjnej emisji z Białoruskiej Elektrowni Jądrowej. Jest powiązana z rzeczywistymi danymi o wietrze z Open-Meteo, pobieranymi na nowo przy każdym uruchomieniu. Rysuje smugę na mapie, liczy miasta na jej drodze i czas, w którym by do nich dotarła. Edukacyjny projekt nauki obywatelskiej. Licencja MIT."
-  proj_wind_shot: "Chłodnie kominowe elektrowni jądrowej z pióropuszami pary nocą"
-  proj_notes_title: "Нататкі фітахіміка (Notatki fitochemika)"
-  proj_notes_text: "Szkice audio nagrane razem z <a href='https://be.wikisource.org/wiki/%D0%90%D1%9E%D1%82%D0%B0%D1%80:%D0%AE%D1%81%D1%82%D1%8B%D0%BD%D0%B0_%D0%A1%D0%B0%D1%9E%D0%BA%D0%B0'>Юстына Саўка</a>, nadawane w programie dla dzieci «Дасціпныя. Нястомныя. Кемлівыя» na antenie radiowej «Культура». Nagrania odcinków są na Wikiźródłach."
-  proj_hw_heading: "Elektronika i otwarte oprogramowanie"
-  proj_hame_title: "Miniaturowy router, klon Hame A15"
-  proj_hame_text: "Poradnik uruchamiania klona popularnego chińskiego miniaturowego routera Hame A15, opublikowany na Habrze w 2018 roku i zaprezentowany na Chaos Constructions 2019. Także własne otwarte oprogramowanie autora oparte na OpenWRT dla procesorów Ralink."
-  proj_bthome_title: "BTHome Logger"
-  proj_bthome_text: "Aplikacja na Androida z otwartym kodem do zapisu danych z czujników Bluetooth Low Energy w formacie BTHome. Przyjęta do F-Droid, publikacja w toku."
-  proj_elements_title: "Układ okresowy dla Flipper Zero"
-  proj_elements_text: "Aplikacja na Flipper Zero: zwięzły przewodnik po 119 pierwiastkach z danymi fizycznymi, kwantowymi, geochemicznymi i biologicznymi. Licencja MIT."
-  proj_elements_shot: "Ekran startowy aplikacji Układ okresowy na wyświetlaczu Flipper Zero"
-  proj_beacon_title: "BLE Beacon dla Flipper Zero"
-  proj_beacon_text: "Aplikacja na Flipper Zero, która zamienia urządzenie w konfigurowalny beacon Bluetooth Low Energy z niezaszyfrowanymi ogłoszeniami, do testowania skanerów i integracji inteligentnego domu. Licencja MIT."
-  proj_beacon_shot: "Ekran startowy aplikacji BLE Beacon na wyświetlaczu Flipper Zero"
-  proj_b154_title: "badge154"
-  proj_b154_text: "Narzędzie internetowe do wgrywania pokazów slajdów przez Bluetooth na elektroniczne etykiety cenowe e-paper Hanshow Nebular 154 oraz otwarte oprogramowanie układowe dla tych etykiet na procesorach Telink TLSR8258."
-  proj_b154_shot: "Ekran informacji o oprogramowaniu badge154 na etykiecie cenowej e-paper Hanshow Nebular 154"
-  proj_pin16_title: "pin16"
-  proj_pin16_text: "Strona internetowa do wgrywania pokazów slajdów przez Bluetooth na elektroniczne etykiety cenowe Solum e-paper oraz otwarte oprogramowanie układowe dla tych etykiet na procesorach Silicon Labs EFR32BG22."
-  proj_pin16_shot: "Ekran testowy pin16 na etykiecie cenowej e-paper Solum EL016"
+  proj_rubric_title: «Topologia osobliwości», rubryka autorska
+  proj_rubric_text: Autorska rubryka o nauce, technologii i przyszłości w programie «Раніца з Белсатам» w Belsacie (na antenie nazywa się «Рубрыка Бесараба»). Wszystkie odcinki, na YouTube i Odysee, są w archiwum mediów.
+  proj_lab66_title: LAB-66
+  proj_lab66_text: Autorski projekt popularyzacji nauki o chemii, radiacji, bezpieczeństwie chemicznym i biologicznym oraz nauce obywatelskiej, założony w 2019 roku i nazwany od laboratorium nr 66 Instytutu Chemii Ogólnej i Nieorganicznej Narodowej Akademii Nauk Białorusi.
+  proj_scihack_title: Białoruski Hackathon Naukowy (SciHackathon)
+  proj_scihack_text: Pilotażowy hackathon, który odbył się 2–3 czerwca 2017 roku w Parku Wysokich Technologii w Mińsku i połączył naukowców oraz specjalistów IT w rozwiązywaniu problemów naukowych i technicznych. Wzięło w nim udział ponad 300 osób. Byłem jednym z organizatorów i jego kuratorem naukowym.
+  proj_letter_title: List otwarty białoruskich naukowców przeciwko przemocy
+  proj_letter_text: Inicjatywa obywatelska z sierpnia 2020 roku, która potępiła przemoc i fałszerstwa wyborcze oraz wezwała do zakończenia represji, przywrócenia rządów prawa i wolności akademickiej. List podpisało ponad 2845 naukowców i pracowników uczelni.
+  proj_repr_title: Analiza dużych zbiorów danych o represjach na Białorusi
+  proj_repr_text: 'Niezależna analiza dużych zbiorów danych, listopad i grudzień 2022 roku: mapa białoruskiego „ekstremizmu”, statystyczny portret białoruskiego „ekstremisty” i statystyczny portret represjonowanego białoruskiego naukowca.'
+  proj_rebis_title: REBIS, instalacja do oczyszczania powietrza z oparów rtęci
+  proj_rebis_text: Kompaktowa instalacja do awaryjnej demerkuryzacji, która usuwa rtęć metaliczną z powietrza i z powierzchni. Automatycznie ocenia skalę zanieczyszczenia, dobiera tryb oczyszczania i działa autonomicznie z użyciem bezpiecznych dla środowiska odczynników.
+  proj_cardio_title: 'Kardiohydrożel: małoinwazyjne leczenie zawału serca'
+  proj_cardio_text: Opracowanie sztucznej zewnątrzkomórkowej matrycy hydrożelowej do leczenia zawału mięśnia sercowego. Hydrożele (uszczelniacze tkankowe) są rozważane jako małoinwazyjny sposób leczenia i profilaktyki tej choroby.
+  proj_wind_title: 'Dokąd powieje wiatr od BelAES: symulacja smugi'
+  proj_wind_text: Mapa internetowa symulująca ruch smugi awaryjnej emisji z Białoruskiej Elektrowni Jądrowej. Jest powiązana z rzeczywistymi danymi o wietrze z Open-Meteo, pobieranymi na nowo przy każdym uruchomieniu. Rysuje smugę na mapie, liczy miasta na jej drodze i czas, w którym by do nich dotarła. Edukacyjny projekt nauki obywatelskiej. Licencja MIT.
+  proj_wind_shot: Chłodnie kominowe elektrowni jądrowej z pióropuszami pary nocą
+  proj_notes_title: Нататкі фітахіміка (Notatki fitochemika)
+  proj_notes_text: Szkice audio nagrane razem z <a href='https://be.wikisource.org/wiki/%D0%90%D1%9E%D1%82%D0%B0%D1%80:%D0%AE%D1%81%D1%82%D1%8B%D0%BD%D0%B0_%D0%A1%D0%B0%D1%9E%D0%BA%D0%B0'>Юстына Саўка</a>, nadawane w programie dla dzieci «Дасціпныя. Нястомныя. Кемлівыя» na antenie radiowej «Культура». Nagrania odcinków są na Wikiźródłach.
+  proj_hw_heading: Elektronika i otwarte oprogramowanie
+  proj_hame_title: Miniaturowy router, klon Hame A15
+  proj_hame_text: Poradnik uruchamiania klona popularnego chińskiego miniaturowego routera Hame A15, opublikowany na Habrze w 2018 roku i zaprezentowany na Chaos Constructions 2019. Także własne otwarte oprogramowanie autora oparte na OpenWRT dla procesorów Ralink.
+  proj_bthome_title: BTHome Logger
+  proj_bthome_text: Aplikacja na Androida z otwartym kodem do zapisu danych z czujników Bluetooth Low Energy w formacie BTHome. Przyjęta do F-Droid, publikacja w toku.
+  proj_elements_title: Układ okresowy dla Flipper Zero
+  proj_elements_text: 'Aplikacja na Flipper Zero: zwięzły przewodnik po 119 pierwiastkach z danymi fizycznymi, kwantowymi, geochemicznymi i biologicznymi. Licencja MIT.'
+  proj_elements_shot: Ekran startowy aplikacji Układ okresowy na wyświetlaczu Flipper Zero
+  proj_beacon_title: BLE Beacon dla Flipper Zero
+  proj_beacon_text: Aplikacja na Flipper Zero, która zamienia urządzenie w konfigurowalny beacon Bluetooth Low Energy z niezaszyfrowanymi ogłoszeniami, do testowania skanerów i integracji inteligentnego domu. Licencja MIT.
+  proj_beacon_shot: Ekran startowy aplikacji BLE Beacon na wyświetlaczu Flipper Zero
+  proj_b154_title: badge154
+  proj_b154_text: Narzędzie internetowe do wgrywania pokazów slajdów przez Bluetooth na elektroniczne etykiety cenowe e-paper Hanshow Nebular 154 oraz otwarte oprogramowanie układowe dla tych etykiet na procesorach Telink TLSR8258.
+  proj_b154_shot: Ekran informacji o oprogramowaniu badge154 na etykiecie cenowej e-paper Hanshow Nebular 154
+  proj_pin16_title: pin16
+  proj_pin16_text: Strona internetowa do wgrywania pokazów slajdów przez Bluetooth na elektroniczne etykiety cenowe Solum e-paper oraz otwarte oprogramowanie układowe dla tych etykiet na procesorach Silicon Labs EFR32BG22.
+  proj_pin16_shot: Ekran testowy pin16 na etykiecie cenowej e-paper Solum EL016
+  proj_libres3lite_https_github_com_title: '[LibreS3Lite](https://github.com/steanlab/LibreS3Lite)'
+  proj_libres3lite_https_github_com_text: Niezależny od chmury otwarty firmware dla inteligentnej wagi Picooc S3 Lite (wersja Wi-Fi na ESP8266EX) oraz lokalny stos do analizy składu ciała (50 kHz BIA). Przesyła pomiary bezpośrednio do Home Assistant przez MQTT Auto-Discovery, webhooki i aplikacje zdrowotne (openScale, Health Connect, Google Fit, Apple Health), oferując buforowanie offline oraz aktualizacje OTA. Opis projektu na <a href='https://hackaday.io/project/207586-libres3lite-open-fw-for-picooc-s3-lite-scale'>Hackaday.io</a> oraz w serwisie <a href='https://www.electronicsforu.com/news/new-firmware-keeps-a-smart-scale-off-the-cloud'>Electronics For You</a>. Licencja MIT.
+  proj_libres3lite_https_github_com_shot: Printed circuit board of a Picooc S3 Lite smart scale showing the ESP8266 Wi-Fi chip

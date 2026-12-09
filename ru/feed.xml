@@ -8,6 +8,15 @@
   <link rel="alternate" type="text/html" href="https://steanlab.github.io/ru/"/>
   <author><name>Сергей Бесараб</name><uri>https://steanlab.github.io/ru/</uri></author>
   <entry>
+    <id>tag:steanlab.github.io,2026-12-09:projects/proj_libres3lite_https_github_com_title</id>
+    <title>[LibreS3Lite](https://github.com/steanlab/LibreS3Lite)</title>
+    <link rel="alternate" href="https://steanlab.github.io/ru/projects/"/>
+    <updated>2026-12-09T00:00:00Z</updated>
+    <published>2026-12-09T00:00:00Z</published>
+    <category term="Проект"/>
+    <summary>Открытая прошивка без привязки к облаку для умных весов Picooc S3 Lite (Wi-Fi-ревизия на ESP8266EX) и локальный стек расчёта состава тела (50 кГц BIA). Передаёт данные о весе и составе тела напрямую в Home Assistant через MQTT Auto-Discovery, вебхуки и приложения здоровья (openScale, Health Connect, Google Fit, Apple Health), поддерживает офлайн-буферизацию и OTA-обновления. Подробности на Hackaday.io и в Electronics For You. Лицензия MIT.</summary>
+  </entry>
+  <entry>
     <id>https://novychas.online/hramadstva/bizon-hi-s-2026-hto-z-belaruskih-navukoucau-pre</id>
     <title>«Бізон Гіґс-2026»: хто з беларускіх навукоўцаў прэтэндуе на прэмію</title>
     <link rel="alternate" href="https://novychas.online/hramadstva/bizon-hi-s-2026-hto-z-belaruskih-navukoucau-pre"/>

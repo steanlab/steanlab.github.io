@@ -35,6 +35,7 @@ body:
     - BLE Beacon for Flipper Zero
     - badge154
     - pin16
+    - '[LibreS3Lite](https://github.com/steanlab/LibreS3Lite)'
     default: 0
   validations:
     required: true

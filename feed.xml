@@ -8,6 +8,15 @@
   <link rel="alternate" type="text/html" href="https://steanlab.github.io/"/>
   <author><name>Siarhei Besarab</name><uri>https://steanlab.github.io/</uri></author>
   <entry>
+    <id>tag:steanlab.github.io,2026-12-09:projects/proj_libres3lite_https_github_com_title</id>
+    <title>[LibreS3Lite](https://github.com/steanlab/LibreS3Lite)</title>
+    <link rel="alternate" href="https://steanlab.github.io/projects/"/>
+    <updated>2026-12-09T00:00:00Z</updated>
+    <published>2026-12-09T00:00:00Z</published>
+    <category term="Project"/>
+    <summary>Cloud-free open-source firmware for Picooc S3 Lite Wi-Fi smart scales (ESP8266EX revision) and a local 50 kHz BIA body-composition stack. Sends weight and body-composition metrics directly to Home Assistant via MQTT Auto-Discovery, webhooks, and health platforms (openScale, Health Connect, Google Fit, Apple Health), with offline buffering and OTA updates. Documented on Hackaday.io and featured in Electronics For You. MIT license.</summary>
+  </entry>
+  <entry>
     <id>https://novychas.online/hramadstva/bizon-hi-s-2026-hto-z-belaruskih-navukoucau-pre</id>
     <title>«Бізон Гіґс-2026»: хто з беларускіх навукоўцаў прэтэндуе на прэмію</title>
     <link rel="alternate" href="https://novychas.online/hramadstva/bizon-hi-s-2026-hto-z-belaruskih-navukoucau-pre"/>

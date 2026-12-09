@@ -1,13 +1,13 @@
 # Собирается автоматически: python3 tools/make_latest.py (его вызывает tools/add_item.py).
 # Руками не править.
-total: 442
+total: 443
 langs:
 - code: be
   count: 235
 - code: ru
   count: 185
 - code: en
-  count: 16
+  count: 17
 - code: uk
   count: 4
 - code: fr
@@ -81,6 +81,8 @@ outlets:
   count: 2
 - name: EcoHome
   count: 1
+- name: Electronics For You (EFY)
+  count: 1
 - name: Hackaday.io
   count: 1
 - name: Hrodna Life
@@ -122,6 +124,18 @@ outlets:
 - name: ЭХО Новости
   count: 1
 cards:
+- date: '2026-12-09'
+  approx: false
+  outlet: Electronics For You (EFY)
+  title: New Firmware Keeps A Smart Scale Off The Cloud
+  url: https://www.electronicsforu.com/news/new-firmware-keeps-a-smart-scale-off-the-cloud
+  lang: en
+  audio: false
+  search: new firmware keeps a smart scale off the cloud electronics for you (efy)
+  links:
+  - kind: archive_is
+    label: ''
+    url: https://archive.is/uXQlE
 - date: '2026-12-06'
   approx: false
   outlet: Malanka Media

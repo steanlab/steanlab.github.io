@@ -26,6 +26,7 @@ body:
     - Argument UA
     - Inertia.pl
     - Hackaday.io
+    - Electronics For You (EFY)
     - Le Bien Heureux
     - Наша Ніва
     - Беларускае радыё Рацыя
@@ -126,6 +127,7 @@ body:
     - Argument UA
     - Inertia.pl
     - Hackaday.io
+    - Electronics For You (EFY)
     - Le Bien Heureux
     - Наша Ніва
     - Беларускае радыё Рацыя
@@ -171,4 +173,4 @@ body:
     - Ходорковский LIVE
     - Авторский проект Николая Халезина «Перетрем с Халезиным»
     - Авторский проект Александра Ивулина «ЧестнОК-LIVE»
-    default: 52
+    default: 53

@@ -110,6 +110,13 @@ sections:
     links:
     - {label: WEBARCHIVE, type: web_archive, url: 'https://web.archive.org/web/20261130162748/https://hackaday.com/2026/11/20/e-paper-price-tags-become-picture-frames/'}
     - {label: ARCHIVE.IS, type: archive_is, url: 'https://archive.is/5CKh6'}
+- title: Electronics For You (EFY)
+  level: 1
+  entries:
+  - title: New Firmware Keeps A Smart Scale Off The Cloud
+    url: https://www.electronicsforu.com/news/new-firmware-keeps-a-smart-scale-off-the-cloud
+    links:
+    - {label: ARCHIVE.IS, type: archive_is, url: 'https://archive.is/uXQlE'}
 - title: Le Bien Heureux
   level: 1
   entries:

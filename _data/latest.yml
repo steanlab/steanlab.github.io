@@ -1,5 +1,11 @@
 # Собирается автоматически: python3 tools/make_latest.py (его вызывает tools/add_item.py).
 # Руками не править.
+- date: '2026-12-09'
+  approx: false
+  kind: media
+  section: Electronics For You (EFY)
+  title: New Firmware Keeps A Smart Scale Off The Cloud
+  url: https://www.electronicsforu.com/news/new-firmware-keeps-a-smart-scale-off-the-cloud
 - date: '2026-12-06'
   approx: false
   kind: media
@@ -42,9 +48,3 @@
   section: RFE/RL
   title: Too Soon? Swaths Of Chernobyl-Affected Land In Belarus To Lose 'Contaminated' Status
   url: https://www.rferl.org/a/belarus-chernobyl-contaminated-land-status-change-2027/33873097.html
-- date: '2026-10-07'
-  approx: true
-  kind: media
-  section: Беларускае радыё Рацыя
-  title: “Дэградацыя сістэмы біябяспекі ў Расеі стварае глабальныя рызыкі”
-  url: https://racyja.com/by/hramadstva/dehradacyja-sistemy-bijabjaspeki-u-rasei-stvarae-hlabalnyja-ryzyki/

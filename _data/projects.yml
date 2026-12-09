@@ -100,3 +100,14 @@
   shot_h: 600
   external: true
   url: https://github.com/steanlab/LibreS3Lite
+- title_key: proj_zbee154_title
+  text_key: proj_zbee154_text
+  added: '2026-12-09'
+  group: hardware
+  external: true
+  url: https://github.com/steanlab/ZBee154
+  shot_smooth: true
+  shot: /images/projects/zbee154.jpg
+  shot_alt_key: proj_zbee154_shot
+  shot_w: 800
+  shot_h: 400

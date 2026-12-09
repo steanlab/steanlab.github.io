@@ -8,6 +8,15 @@
   <link rel="alternate" type="text/html" href="https://steanlab.github.io/ru/"/>
   <author><name>Сергей Бесараб</name><uri>https://steanlab.github.io/ru/</uri></author>
   <entry>
+    <id>tag:steanlab.github.io,2026-12-09:projects/proj_zbee154_title</id>
+    <title>Zbee154</title>
+    <link rel="alternate" href="https://github.com/steanlab/ZBee154"/>
+    <updated>2026-12-09T00:00:00Z</updated>
+    <published>2026-12-09T00:00:00Z</published>
+    <category term="Проект"/>
+    <summary>Открытая прошивка Zigbee 3.0 для электронных ценников Hanshow Nebular 154 (1,54" 4-цветный BWRY e-ink) и Stellar Pro-154R-N (BWR) на базе чипа Telink TLSR8359. Подключается напрямую к Zigbee2MQTT и ZHA без проприетарных шлюзов: поддерживает 5 макетов экрана (включая встроенный генератор QR-кодов и графики), кириллицу и другие шрифты UTF-8, 24 иконки, RGB-индикацию, NFC-триггер при касании телефоном, Zigbee OTA и готовые Blueprints для Home Assistant. Подробности на Hackaday.io и в сообществе Home Assistant.</summary>
+  </entry>
+  <entry>
     <id>tag:steanlab.github.io,2026-12-09:projects/proj_libres3lite_https_github_com_title</id>
     <title>LibreS3Lite</title>
     <link rel="alternate" href="https://github.com/steanlab/LibreS3Lite"/>

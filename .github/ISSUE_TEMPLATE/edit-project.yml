@@ -36,6 +36,7 @@ body:
     - badge154
     - pin16
     - LibreS3Lite
+    - Zbee154
     default: 0
   validations:
     required: true

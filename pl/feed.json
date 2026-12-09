@@ -13,6 +13,16 @@
   ],
   "items": [
     {
+      "id": "tag:steanlab.github.io,2026-12-09:projects/proj_zbee154_title",
+      "url": "https://github.com/steanlab/ZBee154",
+      "title": "Zbee154",
+      "date_published": "2026-12-09T00:00:00Z",
+      "tags": [
+        "Projekt"
+      ],
+      "summary": "Otwarty firmware Zigbee 3.0 dla elektronicznych etykiet cenowych Hanshow Nebular 154 (1,54\" 4-kolorowy e-ink BWRY) oraz Stellar Pro-154R-N (BWR) z układem Telink TLSR8359. Łączy się bezpośrednio z Zigbee2MQTT i ZHA bez firmowych bramek, oferując 5 wbudowanych układów ekranu (w tym generator kodów QR i wykresy), 24 ikony, wielojęzyczne czcionki UTF-8 z polskimi znakami, powiadomienia diodą RGB, wyzwalacz NFC po zbliżeniu telefonu, aktualizacje Zigbee OTA oraz gotowe blueprinty dla Home Assistant. Dokumentacja na Hackaday.io oraz wątek na forum Home Assistant Community."
+    },
+    {
       "id": "tag:steanlab.github.io,2026-12-09:projects/proj_libres3lite_https_github_com_title",
       "url": "https://github.com/steanlab/LibreS3Lite",
       "title": "LibreS3Lite",

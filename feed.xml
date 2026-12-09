@@ -8,6 +8,15 @@
   <link rel="alternate" type="text/html" href="https://steanlab.github.io/"/>
   <author><name>Siarhei Besarab</name><uri>https://steanlab.github.io/</uri></author>
   <entry>
+    <id>tag:steanlab.github.io,2026-12-09:projects/proj_zbee154_title</id>
+    <title>Zbee154</title>
+    <link rel="alternate" href="https://github.com/steanlab/ZBee154"/>
+    <updated>2026-12-09T00:00:00Z</updated>
+    <published>2026-12-09T00:00:00Z</published>
+    <category term="Project"/>
+    <summary>Open-source Zigbee 3.0 firmware for Hanshow Nebular 154 (1.54" 4-color BWRY) and Stellar Pro-154R-N (BWR) e-paper price tags powered by the Telink TLSR8359 SoC. Connects directly to Zigbee2MQTT and ZHA without proprietary hubs, offering 5 built-in layouts (including on-device QR codes and sparkline charts), 24 icons, multilingual UTF-8 fonts, RGB LED alerts, NFC phone-tap triggers, Zigbee OTA updates, and ready-to-use Home Assistant Blueprints. Documented on Hackaday.io and in the Home Assistant Community.</summary>
+  </entry>
+  <entry>
     <id>tag:steanlab.github.io,2026-12-09:projects/proj_libres3lite_https_github_com_title</id>
     <title>LibreS3Lite</title>
     <link rel="alternate" href="https://github.com/steanlab/LibreS3Lite"/>

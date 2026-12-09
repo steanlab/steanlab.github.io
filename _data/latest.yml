@@ -3,6 +3,12 @@
 - date: '2026-12-09'
   approx: false
   kind: media
+  section: Новы Час Online
+  title: '«Бізон Гіґс-2026»: хто з беларускіх навукоўцаў прэтэндуе на прэмію'
+  url: https://novychas.online/hramadstva/bizon-hi-s-2026-hto-z-belaruskih-navukoucau-pre
+- date: '2026-12-09'
+  approx: false
+  kind: media
   section: Белсат
   title: На народную прэмію беларускім навукоўцам намінавалі пяць чалавек і метэорную сетку. Галасаванне пачалося
   url: https://belsat.eu/96935163/bizon-higs
@@ -42,9 +48,3 @@
   section: ВОТ-ТАК ТВ
   title: «Вознаграждение за атаки против Украины». Заместителем главы МАГАТЭ может стать россиянин, которого обвиняют в поддержке захвата Запорожской АЭС
   url: https://vot-tak.tv/96591163/alexei-ferapontov-mozhet-stat-zamglavy-magate
-- date: '2026-11-06'
-  approx: true
-  kind: media
-  section: Беларускае радыё Рацыя
-  title: Сяргей Бесараб пра 27 тон радыеактыўнага грузу на мяжы з ЕЗ
-  url: https://racyja.com/by/ekanomika/sjarhej-besarab-pra-27-ton-radyeaktyunaha-hruzu-na-mjazy-z-ez/

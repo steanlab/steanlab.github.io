@@ -98,3 +98,5 @@
   shot_alt_key: proj_libres3lite_https_github_com_shot
   shot_w: 600
   shot_h: 600
+  external: true
+  url: https://github.com/steanlab/LibreS3Lite

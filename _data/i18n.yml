@@ -170,7 +170,7 @@ en:
   proj_pin16_title: pin16
   proj_pin16_text: A web page for uploading slideshows over Bluetooth to Solum e-paper price tags, and open firmware for these tags on Silicon Labs EFR32BG22 processors.
   proj_pin16_shot: The pin16 test screen on a Solum EL016 e-paper price tag
-  proj_libres3lite_https_github_com_title: '[LibreS3Lite](https://github.com/steanlab/LibreS3Lite)'
+  proj_libres3lite_https_github_com_title: LibreS3Lite
   proj_libres3lite_https_github_com_text: Cloud-free open-source firmware for Picooc S3 Lite Wi-Fi smart scales (ESP8266EX revision) and a local 50 kHz BIA body-composition stack. Sends weight and body-composition metrics directly to Home Assistant via MQTT Auto-Discovery, webhooks, and health platforms (openScale, Health Connect, Google Fit, Apple Health), with offline buffering and OTA updates. Documented on <a href='https://hackaday.io/project/207586-libres3lite-open-fw-for-picooc-s3-lite-scale'>Hackaday.io</a> and featured in <a href='https://www.electronicsforu.com/news/new-firmware-keeps-a-smart-scale-off-the-cloud'>Electronics For You</a>. MIT license.
   proj_libres3lite_https_github_com_shot: Printed circuit board of a Picooc S3 Lite smart scale showing the ESP8266 Wi-Fi chip
 ru:
@@ -341,7 +341,7 @@ ru:
   proj_pin16_title: pin16
   proj_pin16_text: Веб-страница для загрузки слайдшоу по Bluetooth на электронные ценники Solum (e-paper), а также открытая прошивка для этих ценников на процессорах Silicon Labs EFR32BG22.
   proj_pin16_shot: Тестовый экран pin16 на электронном ценнике Solum EL016
-  proj_libres3lite_https_github_com_title: '[LibreS3Lite](https://github.com/steanlab/LibreS3Lite)'
+  proj_libres3lite_https_github_com_title: LibreS3Lite
   proj_libres3lite_https_github_com_text: Открытая прошивка без привязки к облаку для умных весов Picooc S3 Lite (Wi-Fi-ревизия на ESP8266EX) и локальный стек расчёта состава тела (50 кГц BIA). Передаёт данные о весе и составе тела напрямую в Home Assistant через MQTT Auto-Discovery, вебхуки и приложения здоровья (openScale, Health Connect, Google Fit, Apple Health), поддерживает офлайн-буферизацию и OTA-обновления. Подробности на <a href='https://hackaday.io/project/207586-libres3lite-open-fw-for-picooc-s3-lite-scale'>Hackaday.io</a> и в <a href='https://www.electronicsforu.com/news/new-firmware-keeps-a-smart-scale-off-the-cloud'>Electronics For You</a>. Лицензия MIT.
   proj_libres3lite_https_github_com_shot: Printed circuit board of a Picooc S3 Lite smart scale showing the ESP8266 Wi-Fi chip
 be:
@@ -512,7 +512,7 @@ be:
   proj_pin16_title: pin16
   proj_pin16_text: Вэб-старонка для загрузкі слайдшоу па Bluetooth на электронныя цэньнікі Solum (e-paper), а таксама адкрытая прашыўка для гэтых цэньнікаў на працэсарах Silicon Labs EFR32BG22.
   proj_pin16_shot: Тэставы экран pin16 на электронным цэньніку Solum EL016
-  proj_libres3lite_https_github_com_title: '[LibreS3Lite](https://github.com/steanlab/LibreS3Lite)'
+  proj_libres3lite_https_github_com_title: LibreS3Lite
   proj_libres3lite_https_github_com_text: Адкрытая прашыўка без прывязкі да воблака для разумных вагаў Picooc S3 Lite (Wi-Fi-рэвізія на ESP8266EX) і лакальны стэк разліку складу цела (50 кГц BIA). Перадае даныя пра вагу і склад цела наўпрост у Home Assistant праз MQTT Auto-Discovery, вэбхукі і праграмы здароўя (openScale, Health Connect, Google Fit, Apple Health), падтрымлівае афлайн-буферызацыю і OTA-абнаўленні. Падрабязнасці на <a href='https://hackaday.io/project/207586-libres3lite-open-fw-for-picooc-s3-lite-scale'>Hackaday.io</a> і ў <a href='https://www.electronicsforu.com/news/new-firmware-keeps-a-smart-scale-off-the-cloud'>Electronics For You</a>. Ліцэнзія MIT.
   proj_libres3lite_https_github_com_shot: Printed circuit board of a Picooc S3 Lite smart scale showing the ESP8266 Wi-Fi chip
 pl:
@@ -683,6 +683,6 @@ pl:
   proj_pin16_title: pin16
   proj_pin16_text: Strona internetowa do wgrywania pokazów slajdów przez Bluetooth na elektroniczne etykiety cenowe Solum e-paper oraz otwarte oprogramowanie układowe dla tych etykiet na procesorach Silicon Labs EFR32BG22.
   proj_pin16_shot: Ekran testowy pin16 na etykiecie cenowej e-paper Solum EL016
-  proj_libres3lite_https_github_com_title: '[LibreS3Lite](https://github.com/steanlab/LibreS3Lite)'
+  proj_libres3lite_https_github_com_title: LibreS3Lite
   proj_libres3lite_https_github_com_text: Niezależny od chmury otwarty firmware dla inteligentnej wagi Picooc S3 Lite (wersja Wi-Fi na ESP8266EX) oraz lokalny stos do analizy składu ciała (50 kHz BIA). Przesyła pomiary bezpośrednio do Home Assistant przez MQTT Auto-Discovery, webhooki i aplikacje zdrowotne (openScale, Health Connect, Google Fit, Apple Health), oferując buforowanie offline oraz aktualizacje OTA. Opis projektu na <a href='https://hackaday.io/project/207586-libres3lite-open-fw-for-picooc-s3-lite-scale'>Hackaday.io</a> oraz w serwisie <a href='https://www.electronicsforu.com/news/new-firmware-keeps-a-smart-scale-off-the-cloud'>Electronics For You</a>. Licencja MIT.
   proj_libres3lite_https_github_com_shot: Printed circuit board of a Picooc S3 Lite smart scale showing the ESP8266 Wi-Fi chip

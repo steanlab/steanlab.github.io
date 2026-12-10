@@ -13,6 +13,16 @@
   ],
   "items": [
     {
+      "id": "https://www.hackster.io/news/the-price-is-right-for-these-zigbee-displays-355e16c6c3db",
+      "url": "https://www.hackster.io/news/the-price-is-right-for-these-zigbee-displays-355e16c6c3db",
+      "title": "The Price Is Right for These Zigbee Displays",
+      "date_published": "2026-12-10T00:00:00Z",
+      "tags": [
+        "Media"
+      ],
+      "summary": "HACKSTER.IO"
+    },
+    {
       "id": "tag:steanlab.github.io,2026-12-09:projects/proj_zbee154_title",
       "url": "https://github.com/steanlab/ZBee154",
       "title": "Zbee154",

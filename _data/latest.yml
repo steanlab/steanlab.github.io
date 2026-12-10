@@ -1,5 +1,11 @@
 # Собирается автоматически: python3 tools/make_latest.py (его вызывает tools/add_item.py).
 # Руками не править.
+- date: '2026-12-10'
+  approx: false
+  kind: media
+  section: HACKSTER.IO
+  title: The Price Is Right for These Zigbee Displays
+  url: https://www.hackster.io/news/the-price-is-right-for-these-zigbee-displays-355e16c6c3db
 - date: '2026-12-09'
   approx: false
   kind: media
@@ -42,9 +48,3 @@
   section: Рубрыка Бесараба «Топология сингулярности» (Раніца з Белсатам)
   title: Рубрыка Бесараба. Знікаючыя фатаграфіі і Лічбавая спадчына Праграмма Раніца з Белсатам 28.11.2026
   url: https://www.youtube.com/watch?v=c4YCE7YLve8
-- date: '2026-11-20'
-  approx: true
-  kind: media
-  section: ВОТ-ТАК ТВ
-  title: «Вознаграждение за атаки против Украины». Заместителем главы МАГАТЭ может стать россиянин, которого обвиняют в поддержке захвата Запорожской АЭС
-  url: https://vot-tak.tv/96591163/alexei-ferapontov-mozhet-stat-zamglavy-magate

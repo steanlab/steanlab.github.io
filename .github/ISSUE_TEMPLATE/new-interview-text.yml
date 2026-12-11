@@ -29,6 +29,7 @@ body:
     - HACKSTER.IO
     - Electronics For You (EFY)
     - Le Bien Heureux
+    - MechaNoticias
     - Наша Ніва
     - Беларускае радыё Рацыя
     - Белсат
@@ -131,6 +132,7 @@ body:
     - HACKSTER.IO
     - Electronics For You (EFY)
     - Le Bien Heureux
+    - MechaNoticias
     - Наша Ніва
     - Беларускае радыё Рацыя
     - Белсат
@@ -175,4 +177,4 @@ body:
     - Ходорковский LIVE
     - Авторский проект Николая Халезина «Перетрем с Халезиным»
     - Авторский проект Александра Ивулина «ЧестнОК-LIVE»
-    default: 54
+    default: 55

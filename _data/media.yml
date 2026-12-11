@@ -134,6 +134,13 @@ sections:
     links:
     - {label: WEBARCHIVE, type: web_archive, url: 'https://web.archive.org/web/20261201024237/https://lebienheureux.be/2026/11/pin16-etiquette-rayon-cadre-photo-encre-electronique/'}
     - {label: ARCHIVE.IS, type: archive_is, url: 'https://archive.is/WJ1e0'}
+- title: MechaNoticias
+  level: 1
+  entries:
+  - title: ZBee154 convierte etiquetas de precio e-paper en pantallas Zigbee
+    url: https://noticias.mechatronicstore.cl/robotica/zbee154-convierte-etiquetas-de-precio-e-paper-en-pantallas-zigbee
+    links:
+    - {label: ARCHIVE.IS, type: archive_is, url: 'https://archive.is/G9c6U'}
 - title: Наша Ніва
   level: 1
   entries:

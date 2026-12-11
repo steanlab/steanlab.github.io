@@ -1,5 +1,11 @@
 # Собирается автоматически: python3 tools/make_latest.py (его вызывает tools/add_item.py).
 # Руками не править.
+- date: '2026-12-11'
+  approx: false
+  kind: media
+  section: MechaNoticias
+  title: ZBee154 convierte etiquetas de precio e-paper en pantallas Zigbee
+  url: https://noticias.mechatronicstore.cl/robotica/zbee154-convierte-etiquetas-de-precio-e-paper-en-pantallas-zigbee
 - date: '2026-12-10'
   approx: false
   kind: media
@@ -42,9 +48,3 @@
   section: Hackaday.io
   title: E-Paper Price Tags Become Picture Frames
   url: https://hackaday.com/2026/11/20/e-paper-price-tags-become-picture-frames/
-- date: '2026-11-28'
-  approx: false
-  kind: media
-  section: Рубрыка Бесараба «Топология сингулярности» (Раніца з Белсатам)
-  title: Рубрыка Бесараба. Знікаючыя фатаграфіі і Лічбавая спадчына Праграмма Раніца з Белсатам 28.11.2026
-  url: https://www.youtube.com/watch?v=c4YCE7YLve8

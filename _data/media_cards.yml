@@ -1,13 +1,13 @@
 # Собирается автоматически: python3 tools/make_latest.py (его вызывает tools/add_item.py).
 # Руками не править.
-total: 446
+total: 447
 langs:
 - code: be
   count: 237
 - code: ru
   count: 185
 - code: en
-  count: 18
+  count: 19
 - code: uk
   count: 4
 - code: fr
@@ -93,6 +93,8 @@ outlets:
   count: 1
 - name: Le Bien Heureux
   count: 1
+- name: MechaNoticias
+  count: 1
 - name: Onliner
   count: 1
 - name: Our House
@@ -126,6 +128,18 @@ outlets:
 - name: ЭХО Новости
   count: 1
 cards:
+- date: '2026-12-11'
+  approx: false
+  outlet: MechaNoticias
+  title: ZBee154 convierte etiquetas de precio e-paper en pantallas Zigbee
+  url: https://noticias.mechatronicstore.cl/robotica/zbee154-convierte-etiquetas-de-precio-e-paper-en-pantallas-zigbee
+  lang: en
+  audio: false
+  search: zbee154 convierte etiquetas de precio e-paper en pantallas zigbee mechanoticias
+  links:
+  - kind: archive_is
+    label: ''
+    url: https://archive.is/G9c6U
 - date: '2026-12-10'
   approx: false
   outlet: HACKSTER.IO

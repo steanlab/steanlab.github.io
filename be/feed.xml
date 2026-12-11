@@ -3,10 +3,19 @@
   <id>https://steanlab.github.io/be/feed.xml</id>
   <title>Сяргей Бесараб: Апошнія даданні</title>
   <subtitle>Новыя інтэрв'ю, публікацыі і праекты на сайце</subtitle>
-  <updated>2026-12-10T00:00:00Z</updated>
+  <updated>2026-12-11T00:00:00Z</updated>
   <link rel="self" type="application/atom+xml" href="https://steanlab.github.io/be/feed.xml"/>
   <link rel="alternate" type="text/html" href="https://steanlab.github.io/be/"/>
   <author><name>Сяргей Бесараб</name><uri>https://steanlab.github.io/be/</uri></author>
+  <entry>
+    <id>https://noticias.mechatronicstore.cl/robotica/zbee154-convierte-etiquetas-de-precio-e-paper-en-pantallas-zigbee</id>
+    <title>ZBee154 convierte etiquetas de precio e-paper en pantallas Zigbee</title>
+    <link rel="alternate" href="https://noticias.mechatronicstore.cl/robotica/zbee154-convierte-etiquetas-de-precio-e-paper-en-pantallas-zigbee"/>
+    <updated>2026-12-11T00:00:00Z</updated>
+    <published>2026-12-11T00:00:00Z</published>
+    <category term="СМІ"/>
+    <summary>MechaNoticias</summary>
+  </entry>
   <entry>
     <id>https://www.hackster.io/news/the-price-is-right-for-these-zigbee-displays-355e16c6c3db</id>
     <title>The Price Is Right for These Zigbee Displays</title>

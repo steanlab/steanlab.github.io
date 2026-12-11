@@ -40,7 +40,7 @@
       "tags": [
         "Праект"
       ],
-      "summary": "Адкрытая прашыўка Zigbee 3.0 для электронных цэннікаў Hanshow Nebular 154 (1,54\" 4-каляровы BWRY e-ink) і Stellar Pro-154R-N (BWR) на базе чыпа Telink TLSR8359. Падключаецца наўпрост да Zigbee2MQTT і ZHA без прапрыетарных шлюзаў: падтрымлівае 5 макетаў экрана (у тым ліку ўбудаваны генератар QR-кодаў і міні-графікі), кірыліцу і іншыя шрыфты UTF-8, 24 іконкі, RGB-індыкацыю, NFC-трыгер пры дакрананні тэлефонам, абнаўленні Zigbee OTA і гатовыя Blueprints для Home Assistant. Падрабязнасці на Hackaday.io і ў супольнасці Home Assistant."
+      "summary": "Адкрытая прашыўка Zigbee 3.0 для 1.54\"/1.60\" электронных цэннікаў Hanshow (Nebular 154 BWRY, Nebular 154R-N BWR, Stellar Pro-154R-N, Polaris Pro-160SQ-NP на TLSR8359), якая ператварае іх у лакальныя дысплеі для Home Assistant і Zigbee2MQTT без воблакаў і фірмовых хабаў. Парадковы рэндэр без кадравага буфера (умяшчаецца ў 32 КБ retention RAM) забяспечвае 5 макетаў з убудаванымі QR-кодамі і графікамі, паварот экрана, трыгеры па NFC-дотыку, RGB-апавяшчэнні, Zigbee OTA і ўтыліты разблакоўкі флэш-памяці праз RP2040. Пра праект напісалі Hackster.io, koennig.de і MechaNoticias, а дакументацыя і абмеркаванне вядуцца на Hackaday.io і ў Home Assistant Community."
     },
     {
       "id": "tag:steanlab.github.io,2026-12-09:projects/proj_libres3lite_https_github_com_title",

@@ -32,7 +32,7 @@
     <updated>2026-12-09T00:00:00Z</updated>
     <published>2026-12-09T00:00:00Z</published>
     <category term="Project"/>
-    <summary>Open-source Zigbee 3.0 firmware for Hanshow Nebular 154 (1.54" 4-color BWRY) and Stellar Pro-154R-N (BWR) e-paper price tags powered by the Telink TLSR8359 SoC. Connects directly to Zigbee2MQTT and ZHA without proprietary hubs, offering 5 built-in layouts (including on-device QR codes and sparkline charts), 24 icons, multilingual UTF-8 fonts, RGB LED alerts, NFC phone-tap triggers, Zigbee OTA updates, and ready-to-use Home Assistant Blueprints. Documented on Hackaday.io and in the Home Assistant Community.</summary>
+    <summary>Open-source Zigbee 3.0 firmware turning surplus 1.54"/1.60" Hanshow e-paper price tags (Nebular 154 BWRY, Nebular 154R-N BWR, Stellar Pro-154R-N, Polaris Pro-160SQ-NP on TLSR8359) into native Home Assistant and Zigbee2MQTT displays with no cloud or proprietary hubs. Uses a zero-framebuffer row renderer (under 32 KB retention RAM) for 5 layouts including on-device QR codes and charts, screen rotation, NFC tap triggers, RGB LED alerts, Zigbee OTA, and RP2040 flash unlock tools. Featured by Hackster.io, koennig.de, and MechaNoticias, and documented on Hackaday.io and in the Home Assistant Community</summary>
   </entry>
   <entry>
     <id>tag:steanlab.github.io,2026-12-09:projects/proj_libres3lite_https_github_com_title</id>

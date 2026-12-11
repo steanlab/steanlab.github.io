@@ -32,7 +32,7 @@
     <updated>2026-12-09T00:00:00Z</updated>
     <published>2026-12-09T00:00:00Z</published>
     <category term="Projekt"/>
-    <summary>Otwarty firmware Zigbee 3.0 dla elektronicznych etykiet cenowych Hanshow Nebular 154 (1,54" 4-kolorowy e-ink BWRY) oraz Stellar Pro-154R-N (BWR) z układem Telink TLSR8359. Łączy się bezpośrednio z Zigbee2MQTT i ZHA bez firmowych bramek, oferując 5 wbudowanych układów ekranu (w tym generator kodów QR i wykresy), 24 ikony, wielojęzyczne czcionki UTF-8 z polskimi znakami, powiadomienia diodą RGB, wyzwalacz NFC po zbliżeniu telefonu, aktualizacje Zigbee OTA oraz gotowe blueprinty dla Home Assistant. Dokumentacja na Hackaday.io oraz wątek na forum Home Assistant Community.</summary>
+    <summary>Otwarte oprogramowanie Zigbee 3.0 dla 1.54"/1.60" etykiet cenowych e-paper Hanshow (Nebular 154 BWRY, Nebular 154R-N BWR, Stellar Pro-154R-N, Polaris Pro-160SQ-NP na układzie TLSR8359), zamieniające je w lokalne wyświetlacze dla Home Assistant i Zigbee2MQTT bez chmury i bramek producenta. Wierszowy silnik renderowania bez bufora ramki (poniżej 32 KB retention RAM) oferuje 5 układów z wbudowanym generatorem QR i wykresów, obrót ekranu, akcje po zbliżeniu telefonu NFC, powiadomienia LED RGB, aktualizacje Zigbee OTA oraz narzędzia do odblokowania pamięci flash przez RP2040. Projekt opisały serwisy Hackster.io, koennig.de i MechaNoticias, a dokumentacja i dyskusja dostępne są na Hackaday.io oraz w Home Assistant Community.</summary>
   </entry>
   <entry>
     <id>tag:steanlab.github.io,2026-12-09:projects/proj_libres3lite_https_github_com_title</id>

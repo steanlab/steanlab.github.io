@@ -141,6 +141,16 @@ sections:
     url: https://noticias.mechatronicstore.cl/robotica/zbee154-convierte-etiquetas-de-precio-e-paper-en-pantallas-zigbee
     links:
     - {label: ARCHIVE.IS, type: archive_is, url: 'https://archive.is/G9c6U'}
+- title: SOTH.PL
+  level: 1
+  entries:
+  - title: Oprogramowanie ZBee154 zamienia elektroniczne etykiety cenowe Hanshow w wyświetlacze Zigbee
+    url: https://soth.pl/news/oprogramowanie-zbee154-zamienia-elektroniczne-etykiety-cenowe-hanshow-w-wyswietlacze-zigbee
+    links:
+    - {label: WEBARCHIVE, type: web_archive, url: 'https://web.archive.org/web/20261214045826/https://soth.pl/news/oprogramowanie-zbee154-zamienia-elektroniczne-etykiety-cenowe-hanshow-w-wyswietlacze-zigbee'}
+    - {label: archive.is (en), type: archive_is, url: 'https://archive.is/jqHvG'}
+    - {label: webarchive, type: web_archive, url: 'https://web.archive.org/web/20261214045826/https://soth.pl/news/oprogramowanie-zbee154-zamienia-elektroniczne-etykiety-cenowe-hanshow-w-wyswietlacze-zigbee'}
+    - {label: ARCHIVE.IS, type: archive_is, url: 'https://archive.ph/VIrQZ'}
 - title: Наша Ніва
   level: 1
   entries:

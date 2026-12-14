@@ -30,6 +30,7 @@ body:
     - Electronics For You (EFY)
     - Le Bien Heureux
     - MechaNoticias
+    - SOTH.PL
     - Наша Ніва
     - Беларускае радыё Рацыя
     - Белсат
@@ -139,6 +140,7 @@ body:
     - Electronics For You (EFY)
     - Le Bien Heureux
     - MechaNoticias
+    - SOTH.PL
     - Наша Ніва
     - Беларускае радыё Рацыя
     - Белсат
@@ -183,4 +185,4 @@ body:
     - Ходорковский LIVE
     - Авторский проект Николая Халезина «Перетрем с Халезиным»
     - Авторский проект Александра Ивулина «ЧестнОК-LIVE»
-    default: 55
+    default: 56

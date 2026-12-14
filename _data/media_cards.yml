@@ -1,6 +1,6 @@
 # Собирается автоматически: python3 tools/make_latest.py (его вызывает tools/add_item.py).
 # Руками не править.
-total: 447
+total: 448
 langs:
 - code: be
   count: 237
@@ -10,9 +10,9 @@ langs:
   count: 19
 - code: uk
   count: 4
-- code: fr
-  count: 1
 - code: pl
+  count: 2
+- code: fr
   count: 1
 outlets:
 - name: Белсат
@@ -105,6 +105,8 @@ outlets:
   count: 1
 - name: RFE/RL
   count: 1
+- name: SOTH.PL
+  count: 1
 - name: Thinktanks
   count: 1
 - name: VoiceOfBelarus
@@ -128,6 +130,27 @@ outlets:
 - name: ЭХО Новости
   count: 1
 cards:
+- date: '2026-12-14'
+  approx: false
+  outlet: SOTH.PL
+  title: Oprogramowanie ZBee154 zamienia elektroniczne etykiety cenowe Hanshow w wyświetlacze Zigbee
+  url: https://soth.pl/news/oprogramowanie-zbee154-zamienia-elektroniczne-etykiety-cenowe-hanshow-w-wyswietlacze-zigbee
+  lang: pl
+  audio: false
+  search: oprogramowanie zbee154 zamienia elektroniczne etykiety cenowe hanshow w wyświetlacze zigbee soth.pl
+  links:
+  - kind: web_archive
+    label: ''
+    url: https://web.archive.org/web/20261214045826/https://soth.pl/news/oprogramowanie-zbee154-zamienia-elektroniczne-etykiety-cenowe-hanshow-w-wyswietlacze-zigbee
+  - kind: archive_is
+    label: ''
+    url: https://archive.is/jqHvG
+  - kind: web_archive
+    label: ''
+    url: https://web.archive.org/web/20261214045826/https://soth.pl/news/oprogramowanie-zbee154-zamienia-elektroniczne-etykiety-cenowe-hanshow-w-wyswietlacze-zigbee
+  - kind: archive_is
+    label: ''
+    url: https://archive.ph/VIrQZ
 - date: '2026-12-11'
   approx: false
   outlet: MechaNoticias

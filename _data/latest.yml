@@ -1,5 +1,11 @@
 # Собирается автоматически: python3 tools/make_latest.py (его вызывает tools/add_item.py).
 # Руками не править.
+- date: '2026-12-14'
+  approx: false
+  kind: media
+  section: SOTH.PL
+  title: Oprogramowanie ZBee154 zamienia elektroniczne etykiety cenowe Hanshow w wyświetlacze Zigbee
+  url: https://soth.pl/news/oprogramowanie-zbee154-zamienia-elektroniczne-etykiety-cenowe-hanshow-w-wyswietlacze-zigbee
 - date: '2026-12-11'
   approx: false
   kind: media
@@ -42,9 +48,3 @@
   section: Le Bien Heureux
   title: Une étiquette de rayon devient un cadre photo à encre électronique, au prix d’un aller simple
   url: https://lebienheureux.be/2026/11/pin16-etiquette-rayon-cadre-photo-encre-electronique/
-- date: '2026-11-30'
-  approx: false
-  kind: media
-  section: Hackaday.io
-  title: E-Paper Price Tags Become Picture Frames
-  url: https://hackaday.com/2026/11/20/e-paper-price-tags-become-picture-frames/

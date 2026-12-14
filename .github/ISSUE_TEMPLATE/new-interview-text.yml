@@ -31,6 +31,7 @@ body:
     - Le Bien Heureux
     - MechaNoticias
     - SOTH.PL
+    - LockerGnome
     - Наша Ніва
     - Беларускае радыё Рацыя
     - Белсат
@@ -135,6 +136,7 @@ body:
     - Le Bien Heureux
     - MechaNoticias
     - SOTH.PL
+    - LockerGnome
     - Наша Ніва
     - Беларускае радыё Рацыя
     - Белсат
@@ -179,4 +181,4 @@ body:
     - Ходорковский LIVE
     - Авторский проект Николая Халезина «Перетрем с Халезиным»
     - Авторский проект Александра Ивулина «ЧестнОК-LIVE»
-    default: 56
+    default: 57

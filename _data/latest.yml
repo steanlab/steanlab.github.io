@@ -3,6 +3,12 @@
 - date: '2026-12-14'
   approx: false
   kind: media
+  section: LockerGnome
+  title: LibreS3Lite Evicts the Cloud From Picooc S3 Lite Smart Scales and Turns Them Into Local Home Assistant Gear
+  url: https://lockergnome.com/libres3lite-evicts-cloud-picooc-s3-lite-smart-scales/
+- date: '2026-12-14'
+  approx: false
+  kind: media
   section: SOTH.PL
   title: Oprogramowanie ZBee154 zamienia elektroniczne etykiety cenowe Hanshow w wyświetlacze Zigbee
   url: https://soth.pl/news/oprogramowanie-zbee154-zamienia-elektroniczne-etykiety-cenowe-hanshow-w-wyswietlacze-zigbee
@@ -42,9 +48,3 @@
   section: Malanka Media
   title: Пожар на российском секретном ядерном объекте в Сарове | Malanka Media - Итоги недели
   url: https://www.youtube.com/watch?v=HtiaGpVZEgI
-- date: '2026-12-01'
-  approx: false
-  kind: media
-  section: Le Bien Heureux
-  title: Une étiquette de rayon devient un cadre photo à encre électronique, au prix d’un aller simple
-  url: https://lebienheureux.be/2026/11/pin16-etiquette-rayon-cadre-photo-encre-electronique/

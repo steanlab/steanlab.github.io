@@ -13,6 +13,16 @@
   ],
   "items": [
     {
+      "id": "tag:steanlab.github.io,2026-12-16:projects/proj_zbee213_title",
+      "url": "https://github.com/steanlab/ZBee213",
+      "title": "Zbee213",
+      "date_published": "2026-12-16T00:00:00Z",
+      "tags": [
+        "Проект"
+      ],
+      "summary": "Открытая прошивка Zigbee 3.0, превращающая б/у 2,13-дюймовые (250×122 BWR) электронные ценники Hanshow (Stellar Pro-213R-N, Stellar-M3N@ и Stellar-MN@ на базе TLSR8359) в нативные дисплеи для Home Assistant (ZHA) и Zigbee2MQTT без облака, BLE-шлюзов и сторонних хабов. Поддерживает все аппаратные ревизии экранов (включая проблемные партии с «пустым экраном») и включает 7 макетов (адаптивные дашборды на 4 плитки, сенсоры, уведомления, графики, локальную генерацию QR-кодов, классический режим и произвольные изображения), поворот экрана, 32 иконки, мультиязычные UTF-8 шрифты, NFC-триггеры, защиту от просадки батареек, Zigbee OTA, утилиты разблокировки и автоопределения для RP2040 и 3D-модель беспаечного pogo-стенда. Проект описан на Hackaday.io, Hackster.io и в r/homeassistant, а исходный код, конвертер Z2M, квирк ZHA и YAML-блюпринты для HA доступны на GitHub."
+    },
+    {
       "id": "https://lockergnome.com/libres3lite-evicts-cloud-picooc-s3-lite-smart-scales/",
       "url": "https://lockergnome.com/libres3lite-evicts-cloud-picooc-s3-lite-smart-scales/",
       "title": "LibreS3Lite Evicts the Cloud From Picooc S3 Lite Smart Scales and Turns Them Into Local Home Assistant Gear",

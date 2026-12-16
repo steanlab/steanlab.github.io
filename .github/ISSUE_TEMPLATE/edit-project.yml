@@ -37,6 +37,7 @@ body:
     - pin16
     - LibreS3Lite
     - Zbee154
+    - Zbee213
     default: 0
   validations:
     required: true

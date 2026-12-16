@@ -111,3 +111,14 @@
   shot_alt_key: proj_zbee154_shot
   shot_w: 800
   shot_h: 400
+- title_key: proj_zbee213_title
+  text_key: proj_zbee213_text
+  added: '2026-12-16'
+  group: hardware
+  external: true
+  url: https://github.com/steanlab/ZBee213
+  shot_smooth: true
+  shot: /images/projects/zbee213.jpg
+  shot_alt_key: proj_zbee213_shot
+  shot_w: 800
+  shot_h: 400

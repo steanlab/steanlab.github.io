@@ -3,10 +3,19 @@
   <id>https://steanlab.github.io/feed.xml</id>
   <title>Siarhei Besarab: Latest additions</title>
   <subtitle>New interviews, publications and projects on the site</subtitle>
-  <updated>2026-12-14T00:00:00Z</updated>
+  <updated>2026-12-16T00:00:00Z</updated>
   <link rel="self" type="application/atom+xml" href="https://steanlab.github.io/feed.xml"/>
   <link rel="alternate" type="text/html" href="https://steanlab.github.io/"/>
   <author><name>Siarhei Besarab</name><uri>https://steanlab.github.io/</uri></author>
+  <entry>
+    <id>tag:steanlab.github.io,2026-12-16:projects/proj_zbee213_title</id>
+    <title>Zbee213</title>
+    <link rel="alternate" href="https://github.com/steanlab/ZBee213"/>
+    <updated>2026-12-16T00:00:00Z</updated>
+    <published>2026-12-16T00:00:00Z</published>
+    <category term="Project"/>
+    <summary>Open-source Zigbee 3.0 firmware turning surplus 2.13" (250×122 3-color BWR) Hanshow e-paper price tags (Stellar Pro-213R-N, Stellar-M3N@, and Stellar-MN@ on TLSR8359) into native Home Assistant (ZHA) and Zigbee2MQTT displays with no cloud, BLE gateways, or proprietary hubs. Supports all panel revisions (including previously "blank-screen" batches) and packs 7 layouts (adaptive 4-tile dashboards, sensors, alerts, charts, on-device QR codes, classic text, and custom images), screen rotation, 32 icons, multilingual UTF-8 fonts, NFC tap triggers, battery brownout protection, Zigbee OTA, RP2040 flash unlock and auto-detect tools, and a 3D-printed solderless pogo-pin jig. Documented on Hackaday.io, Hackster.io, and in r/homeassistant, with source code, Z2M converter, ZHA quirk, and Home Assistant YAML blueprints on GitHub.</summary>
+  </entry>
   <entry>
     <id>https://lockergnome.com/libres3lite-evicts-cloud-picooc-s3-lite-smart-scales/</id>
     <title>LibreS3Lite Evicts the Cloud From Picooc S3 Lite Smart Scales and Turns Them Into Local Home Assistant Gear</title>

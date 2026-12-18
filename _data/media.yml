@@ -167,6 +167,11 @@ sections:
     links:
     - {label: WEBARCHIVE, type: web_archive, url: 'https://web.archive.org/web/20261218020229/https://koennig.de/zbee154-alte-preisschilder-als-zigbee-anzeige-mit-grenzen/'}
     - {label: ARCHIVE.IS, type: archive_is, url: 'https://archive.is/N4WES'}
+  - title: 'ZBee213: Preisschilder werden Displays für Home Assistant'
+    url: https://koennig.de/zbee213-preisschilder-werden-displays-fuer-home-assistant/
+    links:
+    - {label: WEBARCHIVE, type: web_archive, url: 'https://web.archive.org/web/20261218015925/https://koennig.de/zbee213-preisschilder-werden-displays-fuer-home-assistant/'}
+    - {label: ARCHIVE.IS, type: archive_is, url: 'https://archive.is/tPazI'}
 - title: Наша Ніва
   level: 1
   entries:

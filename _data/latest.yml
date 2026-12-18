@@ -4,6 +4,12 @@
   approx: false
   kind: media
   section: Koennig.de
+  title: 'ZBee213: Preisschilder werden Displays für Home Assistant'
+  url: https://koennig.de/zbee213-preisschilder-werden-displays-fuer-home-assistant/
+- date: '2026-12-18'
+  approx: false
+  kind: media
+  section: Koennig.de
   title: 'ZBee154: Alte Preisschilder als Zigbee-Anzeige – mit Grenzen'
   url: https://koennig.de/zbee154-alte-preisschilder-als-zigbee-anzeige-mit-grenzen/
 - date: '2026-12-14'
@@ -42,9 +48,3 @@
   section: Белсат
   title: На народную прэмію беларускім навукоўцам намінавалі пяць чалавек і метэорную сетку. Галасаванне пачалося
   url: https://belsat.eu/96935163/bizon-higs
-- date: '2026-12-09'
-  approx: false
-  kind: media
-  section: Electronics For You (EFY)
-  title: New Firmware Keeps A Smart Scale Off The Cloud
-  url: https://www.electronicsforu.com/news/new-firmware-keeps-a-smart-scale-off-the-cloud

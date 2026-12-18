@@ -159,6 +159,14 @@ sections:
     links:
     - {label: WEBARCHIVE, type: web_archive, url: 'https://web.archive.org/web/20261214221632/https://lockergnome.com/libres3lite-evicts-cloud-picooc-s3-lite-smart-scales/'}
     - {label: ARCHIVE.IS, type: archive_is, url: 'https://archive.is/NZNeP'}
+- title: Koennig.de
+  level: 1
+  entries:
+  - title: 'ZBee154: Alte Preisschilder als Zigbee-Anzeige – mit Grenzen'
+    url: https://koennig.de/zbee154-alte-preisschilder-als-zigbee-anzeige-mit-grenzen/
+    links:
+    - {label: WEBARCHIVE, type: web_archive, url: 'https://web.archive.org/web/20261218020229/https://koennig.de/zbee154-alte-preisschilder-als-zigbee-anzeige-mit-grenzen/'}
+    - {label: ARCHIVE.IS, type: archive_is, url: 'https://archive.is/N4WES'}
 - title: Наша Ніва
   level: 1
   entries:

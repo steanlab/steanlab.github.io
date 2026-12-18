@@ -32,6 +32,7 @@ body:
     - MechaNoticias
     - SOTH.PL
     - LockerGnome
+    - Koennig.de
     - Наша Ніва
     - Беларускае радыё Рацыя
     - Белсат
@@ -137,6 +138,7 @@ body:
     - MechaNoticias
     - SOTH.PL
     - LockerGnome
+    - Koennig.de
     - Наша Ніва
     - Беларускае радыё Рацыя
     - Белсат
@@ -181,4 +183,4 @@ body:
     - Ходорковский LIVE
     - Авторский проект Николая Халезина «Перетрем с Халезиным»
     - Авторский проект Александра Ивулина «ЧестнОК-LIVE»
-    default: 57
+    default: 58

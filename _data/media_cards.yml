@@ -1,13 +1,13 @@
 # Собирается автоматически: python3 tools/make_latest.py (его вызывает tools/add_item.py).
 # Руками не править.
-total: 449
+total: 450
 langs:
 - code: be
   count: 237
 - code: ru
   count: 185
 - code: en
-  count: 20
+  count: 21
 - code: uk
   count: 4
 - code: pl
@@ -91,6 +91,8 @@ outlets:
   count: 1
 - name: Inertia.pl
   count: 1
+- name: Koennig.de
+  count: 1
 - name: Le Bien Heureux
   count: 1
 - name: LockerGnome
@@ -132,6 +134,21 @@ outlets:
 - name: ЭХО Новости
   count: 1
 cards:
+- date: '2026-12-18'
+  approx: false
+  outlet: Koennig.de
+  title: 'ZBee154: Alte Preisschilder als Zigbee-Anzeige – mit Grenzen'
+  url: https://koennig.de/zbee154-alte-preisschilder-als-zigbee-anzeige-mit-grenzen/
+  lang: en
+  audio: false
+  search: 'zbee154: alte preisschilder als zigbee-anzeige – mit grenzen koennig.de'
+  links:
+  - kind: web_archive
+    label: ''
+    url: https://web.archive.org/web/20261218020229/https://koennig.de/zbee154-alte-preisschilder-als-zigbee-anzeige-mit-grenzen/
+  - kind: archive_is
+    label: ''
+    url: https://archive.is/N4WES
 - date: '2026-12-14'
   approx: false
   outlet: LockerGnome

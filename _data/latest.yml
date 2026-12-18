@@ -1,5 +1,11 @@
 # Собирается автоматически: python3 tools/make_latest.py (его вызывает tools/add_item.py).
 # Руками не править.
+- date: '2026-12-18'
+  approx: false
+  kind: media
+  section: Koennig.de
+  title: 'ZBee154: Alte Preisschilder als Zigbee-Anzeige – mit Grenzen'
+  url: https://koennig.de/zbee154-alte-preisschilder-als-zigbee-anzeige-mit-grenzen/
 - date: '2026-12-14'
   approx: false
   kind: media
@@ -42,9 +48,3 @@
   section: Electronics For You (EFY)
   title: New Firmware Keeps A Smart Scale Off The Cloud
   url: https://www.electronicsforu.com/news/new-firmware-keeps-a-smart-scale-off-the-cloud
-- date: '2026-12-06'
-  approx: false
-  kind: media
-  section: Malanka Media
-  title: Пожар на российском секретном ядерном объекте в Сарове | Malanka Media - Итоги недели
-  url: https://www.youtube.com/watch?v=HtiaGpVZEgI

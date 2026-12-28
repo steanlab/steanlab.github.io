@@ -1,5 +1,11 @@
 # Собирается автоматически: python3 tools/make_latest.py (его вызывает tools/add_item.py).
 # Руками не править.
+- date: '2026-12-28'
+  approx: false
+  kind: media
+  section: LockerGnome
+  title: ZBee213 Turns Surplus Hanshow Price Tags Into Home Assistant Zigbee Displays by Fixing the Pin That Plays Dead
+  url: https://lockergnome.com/zbee213-hanshow-price-tags-home-assistant-zigbee-displays/
 - date: '2026-12-18'
   approx: false
   kind: media
@@ -42,9 +48,3 @@
   section: Новы Час Online
   title: '«Бізон Гіґс-2026»: хто з беларускіх навукоўцаў прэтэндуе на прэмію'
   url: https://novychas.online/hramadstva/bizon-hi-s-2026-hto-z-belaruskih-navukoucau-pre
-- date: '2026-12-09'
-  approx: false
-  kind: media
-  section: Белсат
-  title: На народную прэмію беларускім навукоўцам намінавалі пяць чалавек і метэорную сетку. Галасаванне пачалося
-  url: https://belsat.eu/96935163/bizon-higs

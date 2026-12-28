@@ -1,13 +1,13 @@
 # Собирается автоматически: python3 tools/make_latest.py (его вызывает tools/add_item.py).
 # Руками не править.
-total: 451
+total: 452
 langs:
 - code: be
   count: 237
 - code: ru
   count: 185
 - code: en
-  count: 22
+  count: 23
 - code: uk
   count: 4
 - code: pl
@@ -65,6 +65,8 @@ outlets:
   count: 2
 - name: Koennig.de
   count: 2
+- name: LockerGnome
+  count: 2
 - name: Petitions.by
   count: 2
 - name: Voice of America
@@ -94,8 +96,6 @@ outlets:
 - name: Inertia.pl
   count: 1
 - name: Le Bien Heureux
-  count: 1
-- name: LockerGnome
   count: 1
 - name: MechaNoticias
   count: 1
@@ -134,6 +134,18 @@ outlets:
 - name: ЭХО Новости
   count: 1
 cards:
+- date: '2026-12-28'
+  approx: false
+  outlet: LockerGnome
+  title: ZBee213 Turns Surplus Hanshow Price Tags Into Home Assistant Zigbee Displays by Fixing the Pin That Plays Dead
+  url: https://lockergnome.com/zbee213-hanshow-price-tags-home-assistant-zigbee-displays/
+  lang: en
+  audio: false
+  search: zbee213 turns surplus hanshow price tags into home assistant zigbee displays by fixing the pin that plays dead lockergnome
+  links:
+  - kind: archive_is
+    label: ''
+    url: https://archive.is/okrdr
 - date: '2026-12-18'
   approx: false
   outlet: Koennig.de

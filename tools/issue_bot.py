@@ -8,6 +8,7 @@
   * Новое интервью или комментарий в СМИ (текстовое) -> _data/media.yml
   * Новое интервью или комментарий в СМИ (видео)     -> _data/media.yml (YouTube + Odysee)
   * Новая публикация                                 -> _data/publications.yml
+  * Пакетное добавление                              -> _data/media.yml или _data/publications.yml
   * Новый проект                                     -> _data/projects.yml + _data/i18n.yml
   * Изменить или удалить проект                      -> _data/projects.yml + _data/i18n.yml
   * Изменить или удалить интервью/публикацию         -> _data/media.yml / _data/publications.yml
@@ -53,6 +54,10 @@ YES, NO = "Да", "Нет"
 NO_MARK = "без метки"
 MARK_SEP = " — "
 NO_RESPONSE = "_No response_"
+
+# Поля формы «Пакетное добавление»
+F_BATCH_KIND = "Куда добавлять"
+F_BATCH_ITEMS = "Список ссылок (по одной на строку)"
 
 # Поля формы «Новый проект»
 F_PROJ_GROUP = "Раздел страницы проектов"
@@ -132,6 +137,13 @@ FORMS = {
         "prefix": "[Публикация] ",
         "label": "new-publication",
     },
+    "batch": {
+        "file": "new-batch.yml",
+        "data": "media",
+        "name": "Пакетное добавление",
+        "prefix": "[Пакет] ",
+        "label": "new-batch",
+    },
     "projects": {
         "file": "new-project.yml",
         "data": "projects",
@@ -168,6 +180,7 @@ LINK_URL_OK = re.compile(r"^(https?://[^\s<>\"'\[\]{}|\\^`]+|/_posts/files/[^\s<
 LABEL_OK = re.compile(r"^[A-Za-z0-9А-Яа-яЁёІіЎў .\-_()]{1,30}$")
 RETRY_CMD = re.compile(r"^\s*/?(?:retry|rerun|повтор)\b", re.I)
 DELETE_CMD = re.compile(r"^\s*/?(?:delete|remove|удалить)\b", re.I)
+TRACKING_PARAMS = {"fbclid", "gclid", "yclid", "mc_cid", "mc_eid"}
 
 CHANNELS_FILE = "_data/channels.yml"
 CHANNELS_HEADER = "# Соответствие YouTube-каналов разделам (заполняется автоматически tools/issue_bot.py).\n"
@@ -214,6 +227,34 @@ def load_marks(root):
 
 def mark_options(marks):
     return [NO_MARK] + ["%s%s%s" % (m["code"], MARK_SEP, m["name"]) for m in marks]
+
+
+def build_batch_form(root):
+    cfg = FORMS["batch"]
+    marks = load_marks(root)
+    body = [
+        {"type": "markdown", "attributes": {
+            "value": "Поле **Add a title** выше менять не нужно — оставьте `%s` как есть, бот сам переименует задачу.\n\n"
+                     "Вставьте по одной записи на строку. Поддерживаются форматы:\n"
+                     "- `https://...` — раздел и заголовок определятся автоматически\n"
+                     "- `https://... | https://archive.is/...` — с готовой ссылкой на archive.today (и/или `https://odysee.com/...`)\n"
+                     "- `https://... | Название раздела` — указать существующий раздел явно (для YouTube без привязки или нового сайта)\n"
+                     "- `https://... | Название раздела | Заголовок материала` — задать и раздел, и свой заголовок (`-` вместо раздела оставит автоопределение)\n\n"
+                     "При ошибке в одной строке остальные всё равно добавятся; после исправления задачи ответьте `/retry`." % cfg["prefix"].strip() + BUILD_NOTE}},
+        {"type": "dropdown", "id": "kind", "attributes": {
+            "label": F_BATCH_KIND, "options": [KIND_MEDIA, KIND_PUB], "default": 0}},
+        {"type": "textarea", "id": "items", "attributes": {
+            "label": F_BATCH_ITEMS,
+            "description": "По одной ссылке (или URL | параметры) на строку.",
+            "placeholder": "https://..."},
+         "validations": {"required": True}},
+        {"type": "dropdown", "id": "wayback", "attributes": {
+            "label": F_ARCHIVE, "options": [YES, NO], "default": 0}},
+        {"type": "dropdown", "id": "mark", "attributes": {
+            "label": F_EE_MARK, "options": mark_options(marks), "default": 0}},
+    ]
+    return {"name": cfg["name"], "description": "Добавить сразу несколько интервью или публикаций одним списком",
+            "title": cfg["prefix"], "labels": [cfg["label"]], "body": body}
 
 
 def build_project_form():
@@ -429,6 +470,8 @@ def all_forms(root):
             form = build_entry_edit_form(root)
         elif fk == "project_edit":
             form = build_project_edit_form(root)
+        elif fk == "batch":
+            form = build_batch_form(root)
         elif dk == "projects":
             form = build_project_form()
         else:
@@ -493,6 +536,17 @@ def clean_matched_url(u):
     while u.endswith(")") and u.count(")") > u.count("("):
         u = u[:-1].rstrip(".,;:!?")
     return u
+
+
+def strip_tracking(url):
+    p = urllib.parse.urlsplit(url)
+    if not p.query:
+        return url
+    qs = urllib.parse.parse_qsl(p.query, keep_blank_values=True)
+    kept = [(k, v) for k, v in qs if not k.lower().startswith("utm_") and k.lower() not in TRACKING_PARAMS]
+    if len(kept) == len(qs):
+        return url
+    return urllib.parse.urlunsplit((p.scheme, p.netloc, p.path, urllib.parse.urlencode(kept), p.fragment))
 
 
 def extract_archive_url(text):
@@ -567,7 +621,7 @@ def fetch_youtube_oembed(url, opener=None, timeout=10):
     return {"title": t or None, "author_url": data.get("author_url") or "", "author_name": data.get("author_name") or ""}
 
 
-def infer_section_by_url(root, key, url, yt_meta=None):
+def infer_section_by_url(root, key, url, yt_meta=None, data=None):
     if is_youtube(url):
         ch = norm_channel((yt_meta or {}).get("author_url"))
         if not ch:
@@ -581,10 +635,11 @@ def infer_section_by_url(root, key, url, yt_meta=None):
     host = norm_host(url)
     if not host or host in SHARED_HOSTS:
         return None
-    with open(os.path.join(root, T.DATA[key]), encoding="utf-8") as f:
-        d = yaml.safe_load(f)
+    if data is None:
+        with open(os.path.join(root, T.DATA[key]), encoding="utf-8") as f:
+            data = yaml.safe_load(f)
     hits = set()
-    for s in d["sections"]:
+    for s in data["sections"]:
         for e in s["entries"]:
             u = e.get("url")
             if u and norm_host(u) == host:
@@ -669,6 +724,8 @@ def validate(f, root=None):
 
 
 def find_form_key(root, f, labels, issue_title=""):
+    if F_BATCH_ITEMS in f and F_BATCH_KIND in f:
+        return "batch"
     if F_PROJ_DESC in f and F_PROJ_TITLE in f:
         return "projects"
     if F_ODYSEE in f:
@@ -1175,6 +1232,291 @@ def handle_project_issue(ev, root, wayback):
     return r
 
 
+# ------------------------------------------------------------ пакетное добавление
+def parse_batch_line(line, ci_sections, root=None):
+    """Разбирает строку вида `URL [| Раздел] [| Заголовок] [| archive.is] [| odysee] [| webarchive] [| LABEL=URL]`."""
+    raw_parts = [p.strip() for p in line.split("|") if p.strip()]
+    head_tokens = raw_parts[0].split()
+    url = clean_matched_url(head_tokens[0])
+    if not URL_OK.match(url) or len(url) > 2000 or not balanced(url, "(", ")"):
+        raise ValueError("некорректный адрес: «%s»" % raw_parts[0][:80])
+    url = strip_tracking(url)
+    rest = head_tokens[1:] + raw_parts[1:]
+
+    arch, odysee, wb, extra_links, text_parts = None, None, None, [], []
+    for part in rest:
+        if extract_archive_url(part) == clean_matched_url(part):
+            arch = clean_matched_url(part)
+        elif extract_odysee_url(part) == clean_matched_url(part):
+            odysee = clean_matched_url(part)
+        elif extract_webarchive_url(part) == clean_matched_url(part):
+            wb = clean_matched_url(part)
+        elif "=" in part and not URL_OK.match(part):
+            label, _, lurl = part.partition("=")
+            label, lurl = label.strip(), lurl.strip()
+            if not LABEL_OK.match(label) or not LINK_URL_OK.match(lurl) or not balanced(lurl, "(", ")"):
+                raise ValueError("дополнительная ссылка не разобрана: «%s»" % part[:80])
+            if lurl.startswith("/_posts/files/"):
+                if ".." in lurl.split("/") or (root is not None and not os.path.isfile(os.path.join(root, lurl.lstrip("/")))):
+                    raise ValueError("файл «%s» не найден в _posts/files/" % lurl[:80])
+            extra_links.append((label, lurl))
+        else:
+            text_parts.append(part)
+
+    sec_override, title_override = None, None
+    if len(text_parts) == 1:
+        tp = text_parts[0]
+        if tp != "-":
+            if tp.casefold() in ci_sections:
+                sec_override = ci_sections[tp.casefold()]
+            else:
+                raise ValueError("раздел «%s» не найден (для своего заголовка без смены раздела пишите `URL | - | Заголовок`)" % tp[:60])
+    elif len(text_parts) == 2:
+        sec_raw, title_override = text_parts[0], text_parts[1]
+        if sec_raw != "-":
+            if sec_raw.casefold() in ci_sections:
+                sec_override = ci_sections[sec_raw.casefold()]
+            else:
+                raise ValueError("раздел «%s» не найден" % sec_raw[:60])
+    elif len(text_parts) > 2:
+        raise ValueError("слишком много текстовых полей через «|»")
+
+    return {
+        "url": url,
+        "section": sec_override,
+        "title": title_override,
+        "arch": arch,
+        "odysee": odysee,
+        "wb": wb,
+        "extra": extra_links,
+    }
+
+
+def attach_links_to_entry(e, used, pairs):
+    """Прикрепляет новые (label, url) к существующей записи e, обновляя used. Возвращает список добавленных меток."""
+    entry_urls = {l["url"] for l in e.get("links", []) if "url" in l}
+    entry_keys = {T.url_key(u) for u in entry_urls}
+    added = []
+    for label, lurl in pairs:
+        if lurl in entry_urls or T.url_key(lurl) in entry_keys or lurl in used or T.url_key(lurl) in used:
+            continue
+        e.setdefault("links", []).append(T.make_link(label, lurl))
+        entry_urls.add(lurl)
+        entry_keys.add(T.url_key(lurl))
+        used.add(lurl)
+        used.add(T.url_key(lurl))
+        added.append(label)
+    return added
+
+
+def handle_batch_issue(ev, root, wayback, fetch_title=fetch_page_title):
+    r = Result()
+    f = parse_body(ev["issue"].get("body"))
+    key = "publications" if (f.get(F_BATCH_KIND) or "").startswith(KIND_PUB) else "media"
+    raw_lines = [l.strip() for l in (f.get(F_BATCH_ITEMS) or "").replace("\r\n", "\n").split("\n") if l.strip()]
+    if not raw_lines:
+        r.comment = "Список пуст: вставьте хотя бы одну ссылку."
+        return r
+
+    mark_raw = (f.get(F_EE_MARK) or NO_MARK).strip()
+    mark = "" if mark_raw in ("", NO_MARK) else mark_raw.split(MARK_SEP)[0].strip()
+    if mark and key != "publications":
+        r.comment = "Пакет не обработан: метки бывают только у публикаций (оставьте «без метки»)."
+        return r
+    if mark and mark not in T.MARKS:
+        r.comment = "Пакет не обработан: неизвестная метка «%s»." % mark
+        return r
+
+    want_wb = f.get(F_ARCHIVE, YES) == YES
+    d = T.load(os.path.join(root, T.DATA[key]))
+    titles = [s["title"] for s in d["sections"]]
+    ci_sections = {s.casefold(): s for s in titles}
+    sec_by_title = {s["title"]: s for s in d["sections"]}
+    used = T.all_urls(d)
+
+    added_rows, attached_rows, skipped_rows, failed_rows = [], [], [], []
+    pending_ais, new_added_urls, new_yt_channels = [], [], []
+    data_dirty = False
+
+    for line in raw_lines:
+        try:
+            item = parse_batch_line(line, ci_sections, root=root)
+            url = item["url"]
+            link_pairs = []
+            if item["wb"]:
+                link_pairs.append(("WEBARCHIVE", item["wb"]))
+            if item["arch"]:
+                link_pairs.append(("ARCHIVE.IS", item["arch"]))
+            if item["odysee"]:
+                link_pairs.append(("ODYSEE", item["odysee"]))
+            link_pairs.extend(item["extra"])
+
+            if url in used or T.url_key(url) in used:
+                e = T.find_entry(d, url)
+                if e is not None and link_pairs:
+                    attached = attach_links_to_entry(e, used, link_pairs)
+                    if attached:
+                        data_dirty = True
+                        attached_rows.append("%s (%s)" % (e.get("title") or url, ", ".join(attached)))
+                        continue
+                skipped_rows.append(url)
+                continue
+
+            yt_meta = None
+            if is_youtube(url) and fetch_title is fetch_page_title:
+                try:
+                    yt_meta = fetch_youtube_oembed(url)
+                except Exception:
+                    yt_meta = None
+
+            section = item["section"] or infer_section_by_url(root, key, url, yt_meta=yt_meta, data=d)
+            if not section:
+                raise ValueError("не удалось определить раздел по URL — укажите его через `| Название раздела`")
+
+            title = (item["title"] or "").strip()
+            if not title:
+                if yt_meta and yt_meta.get("title"):
+                    title = yt_meta["title"]
+                else:
+                    try:
+                        title = fetch_title(url) or ""
+                    except Exception:
+                        title = ""
+            if not title:
+                raise ValueError("не удалось прочитать заголовок — укажите его через `| Раздел | Заголовок`")
+            if "\n" in title or len(title) > 400 or not balanced(title, "[", "]"):
+                raise ValueError("некорректный заголовок (длинный или незакрытая «[»)")
+
+            wb_note = ""
+            if want_wb and not item["wb"]:
+                try:
+                    snap = wayback(url, access=os.environ.get("IA_ACCESS_KEY"), secret=os.environ.get("IA_SECRET_KEY"))
+                    link_pairs.insert(0, ("WEBARCHIVE", snap))
+                except Exception as e:
+                    wb_note = " (без WEBARCHIVE: %s)" % str(e)[:100]
+
+            e = {}
+            if mark:
+                e["mark"] = mark
+            e["title"], e["url"] = title, url
+            links = []
+            for label, lurl in link_pairs:
+                if lurl in used or T.url_key(lurl) in used:
+                    raise ValueError("доп. ссылка уже есть в архиве: " + lurl)
+                links.append(T.make_link(label, lurl))
+            if links:
+                e["links"] = links
+
+            sec_by_title[section]["entries"].append(e)
+            used.add(url)
+            used.add(T.url_key(url))
+            for _, lurl in link_pairs:
+                used.add(lurl)
+                used.add(T.url_key(lurl))
+
+            data_dirty = True
+            new_added_urls.append(url)
+            if yt_meta:
+                new_yt_channels.append((yt_meta, section))
+            added_rows.append("%s → «%s»%s" % (section, title, wb_note))
+            if not item["arch"]:
+                pending_ais.append((title, url))
+        except (ValueError, SystemExit) as e:
+            failed_rows.append("`%s` — %s" % (line[:100], str(e).split("\n")[0]))
+
+    if data_dirty:
+        src = "_posts/2014-3-2-interview.md" if key == "media" else "_posts/2014-3-3-bibliography.md"
+        T.self_check(d, src)
+        A.write(os.path.join(root, T.DATA[key]), A.dump_yaml(d, src))
+        for u in new_added_urls:
+            T.mark_added(root, u)
+        for yt_meta, sec in new_yt_channels:
+            record_youtube_channel(root, key, yt_meta, sec)
+        T.ML.regenerate(root)
+        r.changed = True
+
+    r.close = bool(r.changed and not failed_rows and not pending_ais)
+    r.issue_title = format_issue_title(FORMS["batch"]["prefix"], "+%d" % len(added_rows), T.DATA[key])
+    r.commit = "Пакетное добавление: +%d (%s)" % (len(added_rows), T.DATA[key])
+
+    parts = ["Итог пакетной обработки (`%s`): добавлено **%d**, дополнено **%d**, уже было **%d**, ошибок **%d**." % (
+        T.DATA[key], len(added_rows), len(attached_rows), len(skipped_rows), len(failed_rows))]
+    if added_rows:
+        parts.append("**Добавлено:**\n" + "\n".join("- " + x for x in added_rows))
+    if attached_rows:
+        parts.append("**Дополнено ссылками:**\n" + "\n".join("- " + x for x in attached_rows))
+    if skipped_rows:
+        parts.append("**Уже в архиве (пропущено):**\n" + "\n".join("- " + x for x in skipped_rows))
+    if failed_rows:
+        parts.append("**Ошибки (исправьте эти строки в описании задачи и ответьте `/retry`):**\n" + "\n".join("- " + x for x in failed_rows))
+    if pending_ais:
+        ais_lines = ["**archive.today (по клику):**"]
+        for t, u in pending_ais:
+            ais_lines.append("- [%s](%s) (`%s`)" % (t[:70], T.archive_today_link(u), u))
+        ais_lines.append("\nЧтобы прикрепить ссылки позже, ответьте комментарием со строками вида `URL_статьи https://archive.is/...` (по одной на строку).")
+        parts.append("\n".join(ais_lines))
+    elif r.close:
+        parts.append("Все записи сохранены с ARCHIVE.IS, задача закрыта.")
+    r.comment = "\n\n".join(parts)
+    return r
+
+
+def handle_batch_comment(ev, root, f):
+    """Прикрепляет ссылки archive.today / Odysee / Wayback из комментария к записям пакетной задачи."""
+    r = Result()
+    key = "publications" if (f.get(F_BATCH_KIND) or "").startswith(KIND_PUB) else "media"
+    text = ev["comment"].get("body", "")
+    lines = [l.strip() for l in text.replace("\r\n", "\n").split("\n") if l.strip()]
+    d = T.load(os.path.join(root, T.DATA[key]))
+    used = T.all_urls(d)
+
+    attached_rows, failed_rows = [], []
+    data_dirty = False
+    for line in lines:
+        m = re.match(r"^(https?://[^\s|]+)", line)
+        if not m:
+            continue
+        url = strip_tracking(clean_matched_url(m.group(1)))
+        rest = line[m.end():]
+        arch = extract_archive_url(rest)
+        od = extract_odysee_url(rest)
+        wb = extract_webarchive_url(rest)
+        pairs = []
+        if wb:
+            pairs.append(("WEBARCHIVE", wb))
+        if arch:
+            pairs.append(("ARCHIVE.IS", arch))
+        if od:
+            pairs.append(("ODYSEE", od))
+        if not pairs:
+            continue
+        e = T.find_entry(d, url)
+        if e is None:
+            failed_rows.append("`%s` — запись не найдена в `%s`" % (url, T.DATA[key]))
+            continue
+        added = attach_links_to_entry(e, used, pairs)
+        if added:
+            data_dirty = True
+            attached_rows.append("%s (%s)" % (e.get("title") or url, ", ".join(added)))
+
+    if not data_dirty and not failed_rows:
+        return r
+    if data_dirty:
+        src = "_posts/2014-3-2-interview.md" if key == "media" else "_posts/2014-3-3-bibliography.md"
+        T.self_check(d, src)
+        A.write(os.path.join(root, T.DATA[key]), A.dump_yaml(d, src))
+        T.ML.regenerate(root)
+        r.changed = True
+        r.commit = "Добавлены ссылки из пакета (%s)" % T.DATA[key]
+    parts = []
+    if attached_rows:
+        parts.append("**Прикреплены ссылки:**\n" + "\n".join("- " + x for x in attached_rows))
+    if failed_rows:
+        parts.append("**Не найдено:**\n" + "\n".join("- " + x for x in failed_rows))
+    r.comment = "\n\n".join(parts)
+    return r
+
+
 # ------------------------------------------------------------------ события
 class Result:
     def __init__(self):
@@ -1195,6 +1537,8 @@ def handle_issue(ev, root, wayback, fetch_title=fetch_page_title):
     r = Result()
     issue = ev["issue"]
     f = parse_body(issue.get("body"))
+    if F_BATCH_ITEMS in f and F_BATCH_KIND in f:
+        return handle_batch_issue(ev, root, wayback, fetch_title=fetch_title)
     if F_EE_KIND in f and F_EE_URL in f:
         return handle_entry_edit(ev, root)
     if F_EDIT_PROJECT in f and F_EDIT_ACTION in f:
@@ -1208,6 +1552,10 @@ def handle_issue(ev, root, wayback, fetch_title=fetch_page_title):
         fk = find_form_key(root, f, labels, issue.get("title", ""))
         key = FORMS[fk]["data"]
         url = (f.get(F_URL) or "").strip()
+        if URL_OK.match(url):
+            url = strip_tracking(url)
+            f = dict(f)
+            f[F_URL] = url
         yt_meta = None
         if URL_OK.match(url) and is_youtube(url) and fetch_title is fetch_page_title:
             try:
@@ -1336,6 +1684,9 @@ def handle_delete(ev, root, f):
     """Комментарий `/delete` в исходной задаче интервью или публикации: убирает запись с адресом из формы."""
     r = Result()
     issue = ev["issue"]
+    if F_BATCH_ITEMS in f and F_BATCH_KIND in f:
+        r.comment = "Записи из пакета удаляются по одной через форму «%s»." % FORMS["entry_edit"]["name"]
+        return r
     if F_PROJ_TITLE in f or F_EDIT_PROJECT in f:
         r.comment = "Проекты удаляются через форму «%s»: выберите проект и действие «%s»." % (FORMS["project_edit"]["name"], ACT_DELETE)
         return r
@@ -1368,6 +1719,8 @@ def handle_comment(ev, root, wayback=T.save_wayback, fetch_title=fetch_page_titl
         return handle_issue(ev, root, wayback, fetch_title=fetch_title)
     if DELETE_CMD.match(text):
         return handle_delete(ev, root, f)
+    if F_BATCH_ITEMS in f and F_BATCH_KIND in f:
+        return handle_batch_comment(ev, root, f)
     if F_SECTION not in f or F_URL not in f:
         return r
     arch = extract_archive_url(text)

@@ -7,9 +7,13 @@ langs:
 - code: ru
   count: 185
 - code: en
-  count: 25
+  count: 21
 - code: uk
   count: 4
+- code: de
+  count: 2
+- code: es
+  count: 2
 - code: pl
   count: 2
 - code: fr
@@ -141,7 +145,7 @@ cards:
   outlet: Foro3D
   title: Siarhei Besarab convierte la etiqueta SES-imagotag V300 en un marco de fotos con Gecko Slide
   url: https://foro3d.com/2026/diciembre/siarhei-besarab-convierte-la-etiqueta-ses-imagotag-v300-en-un-marco-de.html
-  lang: en
+  lang: es
   audio: false
   search: siarhei besarab convierte la etiqueta ses-imagotag v300 en un marco de fotos con gecko slide foro3d
   links:
@@ -186,7 +190,7 @@ cards:
   outlet: Koennig.de
   title: 'ZBee213: Preisschilder werden Displays für Home Assistant'
   url: https://koennig.de/zbee213-preisschilder-werden-displays-fuer-home-assistant/
-  lang: en
+  lang: de
   audio: false
   search: 'zbee213: preisschilder werden displays für home assistant koennig.de'
   links:
@@ -201,7 +205,7 @@ cards:
   outlet: Koennig.de
   title: 'ZBee154: Alte Preisschilder als Zigbee-Anzeige – mit Grenzen'
   url: https://koennig.de/zbee154-alte-preisschilder-als-zigbee-anzeige-mit-grenzen/
-  lang: en
+  lang: de
   audio: false
   search: 'zbee154: alte preisschilder als zigbee-anzeige – mit grenzen koennig.de'
   links:
@@ -246,7 +250,7 @@ cards:
   outlet: MechaNoticias
   title: ZBee154 convierte etiquetas de precio e-paper en pantallas Zigbee
   url: https://noticias.mechatronicstore.cl/robotica/zbee154-convierte-etiquetas-de-precio-e-paper-en-pantallas-zigbee
-  lang: en
+  lang: es
   audio: false
   search: zbee154 convierte etiquetas de precio e-paper en pantallas zigbee mechanoticias
   links:

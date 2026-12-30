@@ -163,6 +163,10 @@ sections:
     url: https://lockergnome.com/zbee213-hanshow-price-tags-home-assistant-zigbee-displays/
     links:
     - {label: ARCHIVE.IS, type: archive_is, url: 'https://archive.is/okrdr'}
+  - title: Gecko-Slide Turns 5.9-Inch SES-imagotag V300 Store Price Tags Into Cloud-Free Bluetooth Slideshows
+    url: https://lockergnome.com/gecko-slide-ses-imagotag-v300-bluetooth-epaper-slideshow/
+    links:
+    - {label: ARCHIVE.IS, type: archive_is, url: 'https://archive.is/jqmw8'}
 - title: Koennig.de
   level: 1
   entries:

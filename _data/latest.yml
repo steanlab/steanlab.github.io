@@ -1,5 +1,11 @@
 # Собирается автоматически: python3 tools/make_latest.py (его вызывает tools/add_item.py).
 # Руками не править.
+- date: '2026-12-30'
+  approx: false
+  kind: media
+  section: LockerGnome
+  title: Gecko-Slide Turns 5.9-Inch SES-imagotag V300 Store Price Tags Into Cloud-Free Bluetooth Slideshows
+  url: https://lockergnome.com/gecko-slide-ses-imagotag-v300-bluetooth-epaper-slideshow/
 - date: '2026-12-28'
   approx: false
   kind: media
@@ -42,9 +48,3 @@
   section: HACKSTER.IO
   title: The Price Is Right for These Zigbee Displays
   url: https://www.hackster.io/news/the-price-is-right-for-these-zigbee-displays-355e16c6c3db
-- date: '2026-12-09'
-  approx: false
-  kind: media
-  section: Новы Час Online
-  title: '«Бізон Гіґс-2026»: хто з беларускіх навукоўцаў прэтэндуе на прэмію'
-  url: https://novychas.online/hramadstva/bizon-hi-s-2026-hto-z-belaruskih-navukoucau-pre

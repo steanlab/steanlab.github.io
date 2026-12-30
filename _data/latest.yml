@@ -3,6 +3,12 @@
 - date: '2026-12-30'
   approx: false
   kind: media
+  section: Foro3D
+  title: Siarhei Besarab convierte la etiqueta SES-imagotag V300 en un marco de fotos con Gecko Slide
+  url: https://foro3d.com/2026/diciembre/siarhei-besarab-convierte-la-etiqueta-ses-imagotag-v300-en-un-marco-de.html
+- date: '2026-12-30'
+  approx: false
+  kind: media
   section: LockerGnome
   title: Gecko-Slide Turns 5.9-Inch SES-imagotag V300 Store Price Tags Into Cloud-Free Bluetooth Slideshows
   url: https://lockergnome.com/gecko-slide-ses-imagotag-v300-bluetooth-epaper-slideshow/
@@ -42,9 +48,3 @@
   section: MechaNoticias
   title: ZBee154 convierte etiquetas de precio e-paper en pantallas Zigbee
   url: https://noticias.mechatronicstore.cl/robotica/zbee154-convierte-etiquetas-de-precio-e-paper-en-pantallas-zigbee
-- date: '2026-12-10'
-  approx: false
-  kind: media
-  section: HACKSTER.IO
-  title: The Price Is Right for These Zigbee Displays
-  url: https://www.hackster.io/news/the-price-is-right-for-these-zigbee-displays-355e16c6c3db

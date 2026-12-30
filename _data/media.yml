@@ -2128,3 +2128,10 @@ sections:
     url: https://www.youtube.com/watch?v=OWHWzmSAe0E
     links:
     - {label: ODYSEE, type: mirror, url: 'https://odysee.com/interview-siarhei-besarab-belarusian-chemist-iwulin:ee9096545804dcac2e089f164d4f3ff288d11e70'}
+- title: Foro3D
+  level: 1
+  entries:
+  - title: Siarhei Besarab convierte la etiqueta SES-imagotag V300 en un marco de fotos con Gecko Slide
+    url: https://foro3d.com/2026/diciembre/siarhei-besarab-convierte-la-etiqueta-ses-imagotag-v300-en-un-marco-de.html
+    links:
+    - {label: ARCHIVE.IS, type: archive_is, url: 'https://archive.ph/FTWrj'}

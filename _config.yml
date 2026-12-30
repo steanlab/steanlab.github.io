@@ -101,3 +101,9 @@ exclude:
   - CNAME
   - tools
   - REPORT.md
+
+defaults:
+  - scope:
+      path: "admin"
+    values:
+      sitemap: false

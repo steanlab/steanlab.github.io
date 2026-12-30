@@ -83,10 +83,13 @@ layout: default
       outlets = [].slice.call(document.querySelectorAll("#outlets .outlet")), count = document.getElementById("count"),
       empty = document.getElementById("empty"), reset = document.getElementById("reset"), cur = "", curL = "",
       langBtns = [].slice.call(document.querySelectorAll("#langs .lang-btn"));
+  function norm(s) { return String(s || "").toLowerCase().replace(/\u0451/g, "\u0435"); }
   function apply() {
-    var s = q.value.trim().toLowerCase(), n = 0;
+    var words = norm(q.value).split(/\s+/).filter(Boolean), n = 0;
     rows.forEach(function (r) {
-      var ok = (!cur || r.getAttribute("data-outlet") === cur) && (!curL || r.getAttribute("data-lang") === curL) && (!s || r.getAttribute("data-search").indexOf(s) !== -1);
+      var hay = norm(r.getAttribute("data-search"));
+      var textOk = !words.length || words.every(function (w) { return hay.indexOf(w) !== -1; });
+      var ok = (!cur || r.getAttribute("data-outlet") === cur) && (!curL || r.getAttribute("data-lang") === curL) && textOk;
       r.hidden = !ok;
       if (ok) n++;
     });

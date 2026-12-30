@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""Снимок страниц-перечней сайта в Wayback Machine после добавления записи.
+"""Снимок страниц-перечней сайта в Wayback Machine.
 
-Вызывается из .github/workflows/add-item.yml после коммита данных.
-Сначала ждёт, пока GitHub Pages опубликует именно этот коммит (иначе в архив попадёт старая версия страницы),
-затем сохраняет страницы «СМИ и интервью» и «Публикации» на всех четырёх языках (en/ru/be/pl).
+Запускается по расписанию (или вручную) из .github/workflows/snapshot.yml.
+Сохраняет страницы «СМИ и интервью», «Публикации» и «Проекты» на всех четырёх языках (en/ru/be/pl).
+Если передан --sha, сначала ждёт, пока GitHub Pages опубликует именно этот коммит.
 Ошибки не роняют workflow: итог печатается и пишется в сводку запуска (GITHUB_STEP_SUMMARY).
 
-  snapshot_pages.py --sha КОММИТ [--repo ВЛАДЕЛЕЦ/РЕПОЗИТОРИЙ] [--site https://steanlab.github.io]
+  snapshot_pages.py [--sha КОММИТ] [--repo ВЛАДЕЛЕЦ/РЕПОЗИТОРИЙ] [--site https://steanlab.github.io]
 Ключи Internet Archive берутся из IA_ACCESS_KEY и IA_SECRET_KEY (без них используется обычное сохранение без ключей).
 """
 import argparse
@@ -58,19 +58,20 @@ def wait_built(repo, sha, token, timeout=600, step=15, opener=None, sleep=time.s
 
 def main(argv=None, wayback=T.save_wayback, wait=wait_built, cdn_delay=15):
     ap = argparse.ArgumentParser()
-    ap.add_argument("--sha", required=True)
+    ap.add_argument("--sha", default="")
     ap.add_argument("--repo", default=os.environ.get("GITHUB_REPOSITORY", ""))
     ap.add_argument("--site", default=os.environ.get("SITE_URL", "https://steanlab.github.io"))
     a = ap.parse_args(argv)
     lines = []
-    try:
-        lines.append("Ожидание: " + wait(a.repo, a.sha, os.environ.get("GH_TOKEN", "")))
-        if wait is wait_built and cdn_delay:
-            time.sleep(cdn_delay)
-    except Exception as e:
-        lines.append("Снимки страниц не сделаны: %s" % e)
-        print("\n".join(lines))
-        return 0
+    if a.sha:
+        try:
+            lines.append("Ожидание: " + wait(a.repo, a.sha, os.environ.get("GH_TOKEN", "")))
+            if wait is wait_built and cdn_delay:
+                time.sleep(cdn_delay)
+        except Exception as e:
+            lines.append("Снимки страниц не сделаны: %s" % e)
+            print("\n".join(lines))
+            return 0
     access, secret = os.environ.get("IA_ACCESS_KEY"), os.environ.get("IA_SECRET_KEY")
     for url in page_urls(a.site):
         try:

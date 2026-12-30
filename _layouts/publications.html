@@ -68,17 +68,19 @@ layout: default
   var q = document.getElementById("q"), items = [].slice.call(document.querySelectorAll(".pub-item")),
       texts = [].slice.call(document.querySelectorAll(".pub-text")), secs = [].slice.call(document.querySelectorAll(".pub-sec")),
       count = document.getElementById("count"), empty = document.getElementById("empty");
+  function norm(s) { return String(s || "").toLowerCase().replace(/\u0451/g, "\u0435"); }
   function apply() {
-    var s = q.value.trim().toLowerCase(), n = 0;
+    var words = norm(q.value).split(/\s+/).filter(Boolean), hasQ = words.length > 0, n = 0;
     items.forEach(function (r) {
-      var ok = !s || r.getAttribute("data-search").indexOf(s) !== -1;
+      var hay = norm(r.getAttribute("data-search"));
+      var ok = !hasQ || words.every(function (w) { return hay.indexOf(w) !== -1; });
       r.hidden = !ok;
       if (ok) n++;
     });
-    texts.forEach(function (x) { x.hidden = !!s; });
+    texts.forEach(function (x) { x.hidden = hasQ; });
     secs.forEach(function (sec) {
       var any = sec.querySelector(".pub-item:not([hidden])");
-      sec.hidden = !!s && !any;
+      sec.hidden = hasQ && !any;
     });
     count.textContent = count.getAttribute("data-tpl").replace("{n}", n).replace("{total}", count.getAttribute("data-total"));
     empty.hidden = n !== 0;

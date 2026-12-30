@@ -1,0 +1,36 @@
+# Периодический снимок страниц-перечней сайта в Wayback Machine (см. tools/snapshot_pages.py).
+name: Snapshot archive pages
+
+on:
+  schedule:
+    - cron: "15 4 * * 0"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: read
+
+jobs:
+  snapshot:
+    if: github.event_name == 'schedule' || github.actor == github.repository_owner
+    concurrency:
+      group: archive-snapshot
+      cancel-in-progress: true
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - run: pip install "pyyaml>=6,<7"
+
+      - name: Snapshot list pages in Wayback Machine
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+          IA_ACCESS_KEY: ${{ secrets.IA_ACCESS_KEY }}
+          IA_SECRET_KEY: ${{ secrets.IA_SECRET_KEY }}
+        run: python3 tools/snapshot_pages.py

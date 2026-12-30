@@ -21,9 +21,6 @@ jobs:
       group: archive-data
       queue: max
       cancel-in-progress: false
-    outputs:
-      changed: ${{ steps.bot.outputs.changed }}
-      sha: ${{ steps.commit.outputs.sha }}
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
@@ -50,9 +47,8 @@ jobs:
       - name: Self-check templates and forms against data
         if: steps.bot.outputs.changed == 'true'
         run: python3 tools/check_templates.py
-        
+
       - name: Commit data
-        id: commit
         if: steps.bot.outputs.changed == 'true'
         run: |
           git config user.name "github-actions[bot]"
@@ -62,13 +58,10 @@ jobs:
           git add -A .github/ISSUE_TEMPLATE
           if [ -d images/projects ]; then git add images/projects; fi
           if [ -f _data/channels.yml ]; then git add _data/channels.yml; fi
-          if git diff --cached --quiet; then
-            echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
-          else
+          if ! git diff --cached --quiet; then
             git commit -F "$RUNNER_TEMP/bot/commit.txt"
             git pull --rebase
             git push
-            echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
           fi
 
       - name: Request Pages build
@@ -111,34 +104,6 @@ jobs:
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
         run: |
           gh issue comment "$NUMBER" --body "Не удалось обработать задачу (ошибка в workflow). Подробности: $RUN_URL"
-
-  snapshot:
-    needs: add
-    if: needs.add.outputs.changed == 'true'
-    concurrency:
-      group: archive-snapshot
-      cancel-in-progress: true
-    permissions:
-      contents: read
-      pages: read
-    runs-on: ubuntu-latest
-    timeout-minutes: 25
-    steps:
-      - uses: actions/checkout@v4
-
-      - uses: actions/setup-python@v5
-        with:
-          python-version: "3.12"
-
-      - run: pip install "pyyaml>=6,<7"
-
-      - name: Snapshot list pages in Wayback Machine
-        continue-on-error: true
-        env:
-          GH_TOKEN: ${{ github.token }}
-          IA_ACCESS_KEY: ${{ secrets.IA_ACCESS_KEY }}
-          IA_SECRET_KEY: ${{ secrets.IA_SECRET_KEY }}
-        run: python3 tools/snapshot_pages.py --sha "${{ needs.add.outputs.sha }}"
 
   sync:
     if: github.actor == github.repository_owner && github.event_name == 'workflow_dispatch'

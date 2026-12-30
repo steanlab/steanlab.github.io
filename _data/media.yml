@@ -1416,7 +1416,6 @@ sections:
     url: https://novychas.online/hramadstva/bizon-hi-s-2026-hto-z-belaruskih-navukoucau-pre
     links:
     - {label: WEBARCHIVE, type: web_archive, url: 'https://web.archive.org/web/20261209124644/https://novychas.online/hramadstva/bizon-hi-s-2026-hto-z-belaruskih-navukoucau-pre'}
-    - {label: webarchive, type: web_archive, url: 'https://web.archive.org/web/20261209124644/https://novychas.online/hramadstva/bizon-hi-s-2026-hto-z-belaruskih-navukoucau-pre'}
     - {label: ARCHIVE.IS, type: archive_is, url: 'https://archive.is/FIYJR'}
 - title: Позірк
   level: 1

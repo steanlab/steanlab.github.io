@@ -162,6 +162,7 @@ ARCHIVE_URL = re.compile(
     r"https?://(?:www\.)?archive\.(?:is|ph|today|md|fo|li|vn)/"
     r"(?:[A-Za-z0-9]{3,12}(?![.\w/-])|\d{4}\.\d{2}\.\d{2}-\d{6}/[^\s<>\"'\[\]{}|\\^`]+)"
 )
+WEBARCHIVE_URL = re.compile(r"https?://web\.archive\.org/web/(?:\d{1,14}|[a-zA-Z0-9_]+)/https?://[^\s<>\"'\[\]{}|\\^`]+")
 URL_OK = re.compile(r"^https?://[^\s<>\"'\[\]{}|\\^`]+$")
 LINK_URL_OK = re.compile(r"^(https?://[^\s<>\"'\[\]{}|\\^`]+|/_posts/files/[^\s<>\"'\[\]{}|\\^`]+)$")
 LABEL_OK = re.compile(r"^[A-Za-z0-9А-Яа-яЁёІіЎў .\-_()]{1,30}$")
@@ -504,6 +505,14 @@ def extract_archive_url(text):
 
 def extract_odysee_url(text):
     m = ODYSEE_URL.search(text or "")
+    if not m:
+        return None
+    u = clean_matched_url(m.group(0))
+    return u if balanced(u, "(", ")") else None
+
+
+def extract_webarchive_url(text):
+    m = WEBARCHIVE_URL.search(text or "")
     if not m:
         return None
     u = clean_matched_url(m.group(0))
@@ -1231,7 +1240,7 @@ def handle_issue(ev, root, wayback, fetch_title=fetch_page_title):
                 extra.insert(0, "WEBARCHIVE=" + snap)
                 note = "Wayback Machine: %s" % snap
             except Exception as e:                  # запись не теряем, даже если архив не сохранился
-                note = "Wayback Machine: сохранить не удалось (%s). Запись добавлена без ссылки WEBARCHIVE." % str(e)[:200]
+                note = "Wayback Machine: сохранить не удалось (%s). Запись добавлена без ссылки WEBARCHIVE (можно добавить позже комментарием со ссылкой `https://web.archive.org/web/…`)." % str(e)[:200]
         a = types.SimpleNamespace(data=key, root=root, section=section, title=title, url=url,
                                   mark=mark or None, archive=False, link=extra, dry_run=False,
                                   new_section=is_new, level=level, after=after)
@@ -1363,7 +1372,8 @@ def handle_comment(ev, root, wayback=T.save_wayback, fetch_title=fetch_page_titl
         return r
     arch = extract_archive_url(text)
     od = extract_odysee_url(text)
-    if not arch and not od:
+    wb = extract_webarchive_url(text)
+    if not arch and not od and not wb:
         return r
     labels = [l["name"] for l in issue.get("labels", [])]
     try:
@@ -1372,6 +1382,8 @@ def handle_comment(ev, root, wayback=T.save_wayback, fetch_title=fetch_page_titl
         if not URL_OK.match(url) or len(url) > 2000 or not balanced(url, "(", ")"):
             raise ValueError("адрес материала в задаче некорректен")
         new_links = []
+        if wb:
+            new_links.append("WEBARCHIVE=" + wb)
         if arch:
             new_links.append("ARCHIVE.IS=" + arch)
         if od:

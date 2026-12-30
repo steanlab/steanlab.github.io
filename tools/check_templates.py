@@ -375,8 +375,9 @@ def check_static(root, i18n):
     print("i18n: наборы ключей одинаковы" if not parity else "i18n: РАЗНЫЕ НАБОРЫ %s" % parity)
     ok &= not parity
     import make_latest as ML
-    cur = ML.is_current(root)
-    print("latest.yml: " + ("актуален" if cur else "УСТАРЕЛ (python3 tools/make_latest.py)"))
+    bad_gen = ML.stale(root)
+    cur = not bad_gen
+    print("производные данные: " + ("актуальны" if cur else "УСТАРЕЛИ (%s; python3 tools/make_latest.py)" % ", ".join(bad_gen)))
     ok &= cur
     return ok
 

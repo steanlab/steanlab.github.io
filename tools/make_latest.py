@@ -119,14 +119,20 @@ def card_links(entry):
 
 
 UA_OUTLETS = ("Argument UA", "Radio France internationale (UA)")   # издания на украинском: смешанные і и и там означают uk
+OUTLET_LANGS = {
+    "Le Bien Heureux": "fr",
+    "MechaNoticias": "es",
+    "Foro3D": "es",
+    "Koennig.de": "de",
+}
 
 
-UA_OUTLETS = ("Argument UA", "Radio France internationale (UA)")   # издания на украинском: смешанные і и и там означают uk
-FR_OUTLETS = ("Le Bien Heureux",)
-
-
-def detect_lang(title, outlet=""):
-    """Язык заголовка по буквам: en, ru, uk, be, pl или fr."""
+def detect_lang(title, outlet="", explicit=None):
+    """Язык заголовка: en, ru, uk, be, pl, fr, es или de."""
+    if explicit:
+        return str(explicit).strip().lower()
+    if outlet in OUTLET_LANGS:
+        return OUTLET_LANGS[outlet]
     t = title.lower()
     # хвост «Праграмма Раніца з Белсатам …» стоит в заголовках разных языков и язык текста не показывает
     for tail in ("праграмма", "программа"):
@@ -137,9 +143,13 @@ def detect_lang(title, outlet=""):
     if cyr == 0 and lat == 0:
         return "en"
     if lat > cyr:
-        if any(ch in t for ch in "ąćęłńóśźż"):
+        if any(ch in t for ch in "ñ¿¡"):
+            return "es"
+        if "ß" in t:
+            return "de"
+        if any(ch in t for ch in "ąćęłńśźż") or ("ó" in t and not any(ch in t for ch in "áéíúüàâçèêëîïôùû")):
             return "pl"
-        if outlet in FR_OUTLETS or any(ch in t for ch in "àâçèêëîïôùûœ"):
+        if any(ch in t for ch in "àâçèêëîïôùûœ"):
             return "fr"
         return "en"
     if "ў" in t:
@@ -167,7 +177,7 @@ def build_cards(media, added):
         links = card_links(e)
         counts[sec["title"]] = counts.get(sec["title"], 0) + 1
         card = {"date": day, "approx": approx, "outlet": sec["title"], "title": e["title"], "url": e["url"],
-                "lang": detect_lang(e["title"], sec["title"]),
+                "lang": detect_lang(e["title"], sec["title"], e.get("lang")),
                 "audio": any(l["kind"] == "audio" for l in links),
                 "search": (e["title"] + " " + sec["title"]).lower(), "links": links}
         rows.append((day, order, card))

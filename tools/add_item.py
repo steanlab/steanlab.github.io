@@ -68,11 +68,11 @@ def archive_today_link(url):
     return "https://archive.ph/?run=1&url=" + urllib.parse.quote(url, safe="")
 
 
-def save_wayback(url, base=SAVE_BASE, access=None, secret=None, wait=60, step=5, opener=None):
+def save_wayback(url, base=SAVE_BASE, access=None, secret=None, wait=120, step=5, opener=None):
     """Сохраняет страницу в Wayback Machine и возвращает адрес снимка."""
     op = opener or urllib.request.build_opener()
     if access and secret:
-        body = urllib.parse.urlencode({"url": url, "capture_all": "1"}).encode()
+        body = urllib.parse.urlencode({"url": url}).encode()
         req = urllib.request.Request(base + "/save", data=body, headers={
             "Accept": "application/json", "Authorization": "LOW %s:%s" % (access, secret)})
         job = json.load(op.open(req, timeout=60))

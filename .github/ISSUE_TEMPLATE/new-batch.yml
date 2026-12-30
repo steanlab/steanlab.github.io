@@ -1,0 +1,57 @@
+name: Пакетное добавление
+description: Добавить сразу несколько интервью или публикаций одним списком
+title: '[Пакет] '
+labels:
+- new-batch
+body:
+- type: markdown
+  attributes:
+    value: |-
+      Поле **Add a title** выше менять не нужно — оставьте `[Пакет]` как есть, бот сам переименует задачу.
+
+      Вставьте по одной записи на строку. Поддерживаются форматы:
+      - `https://...` — раздел и заголовок определятся автоматически
+      - `https://... | https://archive.is/...` — с готовой ссылкой на archive.today (и/или `https://odysee.com/...`)
+      - `https://... | Название раздела` — указать существующий раздел явно (для YouTube без привязки или нового сайта)
+      - `https://... | Название раздела | Заголовок материала` — задать и раздел, и свой заголовок (`-` вместо раздела оставит автоопределение)
+
+      При ошибке в одной строке остальные всё равно добавятся; после исправления задачи ответьте `/retry`.
+
+      После отправки бот обработает задачу примерно за минуту, а сайт обновится ещё через 1–2 минуты. Результат придёт комментарием в этой задаче.
+- type: dropdown
+  id: kind
+  attributes:
+    label: Куда добавлять
+    options:
+    - Интервью / комментарий в СМИ
+    - Публикация
+    default: 0
+- type: textarea
+  id: items
+  attributes:
+    label: Список ссылок (по одной на строку)
+    description: По одной ссылке (или URL | параметры) на строку.
+    placeholder: https://...
+  validations:
+    required: true
+- type: dropdown
+  id: wayback
+  attributes:
+    label: Сохранить в Wayback Machine
+    options:
+    - Да
+    - Нет
+    default: 0
+- type: dropdown
+  id: mark
+  attributes:
+    label: Метка (только для публикаций)
+    options:
+    - без метки
+    - P — Patreon
+    - M — Medium
+    - PK — Pikabu
+    - ST — Substack
+    - TG — Telegram
+    - RD — Reddit
+    default: 0

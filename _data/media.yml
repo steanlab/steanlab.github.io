@@ -117,7 +117,6 @@ sections:
     url: https://www.hackster.io/news/the-price-is-right-for-these-zigbee-displays-355e16c6c3db
     links:
     - {label: WEBARCHIVE, type: web_archive, url: 'https://web.archive.org/web/20261210213357/https://www.hackster.io/news/the-price-is-right-for-these-zigbee-displays-355e16c6c3db'}
-    - {label: webarchive, type: web_archive, url: 'https://web.archive.org/web/20261210213357/https://www.hackster.io/news/the-price-is-right-for-these-zigbee-displays-355e16c6c3db'}
     - {label: ARCHIVE.IS, type: archive_is, url: 'https://archive.is/etIJx'}
 - title: Electronics For You (EFY)
   level: 1
@@ -126,6 +125,7 @@ sections:
     url: https://www.electronicsforu.com/news/new-firmware-keeps-a-smart-scale-off-the-cloud
     links:
     - {label: ARCHIVE.IS, type: archive_is, url: 'https://archive.is/uXQlE'}
+    - {label: webarchive, type: web_archive, url: 'https://web.archive.org/web/20261210023518/https://www.electronicsforu.com/news/new-firmware-keeps-a-smart-scale-off-the-cloud'}
 - title: Le Bien Heureux
   level: 1
   entries:
@@ -141,6 +141,7 @@ sections:
     url: https://noticias.mechatronicstore.cl/robotica/zbee154-convierte-etiquetas-de-precio-e-paper-en-pantallas-zigbee
     links:
     - {label: ARCHIVE.IS, type: archive_is, url: 'https://archive.is/G9c6U'}
+    - {label: WEBARCHIVE, type: web_archive, url: 'https://web.archive.org/web/20261230081230/https://noticias.mechatronicstore.cl/robotica/zbee154-convierte-etiquetas-de-precio-e-paper-en-pantallas-zigbee'}
 - title: SOTH.PL
   level: 1
   entries:
@@ -148,8 +149,6 @@ sections:
     url: https://soth.pl/news/oprogramowanie-zbee154-zamienia-elektroniczne-etykiety-cenowe-hanshow-w-wyswietlacze-zigbee
     links:
     - {label: WEBARCHIVE, type: web_archive, url: 'https://web.archive.org/web/20261214045826/https://soth.pl/news/oprogramowanie-zbee154-zamienia-elektroniczne-etykiety-cenowe-hanshow-w-wyswietlacze-zigbee'}
-    - {label: archive.is (en), type: archive_is, url: 'https://archive.is/jqHvG'}
-    - {label: webarchive, type: web_archive, url: 'https://web.archive.org/web/20261214045826/https://soth.pl/news/oprogramowanie-zbee154-zamienia-elektroniczne-etykiety-cenowe-hanshow-w-wyswietlacze-zigbee'}
     - {label: ARCHIVE.IS, type: archive_is, url: 'https://archive.ph/VIrQZ'}
 - title: LockerGnome
   level: 1
@@ -163,10 +162,12 @@ sections:
     url: https://lockergnome.com/zbee213-hanshow-price-tags-home-assistant-zigbee-displays/
     links:
     - {label: ARCHIVE.IS, type: archive_is, url: 'https://archive.is/okrdr'}
+    - {label: WEBARCHIVE, type: web_archive, url: 'https://web.archive.org/web/20261230081152/https://lockergnome.com/zbee213-hanshow-price-tags-home-assistant-zigbee-displays/'}
   - title: Gecko-Slide Turns 5.9-Inch SES-imagotag V300 Store Price Tags Into Cloud-Free Bluetooth Slideshows
     url: https://lockergnome.com/gecko-slide-ses-imagotag-v300-bluetooth-epaper-slideshow/
     links:
     - {label: ARCHIVE.IS, type: archive_is, url: 'https://archive.is/jqmw8'}
+    - {label: WEBARCHIVE, type: web_archive, url: 'https://web.archive.org/web/20261230080148/https://lockergnome.com/gecko-slide-ses-imagotag-v300-bluetooth-epaper-slideshow/'}
 - title: Koennig.de
   level: 1
   entries:
@@ -2135,3 +2136,4 @@ sections:
     url: https://foro3d.com/2026/diciembre/siarhei-besarab-convierte-la-etiqueta-ses-imagotag-v300-en-un-marco-de.html
     links:
     - {label: ARCHIVE.IS, type: archive_is, url: 'https://archive.ph/FTWrj'}
+    - {label: WEBARCHIVE, type: web_archive, url: 'https://web.archive.org/web/20261230080640/https://foro3d.com/2026/diciembre/siarhei-besarab-convierte-la-etiqueta-ses-imagotag-v300-en-un-marco-de.html'}

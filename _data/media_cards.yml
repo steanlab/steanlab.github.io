@@ -283,9 +283,6 @@ cards:
   - kind: web_archive
     label: ''
     url: https://web.archive.org/web/20261209124644/https://novychas.online/hramadstva/bizon-hi-s-2026-hto-z-belaruskih-navukoucau-pre
-  - kind: web_archive
-    label: ''
-    url: https://web.archive.org/web/20261209124644/https://novychas.online/hramadstva/bizon-hi-s-2026-hto-z-belaruskih-navukoucau-pre
   - kind: archive_is
     label: ''
     url: https://archive.is/FIYJR

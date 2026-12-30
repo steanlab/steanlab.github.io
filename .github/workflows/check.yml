@@ -16,10 +16,14 @@ on:
       - "pl/**"
 
 permissions:
-  contents: read
+  contents: write
+  pages: write
 
 jobs:
   check:
+    concurrency:
+      group: archive-data
+      cancel-in-progress: false
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -59,5 +63,28 @@ jobs:
             echo "ruby not installed, skipping Psych check"
           fi
 
+      - name: Refresh derived data and issue forms on manual push
+        if: github.actor == github.repository_owner
+        run: |
+          python3 -c "import sys; sys.path.insert(0, 'tools'); import make_latest as ML; ML.regenerate('.')"
+          python3 tools/issue_bot.py forms --root .
+
       - name: Check templates and forms
         run: python3 tools/check_templates.py
+
+      - name: Commit refreshed data and request Pages build
+        if: github.actor == github.repository_owner
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add _data/latest.yml _data/media_cards.yml
+          git add feed.xml feed.json ru/feed.xml ru/feed.json be/feed.xml be/feed.json pl/feed.xml pl/feed.json
+          git add -A .github/ISSUE_TEMPLATE
+          if ! git diff --cached --quiet; then
+            git commit -m "Автообновление кэша данных и форм после ручной правки"
+            git pull --rebase
+            git push
+            gh api -X POST "repos/${{ github.repository }}/pages/builds" || true
+          fi

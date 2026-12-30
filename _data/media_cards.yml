@@ -148,6 +148,9 @@ cards:
   - kind: archive_is
     label: ''
     url: https://archive.ph/FTWrj
+  - kind: web_archive
+    label: ''
+    url: https://web.archive.org/web/20261230080640/https://foro3d.com/2026/diciembre/siarhei-besarab-convierte-la-etiqueta-ses-imagotag-v300-en-un-marco-de.html
 - date: '2026-12-30'
   approx: false
   outlet: LockerGnome
@@ -160,6 +163,9 @@ cards:
   - kind: archive_is
     label: ''
     url: https://archive.is/jqmw8
+  - kind: web_archive
+    label: ''
+    url: https://web.archive.org/web/20261230080148/https://lockergnome.com/gecko-slide-ses-imagotag-v300-bluetooth-epaper-slideshow/
 - date: '2026-12-28'
   approx: false
   outlet: LockerGnome
@@ -172,6 +178,9 @@ cards:
   - kind: archive_is
     label: ''
     url: https://archive.is/okrdr
+  - kind: web_archive
+    label: ''
+    url: https://web.archive.org/web/20261230081152/https://lockergnome.com/zbee213-hanshow-price-tags-home-assistant-zigbee-displays/
 - date: '2026-12-18'
   approx: false
   outlet: Koennig.de
@@ -231,12 +240,6 @@ cards:
     url: https://web.archive.org/web/20261214045826/https://soth.pl/news/oprogramowanie-zbee154-zamienia-elektroniczne-etykiety-cenowe-hanshow-w-wyswietlacze-zigbee
   - kind: archive_is
     label: ''
-    url: https://archive.is/jqHvG
-  - kind: web_archive
-    label: ''
-    url: https://web.archive.org/web/20261214045826/https://soth.pl/news/oprogramowanie-zbee154-zamienia-elektroniczne-etykiety-cenowe-hanshow-w-wyswietlacze-zigbee
-  - kind: archive_is
-    label: ''
     url: https://archive.ph/VIrQZ
 - date: '2026-12-11'
   approx: false
@@ -250,6 +253,9 @@ cards:
   - kind: archive_is
     label: ''
     url: https://archive.is/G9c6U
+  - kind: web_archive
+    label: ''
+    url: https://web.archive.org/web/20261230081230/https://noticias.mechatronicstore.cl/robotica/zbee154-convierte-etiquetas-de-precio-e-paper-en-pantallas-zigbee
 - date: '2026-12-10'
   approx: false
   outlet: HACKSTER.IO
@@ -259,9 +265,6 @@ cards:
   audio: false
   search: the price is right for these zigbee displays hackster.io
   links:
-  - kind: web_archive
-    label: ''
-    url: https://web.archive.org/web/20261210213357/https://www.hackster.io/news/the-price-is-right-for-these-zigbee-displays-355e16c6c3db
   - kind: web_archive
     label: ''
     url: https://web.archive.org/web/20261210213357/https://www.hackster.io/news/the-price-is-right-for-these-zigbee-displays-355e16c6c3db
@@ -319,6 +322,9 @@ cards:
   - kind: archive_is
     label: ''
     url: https://archive.is/uXQlE
+  - kind: web_archive
+    label: ''
+    url: https://web.archive.org/web/20261210023518/https://www.electronicsforu.com/news/new-firmware-keeps-a-smart-scale-off-the-cloud
 - date: '2026-12-06'
   approx: false
   outlet: Malanka Media

@@ -1,5 +1,11 @@
 # Собирается автоматически: python3 tools/make_latest.py (его вызывает tools/add_item.py).
 # Руками не править.
+- date: '2027-01-01'
+  approx: false
+  kind: media
+  section: Zerkalo.io (ex TUT.BY)
+  title: Не только оторванные пальцы. Беларусский химик рассказал о другой опасности новогодних фейерверков
+  url: https://news.zerkalo.io/life/143920.html
 - date: '2026-12-30'
   approx: false
   kind: media
@@ -42,9 +48,3 @@
   section: SOTH.PL
   title: Oprogramowanie ZBee154 zamienia elektroniczne etykiety cenowe Hanshow w wyświetlacze Zigbee
   url: https://soth.pl/news/oprogramowanie-zbee154-zamienia-elektroniczne-etykiety-cenowe-hanshow-w-wyswietlacze-zigbee
-- date: '2026-12-11'
-  approx: false
-  kind: media
-  section: MechaNoticias
-  title: ZBee154 convierte etiquetas de precio e-paper en pantallas Zigbee
-  url: https://noticias.mechatronicstore.cl/robotica/zbee154-convierte-etiquetas-de-precio-e-paper-en-pantallas-zigbee

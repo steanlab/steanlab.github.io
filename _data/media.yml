@@ -1384,6 +1384,10 @@ sections:
     url: https://news.zerkalo.io/life/135676.html
     links:
     - {label: WEBARCHIVE, type: web_archive, url: 'https://web.archive.org/web/20260903081325/news.zerkalo.io/life/135676.html'}
+  - title: Не только оторванные пальцы. Беларусский химик рассказал о другой опасности новогодних фейерверков
+    url: https://news.zerkalo.io/life/143920.html
+    links:
+    - {label: WEBARCHIVE, type: web_archive, url: 'https://web.archive.org/web/20270101142809/https://news.zerkalo.io/life/143920.html'}
 - title: DEV.BY
   level: 1
   entries:

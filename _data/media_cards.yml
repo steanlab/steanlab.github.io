@@ -1,11 +1,11 @@
 # Собирается автоматически: python3 tools/make_latest.py (его вызывает tools/add_item.py).
 # Руками не править.
-total: 454
+total: 455
 langs:
 - code: be
   count: 237
 - code: ru
-  count: 185
+  count: 186
 - code: en
   count: 21
 - code: uk
@@ -26,7 +26,7 @@ outlets:
 - name: Наша Ніва
   count: 44
 - name: Zerkalo.io (ex TUT.BY)
-  count: 42
+  count: 43
 - name: ЕвроРадио
   count: 25
 - name: Радыё Свабода
@@ -140,6 +140,18 @@ outlets:
 - name: ЭХО Новости
   count: 1
 cards:
+- date: '2027-01-01'
+  approx: false
+  outlet: Zerkalo.io (ex TUT.BY)
+  title: Не только оторванные пальцы. Беларусский химик рассказал о другой опасности новогодних фейерверков
+  url: https://news.zerkalo.io/life/143920.html
+  lang: ru
+  audio: false
+  search: не только оторванные пальцы. беларусский химик рассказал о другой опасности новогодних фейерверков zerkalo.io (ex tut.by)
+  links:
+  - kind: web_archive
+    label: ''
+    url: https://web.archive.org/web/20270101142809/https://news.zerkalo.io/life/143920.html
 - date: '2026-12-30'
   approx: false
   outlet: Foro3D

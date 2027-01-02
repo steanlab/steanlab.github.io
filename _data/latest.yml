@@ -1,5 +1,11 @@
 # Собирается автоматически: python3 tools/make_latest.py (его вызывает tools/add_item.py).
 # Руками не править.
+- date: '2027-01-02'
+  approx: false
+  kind: media
+  section: SOTH.PL
+  title: 'Zigbee2MQTT: obsługa 15 modeli przerobionych etykiet cenowych Hanshow w wersji rozwojowej'
+  url: https://soth.pl/news/zigbee2mqtt-obsluga-15-modeli-przerobionych-etykiet-cenowych-hanshow-w-wersji-rozwojowej
 - date: '2027-01-01'
   approx: false
   kind: media
@@ -42,9 +48,3 @@
   section: LockerGnome
   title: LibreS3Lite Evicts the Cloud From Picooc S3 Lite Smart Scales and Turns Them Into Local Home Assistant Gear
   url: https://lockergnome.com/libres3lite-evicts-cloud-picooc-s3-lite-smart-scales/
-- date: '2026-12-14'
-  approx: false
-  kind: media
-  section: SOTH.PL
-  title: Oprogramowanie ZBee154 zamienia elektroniczne etykiety cenowe Hanshow w wyświetlacze Zigbee
-  url: https://soth.pl/news/oprogramowanie-zbee154-zamienia-elektroniczne-etykiety-cenowe-hanshow-w-wyswietlacze-zigbee

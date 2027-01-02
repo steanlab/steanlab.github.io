@@ -3,10 +3,19 @@
   <id>https://steanlab.github.io/ru/feed.xml</id>
   <title>Сергей Бесараб: Последние добавления</title>
   <subtitle>Новые интервью, публикации и проекты на сайте</subtitle>
-  <updated>2027-01-01T00:00:00Z</updated>
+  <updated>2027-01-02T00:00:00Z</updated>
   <link rel="self" type="application/atom+xml" href="https://steanlab.github.io/ru/feed.xml"/>
   <link rel="alternate" type="text/html" href="https://steanlab.github.io/ru/"/>
   <author><name>Сергей Бесараб</name><uri>https://steanlab.github.io/ru/</uri></author>
+  <entry>
+    <id>https://soth.pl/news/zigbee2mqtt-obsluga-15-modeli-przerobionych-etykiet-cenowych-hanshow-w-wersji-rozwojowej</id>
+    <title>Zigbee2MQTT: obsługa 15 modeli przerobionych etykiet cenowych Hanshow w wersji rozwojowej</title>
+    <link rel="alternate" href="https://soth.pl/news/zigbee2mqtt-obsluga-15-modeli-przerobionych-etykiet-cenowych-hanshow-w-wersji-rozwojowej"/>
+    <updated>2027-01-02T00:00:00Z</updated>
+    <published>2027-01-02T00:00:00Z</published>
+    <category term="СМИ"/>
+    <summary>SOTH.PL</summary>
+  </entry>
   <entry>
     <id>https://news.zerkalo.io/life/143920.html</id>
     <title>Не только оторванные пальцы. Беларусский химик рассказал о другой опасности новогодних фейерверков</title>

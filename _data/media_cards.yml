@@ -1,6 +1,6 @@
 # Собирается автоматически: python3 tools/make_latest.py (его вызывает tools/add_item.py).
 # Руками не править.
-total: 455
+total: 456
 langs:
 - code: be
   count: 237
@@ -10,11 +10,11 @@ langs:
   count: 21
 - code: uk
   count: 4
+- code: pl
+  count: 3
 - code: de
   count: 2
 - code: es
-  count: 2
-- code: pl
   count: 2
 - code: fr
   count: 1
@@ -73,6 +73,8 @@ outlets:
   count: 2
 - name: Petitions.by
   count: 2
+- name: SOTH.PL
+  count: 2
 - name: Voice of America
   count: 2
 - name: Благотворительный фонд "Страна для жизни"
@@ -115,8 +117,6 @@ outlets:
   count: 1
 - name: RFE/RL
   count: 1
-- name: SOTH.PL
-  count: 1
 - name: Thinktanks
   count: 1
 - name: VoiceOfBelarus
@@ -140,6 +140,18 @@ outlets:
 - name: ЭХО Новости
   count: 1
 cards:
+- date: '2027-01-02'
+  approx: false
+  outlet: SOTH.PL
+  title: 'Zigbee2MQTT: obsługa 15 modeli przerobionych etykiet cenowych Hanshow w wersji rozwojowej'
+  url: https://soth.pl/news/zigbee2mqtt-obsluga-15-modeli-przerobionych-etykiet-cenowych-hanshow-w-wersji-rozwojowej
+  lang: pl
+  audio: false
+  search: 'zigbee2mqtt: obsługa 15 modeli przerobionych etykiet cenowych hanshow w wersji rozwojowej soth.pl'
+  links:
+  - kind: archive_is
+    label: ''
+    url: https://archive.is/n2nAH
 - date: '2027-01-01'
   approx: false
   outlet: Zerkalo.io (ex TUT.BY)

@@ -1,9 +1,9 @@
 # Собирается автоматически: python3 tools/make_latest.py (его вызывает tools/add_item.py).
 # Руками не править.
-total: 456
+total: 457
 langs:
 - code: be
-  count: 237
+  count: 238
 - code: ru
   count: 186
 - code: en
@@ -36,7 +36,7 @@ outlets:
 - name: Обычное утро (ОУ)
   count: 18
 - name: Рубрыка Бесараба «Топология сингулярности» (Раніца з Белсатам)
-  count: 15
+  count: 16
 - name: Malanka Media
   count: 14
 - name: Штодзень
@@ -140,6 +140,21 @@ outlets:
 - name: ЭХО Новости
   count: 1
 cards:
+- date: '2027-01-02'
+  approx: false
+  outlet: Рубрыка Бесараба «Топология сингулярности» (Раніца з Белсатам)
+  title: Люстэркавае жыццё ці біялагічная антыматэрыя з Залюстроўя Праграмма Раніца з Белсатам 02.01.2027
+  url: https://www.youtube.com/watch?v=WuxVNTb-n5M
+  lang: be
+  audio: false
+  search: люстэркавае жыццё ці біялагічная антыматэрыя з залюстроўя праграмма раніца з белсатам 02.01.2027 рубрыка бесараба «топология сингулярности» (раніца з белсатам)
+  links:
+  - kind: mirror
+    label: ODYSEE
+    url: https://odysee.com/@SiarheiBesarab:4/siarhei-besarab-tech-column-belsat-morning-show-mirror-life-chirality-biosecurity:b
+  - kind: other
+    label: Belsat stream
+    url: https://www.youtube.com/watch?v=60yGBl7uzps&t=3295s
 - date: '2027-01-02'
   approx: false
   outlet: SOTH.PL

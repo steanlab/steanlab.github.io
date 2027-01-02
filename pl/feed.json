@@ -13,6 +13,16 @@
   ],
   "items": [
     {
+      "id": "https://www.youtube.com/watch?v=WuxVNTb-n5M",
+      "url": "https://www.youtube.com/watch?v=WuxVNTb-n5M",
+      "title": "Люстэркавае жыццё ці біялагічная антыматэрыя з Залюстроўя Праграмма Раніца з Белсатам 02.01.2027",
+      "date_published": "2027-01-02T00:00:00Z",
+      "tags": [
+        "Media"
+      ],
+      "summary": "Рубрыка Бесараба «Топология сингулярности» (Раніца з Белсатам)"
+    },
+    {
       "id": "https://soth.pl/news/zigbee2mqtt-obsluga-15-modeli-przerobionych-etykiet-cenowych-hanshow-w-wersji-rozwojowej",
       "url": "https://soth.pl/news/zigbee2mqtt-obsluga-15-modeli-przerobionych-etykiet-cenowych-hanshow-w-wersji-rozwojowej",
       "title": "Zigbee2MQTT: obsługa 15 modeli przerobionych etykiet cenowych Hanshow w wersji rozwojowej",

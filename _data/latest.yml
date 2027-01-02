@@ -3,6 +3,12 @@
 - date: '2027-01-02'
   approx: false
   kind: media
+  section: Рубрыка Бесараба «Топология сингулярности» (Раніца з Белсатам)
+  title: Люстэркавае жыццё ці біялагічная антыматэрыя з Залюстроўя Праграмма Раніца з Белсатам 02.01.2027
+  url: https://www.youtube.com/watch?v=WuxVNTb-n5M
+- date: '2027-01-02'
+  approx: false
+  kind: media
   section: SOTH.PL
   title: 'Zigbee2MQTT: obsługa 15 modeli przerobionych etykiet cenowych Hanshow w wersji rozwojowej'
   url: https://soth.pl/news/zigbee2mqtt-obsluga-15-modeli-przerobionych-etykiet-cenowych-hanshow-w-wersji-rozwojowej
@@ -42,9 +48,3 @@
   section: Koennig.de
   title: 'ZBee154: Alte Preisschilder als Zigbee-Anzeige – mit Grenzen'
   url: https://koennig.de/zbee154-alte-preisschilder-als-zigbee-anzeige-mit-grenzen/
-- date: '2026-12-14'
-  approx: false
-  kind: media
-  section: LockerGnome
-  title: LibreS3Lite Evicts the Cloud From Picooc S3 Lite Smart Scales and Turns Them Into Local Home Assistant Gear
-  url: https://lockergnome.com/libres3lite-evicts-cloud-picooc-s3-lite-smart-scales/

@@ -1685,6 +1685,15 @@ sections:
           - label: ODYSEE
             type: mirror
             url: https://odysee.com/@SiarheiBesarab:4/siarhei-besarab-tech-column-belsat-morning-show-wikimedia-commons-digital-heritage-creative-commons:6
+      - title: Люстэркавае жыццё ці біялагічная антыматэрыя з Залюстроўя Праграмма Раніца з Белсатам 02.01.2027
+        url: https://www.youtube.com/watch?v=WuxVNTb-n5M
+        links:
+          - label: ODYSEE
+            type: mirror
+            url: https://odysee.com/@SiarheiBesarab:4/siarhei-besarab-tech-column-belsat-morning-show-mirror-life-chirality-biosecurity:b
+          - label: Belsat stream
+            type: other
+            url: https://www.youtube.com/watch?v=60yGBl7uzps&t=3295s
   - title: Зеленый портал
     level: 1
     entries:
